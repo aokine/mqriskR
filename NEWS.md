@@ -1,3 +1,37 @@
+# mqriskR 0.1.2
+
+## Improvements and Corrections
+
+### Universal Life Insurance (Chapter 16)
+
+- Clarified the AG 38 reserve components returned by
+  `ag38_reserve_ul()`.
+- Added `total_ag38_reserve`, representing the actual reserve
+  determined in Step (8) of the AG 38 procedure.
+- Clarified the distinction between the total AG 38 reserve,
+  increased basic reserve, and reduced deficiency reserve.
+- Updated companion R scripts for Example 16.11 and
+  Exercise 16-13.
+
+### Documentation
+
+- Updated AG 38 documentation to align with the revised
+  Seventh Edition of Models for Quantifying Risk.
+
+### Testing
+
+- Expanded unit tests to verify AG 38 reserve components
+  under zero and nonzero deficiency reserves.
+- Updated tests for scalar and vectorized outputs.
+
+## Compatibility
+
+- Retained `final_reserve` as an alias for
+  `increased_basic_reserve` for backward compatibility.
+- Existing function arguments and numerical calculations
+  remain unchanged.
+- The AG 38 output includes an additional named field.
+
 # mqriskR 0.1.1
 
 ## Improvements

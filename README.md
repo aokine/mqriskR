@@ -57,9 +57,11 @@ ax(
 - Support for both life tables and parametric survival models
 - Functions using standard actuarial notation
 
-## Version 0.1.1
+## Latest Release (Version 0.1.2)
 
-Version 0.1.1 focuses on improving the quality, consistency, and usability of the package.
+Version 0.1.2 builds on the improvements introduced in
+Version 0.1.1, with further refinements to package
+functionality, documentation, and numerical examples.
 
 Highlights include:
 
@@ -67,11 +69,17 @@ Highlights include:
 - Expanded vectorized input support
 - Improved handling of finite life tables
 - More consistent behavior across related functions
-- Cleaner, descriptive documentation
-- Improved examples and package manual
 - Enhanced input validation and error handling
+- Clarified AG 38 reserve calculations for universal life insurance
+- Improved documentation and expanded unit test coverage
+- Updated companion R scripts to align with the Seventh
+  Edition of Models for Quantifying Risk
 
-No breaking changes were introduced. Existing code written for earlier versions of **mqriskR** continues to work.
+Existing function arguments and numerical behavior remain
+unchanged. The AG 38 reserve calculation now includes an
+additional named output for the total AG 38 reserve.
+
+For a complete history of package updates, see [NEWS.md](NEWS.md).
 
 ## Intended Audience
 

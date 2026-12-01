@@ -183,17 +183,32 @@ out <- data.frame(
   prefunding_ratio = prefunding_ratio,
   net_amount_additional = ag38_out$net_amount_additional,
   reduced_deficiency_reserve = ag38_out$reduced_deficiency_reserve,
-  reserve_step8 = ag38_out$step8_reserve,
-  ag38_reserve = ag38_out$final_reserve
+  increased_basic_reserve = ag38_out$increased_basic_reserve,
+  total_ag38_reserve = ag38_out$total_ag38_reserve
 )
 
 print(out)
 
+reserve_components <- matrix(
+  c(
+    ag38_out$increased_basic_reserve,
+    ag38_out$reduced_deficiency_reserve
+  ),
+  ncol = 1
+)
+
 barplot(
-  height = c(shadow_fund, nsp_full_funding, ag38_out$final_reserve),
-  names.arg = c("Shadow fund", "Full-funding NSP", "AG38 reserve"),
+  height = reserve_components,
+  names.arg = "Total AG 38 reserve",
+  col = c("steelblue", "orange"),
   main = "Example 16.11: AG 38 Reserve Components",
-  ylab = "Amount"
+  ylab = "Amount",
+  legend.text = c(
+    "Increased basic reserve",
+    "Reduced deficiency reserve"
+  ),
+  args.legend = list(x = "topright", bty = "n"),
+  ylim = c(0, 1.25 * ag38_out$total_ag38_reserve)
 )
 
 

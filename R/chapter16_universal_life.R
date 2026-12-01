@@ -651,11 +651,18 @@ ag38_prefunding_ratio <- function(excess_payment, nsp_required) {
 
 #' AG 38 reserve calculation
 #'
-#' Computes the prefunding ratio, net additional amount, reduced deficiency
-#' reserve, intermediate reserve, and increased basic reserve.
+#' Computes the prefunding ratio, net amount of additional premiums,
+#' reduced deficiency reserve, actual reserve (total AG 38 reserve),
+#' and increased basic reserve under the nine-step AG 38 procedure
+#' presented in Section 16.4.4 of Models for Quantifying Risk.
 #'
-#' Scalar inputs preserve the original named-list output. Vectorized inputs
-#' return a data frame with one row per calculation.
+#' The total AG 38 reserve is the actual reserve determined in
+#' Step (8). The increased basic reserve determined in Step (9)
+#' is the actual reserve less the reduced deficiency reserve
+#' determined in Step (7).
+#'
+#' Scalar inputs preserve the original named-list output. Vectorized
+#' inputs return a data frame with one row per calculation.
 #'
 #' @param basic_reserve Nonnegative basic reserve.
 #' @param deficiency_reserve Nonnegative deficiency reserve.
@@ -665,8 +672,22 @@ ag38_prefunding_ratio <- function(excess_payment, nsp_required) {
 #' @param valuation_nsp Nonnegative valuation net single premium.
 #' @param surrender_charge Nonnegative surrender charge.
 #'
-#' @return For scalar inputs, a named list. For vectorized inputs, a data frame
-#'   containing the same calculated quantities.
+#' @return For scalar inputs, a named list. For vectorized inputs,
+#'   a data frame containing the following quantities:
+#'   \describe{
+#'     \item{prefunding_ratio}{Prefunding ratio from Step (4).}
+#'     \item{net_amount_additional}{Net amount of additional
+#'       premiums from Step (6).}
+#'     \item{reduced_deficiency_reserve}{Reduced deficiency
+#'       reserve from Step (7).}
+#'     \item{step8_reserve}{Actual reserve determined in Step (8).}
+#'     \item{increased_basic_reserve}{Increased basic reserve
+#'       determined in Step (9).}
+#'     \item{final_reserve}{Alias for the increased basic reserve,
+#'       retained for backward compatibility.}
+#'     \item{total_ag38_reserve}{Total AG 38 reserve, equal to
+#'       the actual reserve determined in Step (8).}
+#'   }
 #'
 #' @examples
 #' ag38_reserve_ul(
@@ -729,20 +750,27 @@ ag38_reserve_ul <- function(basic_reserve,
   prefunding_ratio <- ag38_prefunding_ratio(excess_payment, nsp_required)
   base_plus_deficiency <- basic_reserve + deficiency_reserve
 
+  # Step (6): Net amount of additional premiums
   net_amount_additional <-
     prefunding_ratio * (valuation_nsp - base_plus_deficiency)
 
+  # Step (7): Reduced deficiency reserve
   reduced_deficiency_reserve <-
     (1 - prefunding_ratio) * deficiency_reserve
 
+  # Step (8): Actual reserve (total AG 38 reserve)
   step8_reserve <-
     pmin(
       valuation_nsp,
       base_plus_deficiency + net_amount_additional
     ) - surrender_charge
 
+  # Step (9): Increased basic reserve
   increased_basic_reserve <-
     step8_reserve - reduced_deficiency_reserve
+
+  # Total AG 38 reserve
+  total_ag38_reserve <- step8_reserve
 
   out <- data.frame(
     prefunding_ratio = prefunding_ratio,
@@ -750,7 +778,8 @@ ag38_reserve_ul <- function(basic_reserve,
     reduced_deficiency_reserve = reduced_deficiency_reserve,
     step8_reserve = step8_reserve,
     increased_basic_reserve = increased_basic_reserve,
-    final_reserve = increased_basic_reserve
+    final_reserve = increased_basic_reserve,
+    total_ag38_reserve = total_ag38_reserve
   )
 
   if (nrow(out) == 1L) {

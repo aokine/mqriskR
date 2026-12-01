@@ -114,6 +114,8 @@ test_that("ag38_reserve_ul reproduces Example 16.11", {
   expect_equal(out$net_amount_additional, 84000, tolerance = 1e-12)
   expect_equal(out$reduced_deficiency_reserve, 0, tolerance = 1e-12)
   expect_equal(out$step8_reserve, 89000, tolerance = 1e-12)
+  expect_equal(out$increased_basic_reserve, 89000, tolerance = 1e-12)
+  expect_equal(out$total_ag38_reserve, 89000, tolerance = 1e-12)
   expect_equal(out$final_reserve, 89000, tolerance = 1e-12)
 })
 
@@ -389,14 +391,22 @@ testthat::test_that("scalar AG 38 calculation preserves list output", {
       "reduced_deficiency_reserve",
       "step8_reserve",
       "increased_basic_reserve",
-      "final_reserve"
+      "final_reserve",
+      "total_ag38_reserve"
     )
   )
 
   testthat::expect_equal(out$prefunding_ratio, 0.6)
+
+  # Backward compatibility
   testthat::expect_equal(
     out$final_reserve,
     out$increased_basic_reserve
+  )
+
+  testthat::expect_equal(
+    out$total_ag38_reserve,
+    out$step8_reserve
   )
 })
 
@@ -422,8 +432,19 @@ testthat::test_that("vectorized AG 38 calculation returns a data frame", {
       "reduced_deficiency_reserve",
       "step8_reserve",
       "increased_basic_reserve",
-      "final_reserve"
+      "final_reserve",
+      "total_ag38_reserve"
     )
+  )
+
+  testthat::expect_equal(
+    out$total_ag38_reserve,
+    out$step8_reserve
+  )
+
+  testthat::expect_equal(
+    out$final_reserve,
+    out$increased_basic_reserve
   )
 })
 
@@ -520,6 +541,57 @@ testthat::test_that("universal life functions reject incompatible lengths", {
       B = 100000
     ),
     "length 1 or the common length"
+  )
+})
+
+test_that("ag38_reserve_ul reproduces Example 16.11 and Exercise 16-13", {
+
+  out <- ag38_reserve_ul(
+    basic_reserve = 10000,
+    deficiency_reserve = c(0, 5000),
+    excess_payment = 60000,
+    nsp_required = 100000,
+    valuation_nsp = 150000,
+    surrender_charge = 5000
+  )
+
+  expect_equal(out$prefunding_ratio, c(0.6, 0.6))
+
+  expect_equal(
+    out$net_amount_additional,
+    c(84000, 81000)
+  )
+
+  expect_equal(
+    out$reduced_deficiency_reserve,
+    c(0, 2000)
+  )
+
+  expect_equal(
+    out$increased_basic_reserve,
+    c(89000, 89000)
+  )
+
+  expect_equal(
+    out$total_ag38_reserve,
+    c(89000, 91000)
+  )
+
+  expect_equal(
+    out$total_ag38_reserve,
+    out$step8_reserve
+  )
+
+  expect_equal(
+    out$total_ag38_reserve,
+    out$increased_basic_reserve +
+      out$reduced_deficiency_reserve
+  )
+
+  # Backward compatibility
+  expect_equal(
+    out$final_reserve,
+    out$increased_basic_reserve
   )
 })
 

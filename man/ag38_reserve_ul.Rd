@@ -28,16 +28,37 @@ guarantee.}
 \item{surrender_charge}{Nonnegative surrender charge.}
 }
 \value{
-For scalar inputs, a named list. For vectorized inputs, a data frame
-  containing the same calculated quantities.
+For scalar inputs, a named list. For vectorized inputs,
+  a data frame containing the following quantities:
+  \describe{
+    \item{prefunding_ratio}{Prefunding ratio from Step (4).}
+    \item{net_amount_additional}{Net amount of additional
+      premiums from Step (6).}
+    \item{reduced_deficiency_reserve}{Reduced deficiency
+      reserve from Step (7).}
+    \item{step8_reserve}{Actual reserve determined in Step (8).}
+    \item{increased_basic_reserve}{Increased basic reserve
+      determined in Step (9).}
+    \item{final_reserve}{Alias for the increased basic reserve,
+      retained for backward compatibility.}
+    \item{total_ag38_reserve}{Total AG 38 reserve, equal to
+      the actual reserve determined in Step (8).}
+  }
 }
 \description{
-Computes the prefunding ratio, net additional amount, reduced deficiency
-reserve, intermediate reserve, and increased basic reserve.
+Computes the prefunding ratio, net amount of additional premiums,
+reduced deficiency reserve, actual reserve (total AG 38 reserve),
+and increased basic reserve under the nine-step AG 38 procedure
+presented in Section 16.4.4 of Models for Quantifying Risk.
 }
 \details{
-Scalar inputs preserve the original named-list output. Vectorized inputs
-return a data frame with one row per calculation.
+The total AG 38 reserve is the actual reserve determined in
+Step (8). The increased basic reserve determined in Step (9)
+is the actual reserve less the reduced deficiency reserve
+determined in Step (7).
+
+Scalar inputs preserve the original named-list output. Vectorized
+inputs return a data frame with one row per calculation.
 }
 \examples{
 ag38_reserve_ul(
