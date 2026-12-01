@@ -154,7 +154,7 @@ barplot(
 
 
 # Chapter 16 R Check: Example 16.11
-# AG 38 reserve under shadow fund method using package helpers
+# Total AG 38 reserve under shadow fund method using package helpers
 
 library(mqriskR)
 
