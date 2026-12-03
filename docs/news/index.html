@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">mqriskR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -32,6 +32,34 @@
 
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.1.2" id="mqriskr-012">mqriskR 0.1.2<a class="anchor" aria-label="anchor" href="#mqriskr-012"></a></h2><p class="text-muted">CRAN release: 2026-12-01</p>
+<div class="section level3">
+<h3 id="improvements-and-corrections-0-1-2">Improvements and Corrections<a class="anchor" aria-label="anchor" href="#improvements-and-corrections-0-1-2"></a></h3>
+<div class="section level4">
+<h4 id="universal-life-insurance-chapter-0-1-2">Universal Life Insurance (Chapter 16)<a class="anchor" aria-label="anchor" href="#universal-life-insurance-chapter-0-1-2"></a></h4>
+<ul><li>Clarified the AG 38 reserve components returned by <code><a href="../reference/ag38_reserve_ul.html">ag38_reserve_ul()</a></code>.</li>
+<li>Added <code>total_ag38_reserve</code>, representing the actual reserve determined in Step (8) of the AG 38 procedure.</li>
+<li>Clarified the distinction between the total AG 38 reserve, increased basic reserve, and reduced deficiency reserve.</li>
+<li>Updated companion R scripts for Example 16.11 and Exercise 16-13.</li>
+</ul></div>
+<div class="section level4">
+<h4 id="documentation-0-1-2">Documentation<a class="anchor" aria-label="anchor" href="#documentation-0-1-2"></a></h4>
+<ul><li>Updated AG 38 documentation to align with the revised Seventh Edition of Models for Quantifying Risk.</li>
+</ul></div>
+<div class="section level4">
+<h4 id="testing-0-1-2">Testing<a class="anchor" aria-label="anchor" href="#testing-0-1-2"></a></h4>
+<ul><li>Expanded unit tests to verify AG 38 reserve components under zero and nonzero deficiency reserves.</li>
+<li>Updated tests for scalar and vectorized outputs.</li>
+</ul></div>
+</div>
+<div class="section level3">
+<h3 id="compatibility-0-1-2">Compatibility<a class="anchor" aria-label="anchor" href="#compatibility-0-1-2"></a></h3>
+<ul><li>Retained <code>final_reserve</code> as an alias for <code>increased_basic_reserve</code> for backward compatibility.</li>
+<li>Existing function arguments and numerical calculations remain unchanged.</li>
+<li>The AG 38 output includes an additional named field.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.1" id="mqriskr-011">mqriskR 0.1.1<a class="anchor" aria-label="anchor" href="#mqriskr-011"></a></h2><p class="text-muted">CRAN release: 2026-07-27</p>
 <div class="section level3">
