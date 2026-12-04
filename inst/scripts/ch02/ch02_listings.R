@@ -96,15 +96,21 @@ c(EX = EX, EX_alt = EX_alt, VarX = VarX, Var_alt = Var_alt)
 
 
 
-## Listing 2.6: Verification of the double expectation theorem (continuous example)
+## Listing 2.6: Application of the double expectation theorem (continuous example)
 # X ~ Unif(0,12), Y | X=x ~ Unif(0,x)
 
-EX <- 6
-VarX <- 12
-EX2 <- VarX + EX^2  # E[X^2]
+# Moments of X
+EX <- 12 / 2
+VarX <- 12^2 / 12
+EX2 <- VarX + EX^2
 
-EY <- 0.5 * EX
-VarY <- (1/12) * EX2 + (1/4) * VarX
+# E[Y] = E[E[Y | X]]
+EY <- EX / 2
+
+# Var(Y) = E[Var(Y | X)] + Var(E[Y | X])
+E_VarY_given_X <- EX2 / 12
+Var_EY_given_X <- VarX / 4
+
+VarY <- E_VarY_given_X + Var_EY_given_X
 
 c(EY = EY, VarY = VarY)
-
