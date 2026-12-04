@@ -25,6 +25,9 @@ F
 mu <- 10
 sigma <- 2
 
+# Density at x = 12
+dnorm(12, mean = mu, sd = sigma)
+
 # Probability: P(X <= 12)
 pnorm(12, mean = mu, sd = sigma)
 
