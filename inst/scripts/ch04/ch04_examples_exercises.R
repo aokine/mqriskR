@@ -1,164 +1,263 @@
-# Chapter 4: R solution support (selected exercises)
-# Exercises: 4-5 and 4-9
+# Chapter 4: Optional R Checks
+# Exercises 4-5 and 4-9
 #
-# Goal:
-# - Simulate/compute the one-year claim risk for a small term insurer.
-# - Explore "How many policies should we sell?" and "How much capital is needed?"
+# These exercises are open-ended and do not have unique
+# numerical answers. The following analyses illustrate
+# how an insurer might evaluate portfolio risk and
+# capital adequacy under simplified assumptions.
 #
-# Model (simple, explicit assumptions):
-# - One-year renewable term, benefit = 1000
-# - Premium per policy = 50
-# - Initial paid-in capital (given by exercise)
-# - Number of insured lives = n
-# - Each life has independent probability q of dying within 1 year
-# - Claim count ~ Binomial(n, q), aggregate claims = 1000 * ClaimCount
+# Assumptions:
+# - Claims are independent across insured lives.
+# - Each insured life has the same claim probability q.
+# - All premiums are collected at the beginning of the year.
+# - Claims are evaluated in aggregate at the end of the year.
+# - Expenses, interest, and reinsurance are ignored.
 #
-# NOTE: Exercise 4-5 and 4-9 do NOT specify q.
-# So we treat q as a parameter and do sensitivity analysis.
-#
-# --- Helpers ---------------------------------------------------------------
+# Neither exercise specifies a claim probability.
+# Therefore, q is treated as a sensitivity parameter.
 
-simulate_one_year <- function(n, q, benefit = 1000, prem = 50, capital = 2000,
-                              n_sims = 200000, seed = 1) {
-  set.seed(seed)
-  claims_count <- rbinom(n_sims, size = n, prob = q)
-  claims <- benefit * claims_count
-  premium_income <- prem * n
 
-  ending_surplus <- capital + premium_income - claims
-  ruined <- ending_surplus < 0
+# --------------------------------------------------
+# Common functions
+# --------------------------------------------------
 
-  list(
-    n = n, q = q, benefit = benefit, prem = prem, capital = capital,
-    prob_ruin = mean(ruined),
-    expected_claims = benefit * n * q,
-    expected_profit = capital + premium_income - benefit * n * q,
-    ending_surplus = ending_surplus
-  )
+# Exact probability of end-of-year insolvency
+prob_ruin <- function(n, q, capital,
+                      benefit = 1000, prem = 50) {
+
+  # Maximum number of claims the insurer can pay
+  k <- floor((capital + n * prem) / benefit)
+
+  # Probability that the claim count exceeds k
+  pbinom(k, size = n, prob = q, lower.tail = FALSE)
 }
 
-# Exact (non-simulation) probability of ruin under Binomial claims:
-# Ruin occurs if capital + prem*n - benefit*X < 0  =>  X > (capital + prem*n)/benefit
-prob_ruin_exact <- function(n, q, benefit = 1000, prem = 50, capital = 2000) {
-  threshold <- (capital + prem * n) / benefit
-  k0 <- floor(threshold)  # ruin if X >= k0 + 1
-  if (k0 >= n) return(0)
-  if (k0 < 0) return(1)
-  pbinom(k0, size = n, prob = q, lower.tail = FALSE)  # P[X > k0]
+
+# Minimum capital for a target insolvency probability
+required_capital <- function(n, q, alpha = 0.01,
+                             benefit = 1000, prem = 50) {
+
+  # Claim count at the (1 - alpha) quantile
+  k <- qbinom(1 - alpha, size = n, prob = q)
+
+  # Required capital after allowing for premium income
+  max(0, benefit * k - n * prem)
 }
 
-# Capital required for a target ruin probability alpha:
-# Find smallest capital such that P(ruin) <= alpha.
-required_capital_for_ruin <- function(n, q, alpha = 0.01, benefit = 1000, prem = 50,
-                                      cap_grid = seq(0, 200000, by = 100)) {
-  pr <- vapply(cap_grid, function(c0) prob_ruin_exact(n, q, benefit, prem, c0), numeric(1))
-  idx <- which(pr <= alpha)
-  if (length(idx) == 0) return(NA_real_)
-  cap_grid[min(idx)]
+
+# Simulate end-of-year surplus
+simulate_surplus <- function(n, q, capital,
+                             benefit = 1000, prem = 50,
+                             n_sims = 10000) {
+
+  claims <- rbinom(n_sims, size = n, prob = q)
+
+  capital + n * prem - benefit * claims
 }
 
-# Risk measures (VaR / TVaR) of aggregate claims, for a given n,q:
-claims_risk_measures <- function(n, q, p = 0.99, benefit = 1000) {
-  # Claim count distribution is Binomial(n,q)
-  # VaR of claims is benefit * quantile of Binomial
-  k_var <- qbinom(p, size = n, prob = q)
-  var_claims <- benefit * k_var
 
-  # TVaR (conditional tail mean) for discrete distribution:
-  ks <- 0:n
-  probs <- dbinom(ks, size = n, prob = q)
-  claims <- benefit * ks
+# --------------------------------------------------
+# Exercise 4-5: Risk Mitigation, Inc.
+# --------------------------------------------------
 
-  tail <- claims >= var_claims
-  tvar_claims <- sum(claims[tail] * probs[tail]) / sum(probs[tail])
+capital <- 2000
+benefit <- 1000
+prem <- 50
 
-  list(VaR = var_claims, TVaR = tvar_claims, k_var = k_var)
-}
+# Illustrative claim probabilities
+q_values <- c(0.01, 0.02, 0.04, 0.05, 0.06)
 
-# --- Exercise 4-5 ----------------------------------------------------------
-# Risk Mitigation, Inc.:
-# capital = 2000, benefit = 1000, prem = 50
-# Question asks how many policies to sell and how much capital to hold.
+# Candidate portfolio sizes
+n_values <- c(10, 20, 50, 100, 200, 500, 1000)
+
+
+# (1) How many policies should the insurer sell?
 #
-# We'll explore ruin probabilities for a range of n under plausible q values.
+# Compare insolvency probabilities and expected profits
+# across portfolio sizes and claim probabilities.
 
-ex4_5_analysis <- function(q_values = c(0.001, 0.002, 0.005, 0.01),
-                           n_values = c(10, 20, 30, 40, 50, 75, 100, 150, 200),
-                           capital = 2000, benefit = 1000, prem = 50,
-                           alpha_targets = c(0.10, 0.05, 0.01)) {
+res_4_5 <- expand.grid(
+  n = n_values,
+  q = q_values
+)
 
-  out <- list()
+res_4_5$prob_ruin <- mapply(
+  function(n, q) prob_ruin(n, q, capital, benefit, prem),
+  res_4_5$n, res_4_5$q
+)
 
-  for (q in q_values) {
-    tab <- data.frame(
-      n = n_values,
-      q = q,
-      prob_ruin = NA_real_,
-      expected_claims = NA_real_,
-      expected_profit_ex_capital = NA_real_  # premium - expected claims
-    )
+res_4_5$expected_profit <-
+  res_4_5$n * (prem - benefit * res_4_5$q)
 
-    for (i in seq_along(n_values)) {
-      n <- n_values[i]
-      tab$prob_ruin[i] <- prob_ruin_exact(n, q, benefit, prem, capital)
-      tab$expected_claims[i] <- benefit * n * q
-      tab$expected_profit_ex_capital[i] <- prem * n - benefit * n * q
-    }
+print(res_4_5)
 
-    # Capital requirement for fixed n and target ruin probs
-    cap_req <- expand.grid(n = n_values, alpha = alpha_targets)
-    cap_req$q <- q
-    cap_req$cap_required <- mapply(
-      function(n, alpha) required_capital_for_ruin(n, q, alpha, benefit, prem),
-      cap_req$n, cap_req$alpha
-    )
 
-    out[[paste0("q=", q)]] <- list(table = tab, capital_requirements = cap_req)
-  }
-
-  out
-}
-
-# Run and print a compact view:
-res_4_5 <- ex4_5_analysis()
-
-# Print a quick summary for one q (you can change which one):
-print(res_4_5[["q=0.005"]]$table)
-print(res_4_5[["q=0.005"]]$capital_requirements)
-
-# --- Exercise 4-9 ----------------------------------------------------------
-# New Beginnings, Inc.:
-# capital = 3000, and a client wants 1,000 one-year policies.
+# Interpretation:
+# Selling more policies can improve diversification,
+# but the appropriate portfolio size depends on the
+# claim probability, premium adequacy, available
+# capital, and the insurer's tolerance for insolvency.
 #
-# We quantify the concentration risk via ruin probability and capital needed.
+# The expected profit per policy is 50 - 1000*q.
+# Ignoring expenses, the break-even claim probability
+# is therefore 0.05.
+#
+# If q > 0.05, expected profit is negative.
+# Diversification cannot correct inadequate pricing.
 
-ex4_9_analysis <- function(q = 0.005, n = 1000, capital = 3000,
-                           benefit = 1000, prem = 50,
-                           alpha_targets = c(0.10, 0.05, 0.01, 0.001)) {
 
-  pr <- prob_ruin_exact(n, q, benefit, prem, capital)
-  rm <- claims_risk_measures(n, q, p = 0.99, benefit = benefit)
+# (2) How much capital should the insurer hold?
+#
+# Assume an illustrative maximum acceptable
+# insolvency probability of 1%.
 
-  cap_req <- data.frame(
-    alpha = alpha_targets,
-    cap_required = vapply(alpha_targets, function(a)
-      required_capital_for_ruin(n, q, a, benefit, prem), numeric(1)
-    )
-  )
+alpha <- 0.01
 
-  list(
-    inputs = list(n = n, q = q, capital = capital, benefit = benefit, prem = prem),
-    prob_ruin = pr,
-    claims_VaR_99 = rm$VaR,
-    claims_TVaR_99 = rm$TVaR,
-    capital_requirements = cap_req
-  )
-}
+res_4_5$capital_required <- mapply(
+  function(n, q) required_capital(
+    n, q, alpha, benefit, prem
+  ),
+  res_4_5$n, res_4_5$q
+)
 
-res_4_9 <- ex4_9_analysis(q = 0.005, n = 1000, capital = 3000)
+print(res_4_5)
+
+
+# Interpretation:
+# Compare the required capital with the available
+# capital of 2000.
+#
+# Portfolio sizes requiring more than 2000 would
+# require additional capital, changes in pricing,
+# reduced exposure, or other risk-management measures.
+
+
+# Optional simulation for an illustrative scenario
+
+set.seed(1)
+
+surplus <- simulate_surplus(
+  n = 100, q = 0.04, capital = capital
+)
+
+c(
+  simulated_prob_ruin = mean(surplus < 0),
+  exact_prob_ruin = prob_ruin(100, 0.04, capital),
+  mean_surplus = mean(surplus),
+  q05_surplus = unname(quantile(surplus, 0.05))
+)
+
+
+# (3) What happens if there are no claims?
+#
+# Suppose the insurer sells 100 policies.
+
+n <- 100
+
+premium_income <- n * prem
+claim_expenses <- 0
+profit <- premium_income - claim_expenses
+ending_surplus <- capital + profit
+
+c(
+  initial_capital = capital,
+  premium_income = premium_income,
+  claim_expenses = claim_expenses,
+  profit = profit,
+  ending_surplus = ending_surplus
+)
+
+
+# Interpretation:
+# Under the simplified assumptions, premium income
+# is 5000 and profit is 5000.
+# Ending surplus is therefore 7000.
+#
+# The initial paid-in capital is a contribution
+# from shareholders, not income or profit.
+#
+# Actual insurance accounting would also consider
+# expenses, reserves, and other liabilities.
+
+
+# --------------------------------------------------
+# Exercise 4-9: New Beginnings, Inc.
+# --------------------------------------------------
+
+capital <- 3000
+benefit <- 1000
+
+# Premium is not specified in Exercise 4-9.
+# Assume the same premium as in Exercise 4-5.
+prem <- 50
+
+
+# (1) Compare accepting the entire group with
+# accepting smaller blocks of employees.
+
+n_values <- c(100, 250, 500, 1000)
+q_values <- c(0.01, 0.02, 0.04, 0.05, 0.06)
+
+res_4_9 <- expand.grid(
+  n = n_values,
+  q = q_values
+)
+
+res_4_9$prob_ruin <- mapply(
+  function(n, q) prob_ruin(n, q, capital, benefit, prem),
+  res_4_9$n, res_4_9$q
+)
+
+res_4_9$capital_required <- mapply(
+  function(n, q) required_capital(
+    n, q, 0.01, benefit, prem
+  ),
+  res_4_9$n, res_4_9$q
+)
+
 print(res_4_9)
 
-# Optional: Monte Carlo sanity check for 4-9 (can be slow at large n_sims)
-# sim_4_9 <- simulate_one_year(n = 1000, q = 0.005, capital = 3000, n_sims = 200000)
-# sim_4_9$prob_ruin
+
+# Interpretation:
+# Accepting all 1000 employees increases the insurer's
+# exposure substantially. Under independent claims
+# and adequate pricing, a larger portfolio may benefit
+# from diversification.
+#
+# However, if pricing is inadequate, accepting more
+# policies can increase the likelihood of insolvency.
+#
+# The insurer should evaluate whether its initial
+# capital of 3000 is sufficient for the proposed
+# portfolio.
+
+
+# (2) What additional risks arise from insuring
+# employees of the same company?
+#
+# The independent binomial model does not capture
+# potential dependence among employee claims.
+#
+# Employees may share occupational, geographical,
+# or other common exposures. A single event could
+# therefore generate multiple claims.
+#
+# Such dependence may reduce the diversification
+# benefits suggested by the independent model.
+
+
+# (3) How could the insurer reduce these risks?
+#
+# Possible risk-management measures include:
+#
+# - Obtaining additional capital.
+# - Purchasing appropriate reinsurance.
+# - Limiting exposure to a single employer.
+# - Diversifying across employers and industries.
+# - Evaluating occupational and other shared risks.
+# - Adjusting premiums to reflect the underlying risk.
+#
+# There is no unique optimal decision. The appropriate
+# strategy depends on the insurer's financial resources,
+# risk assessment, and tolerance for insolvency.
 

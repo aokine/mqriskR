@@ -86,7 +86,7 @@ state1 <- 2
 state2 <- 3
 
 pi <- c(1, 0, 0)  # start in State 0 at time 0
-N <- 15           # compute partial sums through time N
+N <- 15           # compute expected payments through time N
 
 pay_a <- numeric(N + 1)  # payments for part (a)
 pay_b <- numeric(N + 1)  # payments for part (b)
@@ -104,6 +104,5 @@ for (t in 0:N) {
   } else {pi <- drop(pi %*% Pk)}}
 }
 
-sum(pay_a)  # partial expected value of payments in (a) through time N
-sum(pay_b)  # partial expected value of payments in (b) through time N
-
+sum(pay_a)  # total expected value of payments in (a)
+sum(pay_b)  # total expected value of payments in (b)

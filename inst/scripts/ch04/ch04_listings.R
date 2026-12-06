@@ -7,7 +7,9 @@ simulate_one_year <- function(n_policies, p_claim, benefit, premium, capital, n_
   list(
     ruin_prob = mean(end_capital < 0),
     mean_end_capital = mean(end_capital),
-    q05_end_capital = unname(quantile(end_capital, 0.05))
+    q05_end_capital = unname(quantile(end_capital, 0.05)),
+    gap_per_policy = (mean(end_capital) -
+                        unname(quantile(end_capital, 0.05))) / n_policies
   )
 }
 benefit <- 1000
