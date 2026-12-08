@@ -46,7 +46,7 @@ print(axn_val)
 
 
 
-## Listing 4.4: Verification of deferred annuity identities
+## Listing 8.4: Verification of deferred annuity identities
 library(mqriskR)
 
 x <- 40
@@ -63,8 +63,6 @@ right2 <- nEx(x = x, n = n, i = i, model = "uniform", omega = 100) *
   ax(x + n, i = i, model = "uniform", omega = 100)
 
 round(c(deferred = left, identity1 = right1, identity2 = right2), 10)
-
-
 
 
 ## Listing 8.5: Comparison of annual, m-thly, and continuous whole life annuity values

@@ -123,7 +123,7 @@ round(c(
 ), 5)
 
 
-# Exercise 9.4 R Check: whole life premium with premiums increasing at interest
+# Exercise 9-4 R Check: whole life premium with premiums increasing at interest
 
 i <- 0.05
 v <- 1 / (1 + i)
@@ -149,7 +149,7 @@ round(c(
 ), 5)
 
 
-# Exercise 9.5 R Check: mortgage-protection decreasing term premium
+# Exercise 9-5 R Check: mortgage-protection decreasing term premium
 
 loan <- 100000
 i <- 0.05
@@ -178,7 +178,7 @@ round(c(
 
 
 
-# Exercise 9.10 R Check: expected present value of loss from given variance and moments
+# Exercise 9-10 R Check: expected present value of loss from given variance and moments
 
 Ax <- 0.29224
 A2x <- 0.11723
@@ -199,7 +199,7 @@ round(c(
 
 
 
-# Exercise 9.13 R Check: aggregate-loss premium target and portfolio sensitivity
+# Exercise 9-13 R Check: aggregate-loss premium target and portfolio sensitivity
 
 Ax <- 0.24905
 A2x <- 0.09476
@@ -249,9 +249,9 @@ legend("topright",
        lty = c(1, 2, 3, 4), lwd = c(2, 2, 2, 1), bty = "n")
 
 
-# Exercise 9.25 R Check: monthly versus semiannual true fractional premiums under UDD
+# Exercise 9-25 R Check: monthly versus semiannual true fractional premiums under UDD
 
-x# R Check: monthly versus semiannual true fractional premiums under UDD
+# R Check: monthly versus semiannual true fractional premiums under UDD
 
 A_term <- 0.015
 adot_temp <- 8
@@ -287,7 +287,7 @@ round(c(
 
 
 
-# Exercise 9.27 R Check: gross premium with expenses
+# Exercise 9-27 R Check: gross premium with expenses
 
 adot_x_20 <- 10
 adot_x <- 20
