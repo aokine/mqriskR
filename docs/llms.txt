@@ -1,14 +1,18 @@
 # mqriskR
 
-**mqriskR** provides a comprehensive collection of functions for
-actuarial mathematics and life contingency modeling. It supports
-actuarial present values, premiums, reserves, pensions, multiple-life
-models, multiple-decrement models, mortality improvement, and both life
-table and parametric survival model calculations using standard
-actuarial notation.
+**mqriskR** is an R package for actuarial mathematics, life contingency
+modeling, and quantitative risk analysis.
 
-The package is designed to support actuarial education, professional
-exam preparation, research, and reproducible actuarial analysis.
+The package provides a comprehensive collection of functions for
+survival models, life tables, insurance and annuity valuation, premium
+calculations, policy reserves, multiple-life models, multiple-decrement
+models, universal life insurance, profit analysis, and pension
+valuation.
+
+Designed around standard actuarial notation, `mqriskR` connects
+actuarial theory with practical computation and supports actuarial
+education, professional exam preparation, research, and reproducible
+actuarial analysis.
 
 ## Installation
 
@@ -19,7 +23,7 @@ Install the stable release from CRAN:
 install.packages("mqriskR")
 ```
 
-Or install the development version from GitHub:
+Alternatively, install the development version from GitHub:
 
 ``` r
 
@@ -27,16 +31,40 @@ Or install the development version from GitHub:
 remotes::install_github("aokine/mqriskR")
 ```
 
-## Example
-
-Compute the actuarial present value of a whole life annuity under a
-uniform distribution of deaths.
+Load the package:
 
 ``` r
 
 library(mqriskR)
+```
 
-ax(
+## Quick Start
+
+### Parametric Survival Models
+
+Compute actuarial present values and net premiums under De Moivre’s
+mortality model (uniform distribution of deaths).
+
+``` r
+
+# Whole life insurance
+Ax(
+  x = 40,
+  i = 0.05,
+  model = "uniform",
+  omega = 100
+)
+
+# Whole life annuity-due
+adotx(
+  x = 40,
+  i = 0.05,
+  model = "uniform",
+  omega = 100
+)
+
+# Annual net premium
+Px(
   x = 40,
   i = 0.05,
   model = "uniform",
@@ -44,63 +72,290 @@ ax(
 )
 ```
 
+The function names follow standard actuarial notation, making it easier
+to translate mathematical expressions into R computations.
+
+### Life Table Calculations
+
+The package also supports actuarial calculations using life table data.
+
+``` r
+
+# Load the mortality data included with the package
+lt_data <- read.csv(
+  system.file(
+    "extdata", "LifeTable.csv",
+    package = "mqriskR"
+  )
+)
+
+# Close the life table
+lt_data_closed <- rbind(
+  lt_data,
+  data.frame(
+    x = max(lt_data$x) + 1,
+    lx = 0
+  )
+)
+
+# Construct a life table object
+lt <- life_table(
+  x = lt_data_closed$x,
+  lx = lt_data_closed$lx
+)
+```
+
+Many functions support vectorized inputs, allowing actuarial quantities
+to be computed simultaneously for multiple ages.
+
+``` r
+
+ages <- c(20, 40, 60, 80)
+
+data.frame(
+  Age = ages,
+  Ax = Ax(x = ages, i = 0.06, tbl = lt),
+  adotx = adotx(x = ages, i = 0.06, tbl = lt),
+  Px = Px(x = ages, i = 0.06, tbl = lt)
+)
+```
+
+This provides a convenient framework for constructing actuarial tables,
+comparing insurance contracts, and investigating the effects of
+different model assumptions.
+
 ## Main Features
 
-- Life insurance present values
-- Life annuities (discrete, continuous, and m-thly)
-- Premium calculations
-- Policy reserve calculations
-- Pension mathematics
-- Survival probabilities
-- Multiple-life models
-- Multiple-decrement models
-- Mortality improvement projections
-- Spot interest rate models
-- Variable interest models
+### Interest Theory and Survival Models
+
+- Interest and discount calculations
+- Parametric survival models
+- Mortality and survival probabilities
+- Ultimate and select life tables
+- Mortality improvement and projections
+- Variable and spot interest rate models
+
+### Insurance and Annuity Valuation
+
+- Whole life, term, endowment, pure endowment, and deferred insurance
+- Whole life, temporary, and deferred life annuities
+- Discrete, continuous, and fractional-payment models
+- Second moments and variances of insurance present value random
+  variables
+- Actuarial identities and approximation methods
+- Uniform distribution of deaths and Woolhouse approximations
+
+### Insurance Pricing and Reserving
+
+- Net premium calculations
+- Gross premium calculations incorporating expenses
+- Limited-payment insurance premiums
+- Expected values and variances of loss random variables
+- Prospective and retrospective policy reserves
+- Modified and fractional-duration reserves
+- Gross premium and expense reserves
+- Mortality, interest, and expense gain and loss analysis
+
+### Multiple-Life and Multiple-Decrement Models
+
+- Joint-life and last-survivor models
+- Contingent insurance and reversionary annuities
+- Multiple-decrement tables and probabilities
+- Associated single-decrement models
+- Multiple-decrement insurance and annuity valuation
+- Multi-state actuarial models
+
+### Advanced Actuarial Applications
+
+- Universal life insurance
+- Equity-indexed universal life insurance
+- Secondary guarantee reserve calculations
+- Profit testing and profitability analysis
+- Pension benefit valuation
+- Defined benefit and defined contribution pension models
+- Pension funding methods
+
+### Computational Capabilities
+
 - Support for both life tables and parametric survival models
-- Functions using standard actuarial notation
+- Vectorized calculations across multiple ages and other inputs
+- Standard actuarial notation in function names
+- Reproducible numerical examples
+- Extensive function documentation
+- Companion computational scripts
 
-## Latest Release (Version 0.1.2)
+## Learning Resources
 
-Version 0.1.2 builds on the improvements introduced in Version 0.1.1,
-with further refinements to package functionality, documentation, and
-numerical examples.
+The package website provides documentation, tutorials, computational
+examples, and practical actuarial applications.
 
-Highlights include:
+### Getting Started
 
-- Improved support for life table objects
-- Expanded vectorized input support
-- Improved handling of finite life tables
-- More consistent behavior across related functions
-- Enhanced input validation and error handling
-- Clarified AG 38 reserve calculations for universal life insurance
-- Improved documentation and expanded unit test coverage
-- Updated companion R scripts to align with the Seventh Edition of
-  Models for Quantifying Risk
+Begin with the [Getting Started with
+mqriskR](https://aokine.github.io/mqriskR/articles/getting-started.html)
+vignette for an introduction to the main capabilities of the package.
 
-Existing function arguments and numerical behavior remain unchanged. The
-AG 38 reserve calculation now includes an additional named output for
-the total AG 38 reserve.
+### Foundations of Actuarial Modeling
 
-For a complete history of package updates, see
-[NEWS.md](https://aokine.github.io/mqriskR/NEWS.md).
+- **[Working with Life
+  Tables](https://aokine.github.io/mqriskR/articles/articles/life-tables.html):**
+  Constructing life table objects, computing mortality and survival
+  probabilities, and performing vectorized actuarial calculations.
+
+- **[Life Insurance and Annuity
+  Valuation](https://aokine.github.io/mqriskR/articles/articles/insurance-annuities.html):**
+  Computing actuarial present values, second moments, and variances for
+  different insurance and annuity contracts, and verifying actuarial
+  identities.
+
+### Insurance Pricing and Reserving
+
+- **[Premiums and Loss Random
+  Variables](https://aokine.github.io/mqriskR/articles/articles/premiums-loss.html):**
+  Computing net premiums, analyzing loss random variables, and
+  investigating the effects of premium loadings.
+
+- **[Policy Reserves and Future
+  Loss](https://aokine.github.io/mqriskR/articles/articles/reserves.html):**
+  Computing policy reserves, examining reserve trajectories, and
+  analyzing conditional future loss random variables.
+
+- **[Gross Premiums and Expense
+  Reserves](https://aokine.github.io/mqriskR/articles/articles/gross-premiums-reserves.html):**
+  Incorporating expenses into insurance pricing and reserving, and
+  investigating alternative expense assumptions.
+
+### Actuarial Risk and Applications
+
+- **[Actuarial Risk and Sensitivity
+  Analysis](https://aokine.github.io/mqriskR/articles/articles/risk-sensitivity.html):**
+  Investigating the effects of changes in mortality, interest rates, and
+  expenses, and examining risk at both the individual policy and
+  portfolio levels.
+
+These resources demonstrate how actuarial functions can be combined to
+verify theoretical results, investigate model behavior, perform
+sensitivity analyses, and develop more comprehensive actuarial models.
+
+Visit the
+[Articles](https://aokine.github.io/mqriskR/articles/index.html) page
+for the complete collection of available tutorials.
+
+## Companion to Models for Quantifying Risk
+
+The `mqriskR` package serves as a computational companion to the Seventh
+Edition of *Models for Quantifying Risk*.
+
+The package supports the integration of R into actuarial education by
+allowing readers to:
+
+- Reproduce numerical examples from the textbook
+- Verify actuarial formulas and mathematical identities
+- Investigate alternative model assumptions
+- Perform sensitivity analyses
+- Explore actuarial concepts through computational examples and
+  graphical illustrations
+- Extend textbook examples to more complex actuarial applications
+
+Chapter-specific R scripts accompanying the textbook are included with
+the package.
+
+For example, the location of the Chapter 8 scripts can be obtained
+using:
+
+``` r
+
+system.file(
+  "scripts", "ch08",
+  package = "mqriskR"
+)
+```
+
+The companion scripts are also available in the [GitHub
+repository](https://github.com/aokine/mqriskR).
+
+Although developed in conjunction with the textbook, `mqriskR` can also
+be used independently for actuarial education, research, and
+professional applications.
 
 ## Intended Audience
 
 The package is intended for:
 
 - Actuarial students preparing for professional examinations
-- University instructors teaching actuarial mathematics
-- Researchers developing actuarial methods
+- University instructors teaching actuarial mathematics and life
+  contingencies
+- Researchers developing and evaluating actuarial methods
 - Practicing actuaries requiring transparent and reproducible
   calculations
+- Other professionals interested in actuarial mathematics and
+  quantitative risk modeling
 
 ## Documentation
 
-Complete documentation for all exported functions is available on the
-pkgdown website:
+Complete documentation for exported functions is available on the
+package website.
 
-<https://aokine.github.io/mqriskR/>
+- [Package Website](https://aokine.github.io/mqriskR/)
+- [Function
+  Reference](https://aokine.github.io/mqriskR/reference/index.html)
+- [Articles and
+  Tutorials](https://aokine.github.io/mqriskR/articles/index.html)
+- [CRAN Package Page](https://CRAN.R-project.org/package=mqriskR)
+- [GitHub Repository](https://github.com/aokine/mqriskR)
+
+Documentation is also available directly within R.
+
+``` r
+
+# Package documentation
+help(package = "mqriskR")
+
+# Documentation for individual functions
+?Ax
+?life_table
+?Px
+?tVx
+```
+
+## Latest Release (Version 0.1.2)
+
+Version 0.1.2 builds on the improvements introduced in Version 0.1.1,
+with further refinements to package functionality, documentation, and
+computational examples.
+
+Recent improvements include:
+
+- Enhanced life table support and vectorized calculations
+- Improved handling of finite life tables
+- More consistent behavior across related functions
+- Enhanced input validation and error handling
+- Clarified AG 38 reserve calculations for universal life insurance
+- Improved documentation and expanded unit test coverage
+- Updated companion R scripts to align with the Seventh Edition of
+  *Models for Quantifying Risk*
+
+The AG 38 reserve calculation now includes an additional named output
+for the total AG 38 reserve, while retaining the existing output fields
+for backward compatibility.
+
+For a complete history of package updates, see
+[NEWS.md](https://aokine.github.io/mqriskR/NEWS.md).
+
+## Citation
+
+If you use `mqriskR` in academic research, publications, teaching
+materials, or other scholarly work, please cite the package.
+
+The recommended citation can be obtained directly in R:
+
+``` r
+
+citation("mqriskR")
+```
+
+Package DOI:
+[10.32614/CRAN.package.mqriskR](https://doi.org/10.32614/CRAN.package.mqriskR)
 
 ## References
 
@@ -114,9 +369,24 @@ references, including:
   Mathematics for Life Contingent Risks* (2nd ed.). Cambridge University
   Press.
 
+## Feedback and Contributions
+
+Feedback, suggestions, and reports of potential issues are welcome.
+
+Please use the [GitHub Issues](https://github.com/aokine/mqriskR/issues)
+page to report bugs, suggest improvements, or request additional
+functionality.
+
+## License
+
+The `mqriskR` package is released under the MIT License.
+
 # Package index
 
 ## Interest Theory
+
+Interest rate conversions, discounting, cash flow valuation, and
+annuities-certain.
 
 - [`interest_convert()`](https://aokine.github.io/mqriskR/reference/interest_convert.md)
   : Convert between compound-interest quantities
@@ -130,6 +400,9 @@ references, including:
   : Present value of a level annuity-certain
 
 ## Survival Models
+
+Survival distributions, mortality probabilities, hazard functions, and
+life expectancies.
 
 - [`S0()`](https://aokine.github.io/mqriskR/reference/S0.md) : Survival
   function for age-at-failure
@@ -153,6 +426,9 @@ references, including:
 
 ## Life Tables
 
+Construction and manipulation of life tables, mortality probabilities,
+and life expectancies.
+
 - [`S0_to_lx()`](https://aokine.github.io/mqriskR/reference/S0_to_lx.md)
   : Convert survival probabilities to life-table values
 - [`lx_to_S0()`](https://aokine.github.io/mqriskR/reference/lx_to_S0.md)
@@ -175,6 +451,29 @@ references, including:
   n-year survival probability from a life table
 - [`nqx()`](https://aokine.github.io/mqriskR/reference/nqx.md) : Compute
   n-year death probability from a life table
+- [`nmxq()`](https://aokine.github.io/mqriskR/reference/nmxq.md) :
+  Deferred death probability from a life table
+- [`nkqx()`](https://aokine.github.io/mqriskR/reference/nkqx.md) :
+  Curtate death probability from a life table
+- [`tpx_tab()`](https://aokine.github.io/mqriskR/reference/tpx_tab.md) :
+  Fractional survival probability from a life table
+- [`tqx_tab()`](https://aokine.github.io/mqriskR/reference/tqx_tab.md) :
+  Fractional failure probability from a life table
+- [`mux_tab()`](https://aokine.github.io/mqriskR/reference/mux_tab.md) :
+  Fractional force of mortality from a life table
+- [`fx_tab()`](https://aokine.github.io/mqriskR/reference/fx_tab.md) :
+  Fractional conditional density from a life table
+- [`ex_curtate_tab()`](https://aokine.github.io/mqriskR/reference/ex_curtate_tab.md)
+  : Curtate expectation of life from a life table
+- [`ex_complete_tab()`](https://aokine.github.io/mqriskR/reference/ex_complete_tab.md)
+  : Complete expectation of life from a life table
+- [`ex_temp_curtate_tab()`](https://aokine.github.io/mqriskR/reference/ex_temp_curtate_tab.md)
+  : Temporary curtate expectation of life from a life table
+- [`ex_temp_complete_tab()`](https://aokine.github.io/mqriskR/reference/ex_temp_complete_tab.md)
+  : Temporary complete expectation of life from a life table
+
+### Select and Ultimate Life Tables
+
 - [`select_life_table()`](https://aokine.github.io/mqriskR/reference/select_life_table.md)
   : Construct a select life table
 - [`lx_select()`](https://aokine.github.io/mqriskR/reference/lx_select.md)
@@ -185,135 +484,121 @@ references, including:
   : Select-life death probability
 - [`nmxq_select()`](https://aokine.github.io/mqriskR/reference/nmxq_select.md)
   : Deferred select-life death probability
-- [`tpx_tab()`](https://aokine.github.io/mqriskR/reference/tpx_tab.md) :
-  Fractional survival probability from a life table
-- [`tqx_tab()`](https://aokine.github.io/mqriskR/reference/tqx_tab.md) :
-  Fractional failure probability from a life table
-- [`mux_tab()`](https://aokine.github.io/mqriskR/reference/mux_tab.md) :
-  Fractional force of mortality from a life table
-- [`fx_tab()`](https://aokine.github.io/mqriskR/reference/fx_tab.md) :
-  Fractional conditional density from a life table
-- [`nmxq()`](https://aokine.github.io/mqriskR/reference/nmxq.md) :
-  Deferred death probability from a life table
-- [`nkqx()`](https://aokine.github.io/mqriskR/reference/nkqx.md) :
-  Curtate death probability from a life table
-- [`ex_curtate_tab()`](https://aokine.github.io/mqriskR/reference/ex_curtate_tab.md)
-  : Curtate expectation of life from a life table
-- [`ex_temp_curtate_tab()`](https://aokine.github.io/mqriskR/reference/ex_temp_curtate_tab.md)
-  : Temporary curtate expectation of life from a life table
-- [`ex_temp_complete_tab()`](https://aokine.github.io/mqriskR/reference/ex_temp_complete_tab.md)
-  : Temporary complete expectation of life from a life table
-- [`ex_complete_tab()`](https://aokine.github.io/mqriskR/reference/ex_complete_tab.md)
-  : Complete expectation of life from a life table
 
-## Contingent Payment Models
+## Mortality Improvement
 
-- [`double_force_i()`](https://aokine.github.io/mqriskR/reference/double_force_i.md)
-  : Effective annual interest at doubled force
-- [`double_force_delta()`](https://aokine.github.io/mqriskR/reference/double_force_delta.md)
-  : Doubled force of interest
-- [`udd_continuous_multiplier()`](https://aokine.github.io/mqriskR/reference/udd_continuous_multiplier.md)
-  : UDD multiplier for continuous insurance approximations
-- [`udd_mthly_multiplier()`](https://aokine.github.io/mqriskR/reference/udd_mthly_multiplier.md)
-  : UDD multiplier for m-thly insurance approximations
-- [`Abarx_udd()`](https://aokine.github.io/mqriskR/reference/Abarx_udd.md)
-  : UDD approximation of continuous whole life insurance
-- [`Abarxn1_udd()`](https://aokine.github.io/mqriskR/reference/Abarxn1_udd.md)
-  : UDD approximation of continuous term insurance
-- [`nAbarx_udd()`](https://aokine.github.io/mqriskR/reference/nAbarx_udd.md)
-  : UDD approximation of continuous deferred insurance
-- [`Abarxn_udd()`](https://aokine.github.io/mqriskR/reference/Abarxn_udd.md)
-  : UDD approximation of continuous endowment insurance
-- [`Ax_m_udd()`](https://aokine.github.io/mqriskR/reference/Ax_m_udd.md)
-  : UDD approximation of m-thly whole life insurance
-- [`Axn1_m_udd()`](https://aokine.github.io/mqriskR/reference/Axn1_m_udd.md)
-  : UDD approximation of m-thly term insurance
-- [`nAx_m_udd()`](https://aokine.github.io/mqriskR/reference/nAx_m_udd.md)
-  : UDD approximation of m-thly deferred insurance
-- [`Axn_m_udd()`](https://aokine.github.io/mqriskR/reference/Axn_m_udd.md)
-  : UDD approximation of m-thly endowment insurance
+Mortality projections and annuity valuation under mortality improvement
+assumptions.
+
+- [`qx_proj()`](https://aokine.github.io/mqriskR/reference/mortality_improvement_projection.md)
+  [`px_proj()`](https://aokine.github.io/mqriskR/reference/mortality_improvement_projection.md)
+  [`tpx_improved()`](https://aokine.github.io/mqriskR/reference/mortality_improvement_projection.md)
+  [`axn_improved()`](https://aokine.github.io/mqriskR/reference/mortality_improvement_projection.md)
+  [`naxn_improved()`](https://aokine.github.io/mqriskR/reference/mortality_improvement_projection.md)
+  [`ax_improved()`](https://aokine.github.io/mqriskR/reference/mortality_improvement_projection.md)
+  : Mortality improvement projection functions
+
+## Life Insurance Models
+
+Actuarial present values, second moments, variances, and covariances of
+insurance benefit random variables.
+
+### Annual Insurance Benefits
+
 - [`Ax()`](https://aokine.github.io/mqriskR/reference/Ax.md) : Whole
   life insurance APV
 - [`Axn1()`](https://aokine.github.io/mqriskR/reference/Axn1.md) : Term
   insurance APV
 - [`nEx()`](https://aokine.github.io/mqriskR/reference/nEx.md) : Pure
   endowment APV
-- [`nAx()`](https://aokine.github.io/mqriskR/reference/nAx.md) :
-  Deferred insurance APV
 - [`Axn()`](https://aokine.github.io/mqriskR/reference/Axn.md) :
   Endowment insurance APV
+- [`nAx()`](https://aokine.github.io/mqriskR/reference/nAx.md) :
+  Deferred insurance APV
+
+### Second Moments and Variances
+
 - [`A2x()`](https://aokine.github.io/mqriskR/reference/A2x.md) : Second
   moment of whole life insurance PV
 - [`A2xn1()`](https://aokine.github.io/mqriskR/reference/A2xn1.md) :
   Second moment of term insurance PV
 - [`A2nEx()`](https://aokine.github.io/mqriskR/reference/A2nEx.md) :
   Second moment of pure endowment PV
-- [`A2nAx()`](https://aokine.github.io/mqriskR/reference/A2nAx.md) :
-  Second moment of deferred insurance PV
 - [`A2xn()`](https://aokine.github.io/mqriskR/reference/A2xn.md) :
   Second moment of endowment insurance PV
+- [`A2nAx()`](https://aokine.github.io/mqriskR/reference/A2nAx.md) :
+  Second moment of deferred insurance PV
 - [`var_Ax()`](https://aokine.github.io/mqriskR/reference/var_Ax.md) :
   Variance of whole life insurance PV
 - [`var_Axn1()`](https://aokine.github.io/mqriskR/reference/var_Axn1.md)
   : Variance of term insurance PV
 - [`var_nEx()`](https://aokine.github.io/mqriskR/reference/var_nEx.md) :
   Variance of pure endowment PV
-- [`var_nAx()`](https://aokine.github.io/mqriskR/reference/var_nAx.md) :
-  Variance of deferred insurance PV
 - [`var_Axn()`](https://aokine.github.io/mqriskR/reference/var_Axn.md) :
   Variance of endowment insurance PV
+- [`var_nAx()`](https://aokine.github.io/mqriskR/reference/var_nAx.md) :
+  Variance of deferred insurance PV
 - [`cov_term_deferred()`](https://aokine.github.io/mqriskR/reference/cov_term_deferred.md)
   : Covariance of term and deferred insurance PVs
 - [`cov_term_endow()`](https://aokine.github.io/mqriskR/reference/cov_term_endow.md)
   : Covariance of term insurance and pure endowment PVs
+
+### Continuous Insurance Benefits
+
 - [`Abarx()`](https://aokine.github.io/mqriskR/reference/Abarx.md) :
   Continuous whole life insurance APV
 - [`Abarxn1()`](https://aokine.github.io/mqriskR/reference/Abarxn1.md) :
   Continuous term insurance APV
-- [`nAbarx()`](https://aokine.github.io/mqriskR/reference/nAbarx.md) :
-  Continuous deferred insurance APV
 - [`Abarxn()`](https://aokine.github.io/mqriskR/reference/Abarxn.md) :
   Continuous endowment insurance APV
+- [`nAbarx()`](https://aokine.github.io/mqriskR/reference/nAbarx.md) :
+  Continuous deferred insurance APV
 - [`A2barx()`](https://aokine.github.io/mqriskR/reference/A2barx.md) :
   Second moment of continuous whole life insurance PV
 - [`A2barxn1()`](https://aokine.github.io/mqriskR/reference/A2barxn1.md)
   : Second moment of continuous term insurance PV
-- [`A2nAbarx()`](https://aokine.github.io/mqriskR/reference/A2nAbarx.md)
-  : Second moment of continuous deferred insurance PV
 - [`A2barxn()`](https://aokine.github.io/mqriskR/reference/A2barxn.md) :
   Second moment of continuous endowment insurance PV
+- [`A2nAbarx()`](https://aokine.github.io/mqriskR/reference/A2nAbarx.md)
+  : Second moment of continuous deferred insurance PV
 - [`var_Abarx()`](https://aokine.github.io/mqriskR/reference/var_Abarx.md)
   : Variance of continuous whole life insurance PV
 - [`var_Abarxn1()`](https://aokine.github.io/mqriskR/reference/var_Abarxn1.md)
   : Variance of continuous term insurance PV
-- [`var_nAbarx()`](https://aokine.github.io/mqriskR/reference/var_nAbarx.md)
-  : Variance of continuous deferred insurance PV
 - [`var_Abarxn()`](https://aokine.github.io/mqriskR/reference/var_Abarxn.md)
   : Variance of continuous endowment insurance PV
+- [`var_nAbarx()`](https://aokine.github.io/mqriskR/reference/var_nAbarx.md)
+  : Variance of continuous deferred insurance PV
+
+### Fractional Insurance Benefits
+
 - [`Ax_m()`](https://aokine.github.io/mqriskR/reference/Ax_m.md) :
   m-thly whole life insurance APV
 - [`Axn1_m()`](https://aokine.github.io/mqriskR/reference/Axn1_m.md) :
   m-thly term insurance APV
-- [`nAx_m()`](https://aokine.github.io/mqriskR/reference/nAx_m.md) :
-  m-thly deferred insurance APV
 - [`Axn_m()`](https://aokine.github.io/mqriskR/reference/Axn_m.md) :
   m-thly endowment insurance APV
+- [`nAx_m()`](https://aokine.github.io/mqriskR/reference/nAx_m.md) :
+  m-thly deferred insurance APV
 - [`A2x_m()`](https://aokine.github.io/mqriskR/reference/A2x_m.md) :
   Second moment of m-thly whole life insurance PV
 - [`A2xn1_m()`](https://aokine.github.io/mqriskR/reference/A2xn1_m.md) :
   Second moment of m-thly term insurance PV
-- [`A2nAx_m()`](https://aokine.github.io/mqriskR/reference/A2nAx_m.md) :
-  Second moment of m-thly deferred insurance PV
 - [`A2xn_m()`](https://aokine.github.io/mqriskR/reference/A2xn_m.md) :
   Second moment of m-thly endowment insurance PV
+- [`A2nAx_m()`](https://aokine.github.io/mqriskR/reference/A2nAx_m.md) :
+  Second moment of m-thly deferred insurance PV
 - [`var_Ax_m()`](https://aokine.github.io/mqriskR/reference/var_Ax_m.md)
   : Variance of m-thly whole life insurance PV
 - [`var_Axn1_m()`](https://aokine.github.io/mqriskR/reference/var_Axn1_m.md)
   : Variance of m-thly term insurance PV
-- [`var_nAx_m()`](https://aokine.github.io/mqriskR/reference/var_nAx_m.md)
-  : Variance of m-thly deferred insurance PV
 - [`var_Axn_m()`](https://aokine.github.io/mqriskR/reference/var_Axn_m.md)
   : Variance of m-thly endowment insurance PV
+- [`var_nAx_m()`](https://aokine.github.io/mqriskR/reference/var_nAx_m.md)
+  : Variance of m-thly deferred insurance PV
+
+### Varying Insurance Benefits
+
 - [`IAx()`](https://aokine.github.io/mqriskR/reference/IAx.md) :
   Increasing whole life insurance
 - [`IAxn1()`](https://aokine.github.io/mqriskR/reference/IAxn1.md) :
@@ -331,7 +616,86 @@ references, including:
 - [`DAbarxn1()`](https://aokine.github.io/mqriskR/reference/DAbarxn1.md)
   : Piecewise-continuous decreasing n-year term insurance
 
-## Contingent Annuity Models
+### Insurance Valuation under UDD
+
+- [`udd_continuous_multiplier()`](https://aokine.github.io/mqriskR/reference/udd_continuous_multiplier.md)
+  : UDD multiplier for continuous insurance approximations
+- [`udd_mthly_multiplier()`](https://aokine.github.io/mqriskR/reference/udd_mthly_multiplier.md)
+  : UDD multiplier for m-thly insurance approximations
+- [`Abarx_udd()`](https://aokine.github.io/mqriskR/reference/Abarx_udd.md)
+  : UDD approximation of continuous whole life insurance
+- [`Abarxn1_udd()`](https://aokine.github.io/mqriskR/reference/Abarxn1_udd.md)
+  : UDD approximation of continuous term insurance
+- [`Abarxn_udd()`](https://aokine.github.io/mqriskR/reference/Abarxn_udd.md)
+  : UDD approximation of continuous endowment insurance
+- [`nAbarx_udd()`](https://aokine.github.io/mqriskR/reference/nAbarx_udd.md)
+  : UDD approximation of continuous deferred insurance
+- [`Ax_m_udd()`](https://aokine.github.io/mqriskR/reference/Ax_m_udd.md)
+  : UDD approximation of m-thly whole life insurance
+- [`Axn1_m_udd()`](https://aokine.github.io/mqriskR/reference/Axn1_m_udd.md)
+  : UDD approximation of m-thly term insurance
+- [`Axn_m_udd()`](https://aokine.github.io/mqriskR/reference/Axn_m_udd.md)
+  : UDD approximation of m-thly endowment insurance
+- [`nAx_m_udd()`](https://aokine.github.io/mqriskR/reference/nAx_m_udd.md)
+  : UDD approximation of m-thly deferred insurance
+
+### Supporting Interest Rate Functions
+
+- [`double_force_i()`](https://aokine.github.io/mqriskR/reference/double_force_i.md)
+  : Effective annual interest at doubled force
+- [`double_force_delta()`](https://aokine.github.io/mqriskR/reference/double_force_delta.md)
+  : Doubled force of interest
+
+## Life Annuity Models
+
+Present and accumulated values of life-contingent annuities under
+alternative payment frequencies and benefit structures.
+
+### Annual Life Annuities
+
+- [`ax()`](https://aokine.github.io/mqriskR/reference/annuity_annual.md)
+  [`adotx()`](https://aokine.github.io/mqriskR/reference/annuity_annual.md)
+  [`abarx()`](https://aokine.github.io/mqriskR/reference/annuity_annual.md)
+  [`axn()`](https://aokine.github.io/mqriskR/reference/annuity_annual.md)
+  [`adotxn()`](https://aokine.github.io/mqriskR/reference/annuity_annual.md)
+  [`abarxn()`](https://aokine.github.io/mqriskR/reference/annuity_annual.md)
+  [`nax()`](https://aokine.github.io/mqriskR/reference/annuity_annual.md)
+  [`nadotx()`](https://aokine.github.io/mqriskR/reference/annuity_annual.md)
+  [`nabarx()`](https://aokine.github.io/mqriskR/reference/annuity_annual.md)
+  [`sxn()`](https://aokine.github.io/mqriskR/reference/annuity_annual.md)
+  [`sdotxn()`](https://aokine.github.io/mqriskR/reference/annuity_annual.md)
+  [`sbarxn()`](https://aokine.github.io/mqriskR/reference/annuity_annual.md)
+  : Annual annuity functions
+
+### Continuous Life Annuities
+
+- [`ax()`](https://aokine.github.io/mqriskR/reference/annuity_annual.md)
+  [`adotx()`](https://aokine.github.io/mqriskR/reference/annuity_annual.md)
+  [`abarx()`](https://aokine.github.io/mqriskR/reference/annuity_annual.md)
+  [`axn()`](https://aokine.github.io/mqriskR/reference/annuity_annual.md)
+  [`adotxn()`](https://aokine.github.io/mqriskR/reference/annuity_annual.md)
+  [`abarxn()`](https://aokine.github.io/mqriskR/reference/annuity_annual.md)
+  [`nax()`](https://aokine.github.io/mqriskR/reference/annuity_annual.md)
+  [`nadotx()`](https://aokine.github.io/mqriskR/reference/annuity_annual.md)
+  [`nabarx()`](https://aokine.github.io/mqriskR/reference/annuity_annual.md)
+  [`sxn()`](https://aokine.github.io/mqriskR/reference/annuity_annual.md)
+  [`sdotxn()`](https://aokine.github.io/mqriskR/reference/annuity_annual.md)
+  [`sbarxn()`](https://aokine.github.io/mqriskR/reference/annuity_annual.md)
+  : Annual annuity functions
+
+### Fractional Life Annuities
+
+- [`ax_m()`](https://aokine.github.io/mqriskR/reference/annuity_mthly.md)
+  [`adotx_m()`](https://aokine.github.io/mqriskR/reference/annuity_mthly.md)
+  [`axn_m()`](https://aokine.github.io/mqriskR/reference/annuity_mthly.md)
+  [`adotxn_m()`](https://aokine.github.io/mqriskR/reference/annuity_mthly.md)
+  [`nax_m()`](https://aokine.github.io/mqriskR/reference/annuity_mthly.md)
+  [`nadotx_m()`](https://aokine.github.io/mqriskR/reference/annuity_mthly.md)
+  [`sxn_m()`](https://aokine.github.io/mqriskR/reference/annuity_mthly.md)
+  [`sdotxn_m()`](https://aokine.github.io/mqriskR/reference/annuity_mthly.md)
+  : m-thly contingent annuity functions
+
+### Accumulated Values of Life Annuities
 
 - [`ax()`](https://aokine.github.io/mqriskR/reference/annuity_annual.md)
   [`adotx()`](https://aokine.github.io/mqriskR/reference/annuity_annual.md)
@@ -355,16 +719,9 @@ references, including:
   [`sxn_m()`](https://aokine.github.io/mqriskR/reference/annuity_mthly.md)
   [`sdotxn_m()`](https://aokine.github.io/mqriskR/reference/annuity_mthly.md)
   : m-thly contingent annuity functions
-- [`annuity_identity_ax()`](https://aokine.github.io/mqriskR/reference/annuity_relationships.md)
-  [`annuity_identity_adotx()`](https://aokine.github.io/mqriskR/reference/annuity_relationships.md)
-  [`annuity_identity_abarx()`](https://aokine.github.io/mqriskR/reference/annuity_relationships.md)
-  [`annuity_identity_axn()`](https://aokine.github.io/mqriskR/reference/annuity_relationships.md)
-  [`annuity_identity_adotxn()`](https://aokine.github.io/mqriskR/reference/annuity_relationships.md)
-  [`annuity_identity_abarxn()`](https://aokine.github.io/mqriskR/reference/annuity_relationships.md)
-  [`annuity_identity_nax()`](https://aokine.github.io/mqriskR/reference/annuity_relationships.md)
-  [`annuity_identity_nadotx()`](https://aokine.github.io/mqriskR/reference/annuity_relationships.md)
-  [`annuity_identity_nabarx()`](https://aokine.github.io/mqriskR/reference/annuity_relationships.md)
-  : Annuity-insurance relationships
+
+### Varying Life Annuities
+
 - [`Iax()`](https://aokine.github.io/mqriskR/reference/annuity_varying_payments.md)
   [`Iaxn()`](https://aokine.github.io/mqriskR/reference/annuity_varying_payments.md)
   [`Daxn()`](https://aokine.github.io/mqriskR/reference/annuity_varying_payments.md)
@@ -375,13 +732,22 @@ references, including:
   [`Iabarxn()`](https://aokine.github.io/mqriskR/reference/annuity_varying_payments.md)
   [`Dabarxn()`](https://aokine.github.io/mqriskR/reference/annuity_varying_payments.md)
   : Varying-payment annuity functions
-- [`qx_proj()`](https://aokine.github.io/mqriskR/reference/mortality_improvement_projection.md)
-  [`px_proj()`](https://aokine.github.io/mqriskR/reference/mortality_improvement_projection.md)
-  [`tpx_improved()`](https://aokine.github.io/mqriskR/reference/mortality_improvement_projection.md)
-  [`axn_improved()`](https://aokine.github.io/mqriskR/reference/mortality_improvement_projection.md)
-  [`naxn_improved()`](https://aokine.github.io/mqriskR/reference/mortality_improvement_projection.md)
-  [`ax_improved()`](https://aokine.github.io/mqriskR/reference/mortality_improvement_projection.md)
-  : Mortality improvement projection functions
+
+### Insurance-Annuity Identities
+
+- [`annuity_identity_ax()`](https://aokine.github.io/mqriskR/reference/annuity_relationships.md)
+  [`annuity_identity_adotx()`](https://aokine.github.io/mqriskR/reference/annuity_relationships.md)
+  [`annuity_identity_abarx()`](https://aokine.github.io/mqriskR/reference/annuity_relationships.md)
+  [`annuity_identity_axn()`](https://aokine.github.io/mqriskR/reference/annuity_relationships.md)
+  [`annuity_identity_adotxn()`](https://aokine.github.io/mqriskR/reference/annuity_relationships.md)
+  [`annuity_identity_abarxn()`](https://aokine.github.io/mqriskR/reference/annuity_relationships.md)
+  [`annuity_identity_nax()`](https://aokine.github.io/mqriskR/reference/annuity_relationships.md)
+  [`annuity_identity_nadotx()`](https://aokine.github.io/mqriskR/reference/annuity_relationships.md)
+  [`annuity_identity_nabarx()`](https://aokine.github.io/mqriskR/reference/annuity_relationships.md)
+  : Annuity-insurance relationships
+
+### Annuity Valuation under UDD
+
 - [`adotx_m_udd()`](https://aokine.github.io/mqriskR/reference/annuity_approximations_udd.md)
   [`adotxn_m_udd()`](https://aokine.github.io/mqriskR/reference/annuity_approximations_udd.md)
   [`nadotx_m_udd()`](https://aokine.github.io/mqriskR/reference/annuity_approximations_udd.md)
@@ -394,6 +760,9 @@ references, including:
   [`abarxn_udd()`](https://aokine.github.io/mqriskR/reference/annuity_approximations_udd.md)
   [`nabarx_udd()`](https://aokine.github.io/mqriskR/reference/annuity_approximations_udd.md)
   : UDD annuity approximations
+
+### Two-Term Woolhouse Approximations
+
 - [`ax_m_woolhouse2()`](https://aokine.github.io/mqriskR/reference/annuity_approximations_woolhouse2.md)
   [`adotx_m_woolhouse2()`](https://aokine.github.io/mqriskR/reference/annuity_approximations_woolhouse2.md)
   [`nax_m_woolhouse2()`](https://aokine.github.io/mqriskR/reference/annuity_approximations_woolhouse2.md)
@@ -404,6 +773,9 @@ references, including:
   [`sdotxn_m_woolhouse2()`](https://aokine.github.io/mqriskR/reference/annuity_approximations_woolhouse2.md)
   [`abarx_woolhouse2()`](https://aokine.github.io/mqriskR/reference/annuity_approximations_woolhouse2.md)
   : Woolhouse 2-term annuity approximations
+
+### Three-Term Woolhouse Approximations
+
 - [`ax_m_woolhouse3()`](https://aokine.github.io/mqriskR/reference/annuity_approximations_woolhouse3.md)
   [`adotx_m_woolhouse3()`](https://aokine.github.io/mqriskR/reference/annuity_approximations_woolhouse3.md)
   [`nax_m_woolhouse3()`](https://aokine.github.io/mqriskR/reference/annuity_approximations_woolhouse3.md)
@@ -413,7 +785,12 @@ references, including:
   [`abarx_woolhouse3()`](https://aokine.github.io/mqriskR/reference/annuity_approximations_woolhouse3.md)
   : Woolhouse 3-term annuity approximations
 
-## Funding Plans for Contingent Contracts
+## Net Premiums
+
+Net premium calculations for life insurance and annuity contracts under
+the equivalence principle.
+
+### Annual Net Premiums
 
 - [`Px()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
   [`Pxn1()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
@@ -446,7 +823,164 @@ references, including:
   [`Gx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
   : Premium, loss, and expense functions
 
-## Contingent Contract Reserves
+### Limited-Payment Net Premiums
+
+- [`Px()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`Pxn1()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`PnEx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`Pxn()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`tPx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`tPxn1()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`tPnEx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`tPxn()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`PnAx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`tPnAx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`Pbarx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`Pbarxn1()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`Pbarxn()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`PbarAbarx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`PbarAbarxn1()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`PbarAbarxn()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`Px_m()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`Pxn1_m()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`Pxn_m()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`PnAx_m()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`EL0x()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`varL0x()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`EL0xn1()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`varL0xn1()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`EL0xn()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`varL0xn()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`EL0barAbarx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`varL0barAbarx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`Gx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  : Premium, loss, and expense functions
+
+### Continuous Insurance and Premiums
+
+- [`Px()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`Pxn1()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`PnEx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`Pxn()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`tPx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`tPxn1()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`tPnEx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`tPxn()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`PnAx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`tPnAx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`Pbarx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`Pbarxn1()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`Pbarxn()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`PbarAbarx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`PbarAbarxn1()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`PbarAbarxn()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`Px_m()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`Pxn1_m()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`Pxn_m()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`PnAx_m()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`EL0x()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`varL0x()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`EL0xn1()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`varL0xn1()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`EL0xn()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`varL0xn()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`EL0barAbarx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`varL0barAbarx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`Gx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  : Premium, loss, and expense functions
+
+### Fractional Net Premiums
+
+- [`Px()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`Pxn1()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`PnEx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`Pxn()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`tPx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`tPxn1()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`tPnEx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`tPxn()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`PnAx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`tPnAx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`Pbarx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`Pbarxn1()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`Pbarxn()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`PbarAbarx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`PbarAbarxn1()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`PbarAbarxn()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`Px_m()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`Pxn1_m()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`Pxn_m()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`PnAx_m()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`EL0x()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`varL0x()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`EL0xn1()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`varL0xn1()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`EL0xn()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`varL0xn()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`EL0barAbarx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`varL0barAbarx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`Gx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  : Premium, loss, and expense functions
+
+### Premiums for Deferred Annuities
+
+- [`PnAdotx()`](https://aokine.github.io/mqriskR/reference/PnAdotx.md) :
+  Net premium for a deferred annuity-due
+- [`Pnax()`](https://aokine.github.io/mqriskR/reference/Pnax.md) : Net
+  premium for a deferred annuity-immediate
+
+## Loss Random Variables
+
+Expected values and variances of loss random variables at issue and
+subsequent policy durations.
+
+### Loss at Issue
+
+- [`Px()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`Pxn1()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`PnEx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`Pxn()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`tPx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`tPxn1()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`tPnEx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`tPxn()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`PnAx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`tPnAx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`Pbarx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`Pbarxn1()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`Pbarxn()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`PbarAbarx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`PbarAbarxn1()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`PbarAbarxn()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`Px_m()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`Pxn1_m()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`Pxn_m()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`PnAx_m()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`EL0x()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`varL0x()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`EL0xn1()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`varL0xn1()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`EL0xn()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`varL0xn()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`EL0barAbarx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`varL0barAbarx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`Gx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  : Premium, loss, and expense functions
+
+### Future Loss
+
+- [`ELtx()`](https://aokine.github.io/mqriskR/reference/ELtx.md) : Mean
+  present value of loss at duration t for whole life insurance
+- [`varLtx()`](https://aokine.github.io/mqriskR/reference/varLtx.md) :
+  Variance of present value of loss at duration t for whole life
+  insurance
+
+## Net Premium Reserves
+
+Prospective and retrospective reserves for life insurance and annuity
+contracts.
+
+### Prospective Reserves
 
 - [`tVx()`](https://aokine.github.io/mqriskR/reference/tVx.md) : Whole
   life net level premium reserve
@@ -456,19 +990,111 @@ references, including:
   Pure endowment net level premium reserve
 - [`tVxn()`](https://aokine.github.io/mqriskR/reference/tVxn.md) :
   Endowment insurance net level premium reserve
+- [`tVnAx()`](https://aokine.github.io/mqriskR/reference/deferred_insurance_reserves.md)
+  [`htVnAx()`](https://aokine.github.io/mqriskR/reference/deferred_insurance_reserves.md)
+  : Deferred insurance reserves
+- [`tVnAdotx()`](https://aokine.github.io/mqriskR/reference/tVnAdotx.md)
+  : Reserve for a deferred annuity-due
+- [`tVnax()`](https://aokine.github.io/mqriskR/reference/tVnax.md) :
+  Reserve for a deferred annuity-immediate
+
+### Limited-Payment Reserves
+
 - [`htVx()`](https://aokine.github.io/mqriskR/reference/htVx.md) : h-pay
   whole life net level premium reserve
-- [`ELtx()`](https://aokine.github.io/mqriskR/reference/ELtx.md) : Mean
-  present value of loss at duration t for whole life insurance
-- [`varLtx()`](https://aokine.github.io/mqriskR/reference/varLtx.md) :
-  Variance of present value of loss at duration t for whole life
-  insurance
+- [`tVnAx()`](https://aokine.github.io/mqriskR/reference/deferred_insurance_reserves.md)
+  [`htVnAx()`](https://aokine.github.io/mqriskR/reference/deferred_insurance_reserves.md)
+  : Deferred insurance reserves
+
+### Continuous and Fractional Reserves
+
 - [`tVbarx()`](https://aokine.github.io/mqriskR/reference/tVbarx.md) :
   Whole life reserve with continuous premiums
 - [`tVbarAbarx()`](https://aokine.github.io/mqriskR/reference/tVbarAbarx.md)
   : Fully continuous whole life reserve
 - [`tVx_m()`](https://aokine.github.io/mqriskR/reference/tVx_m.md) :
   Whole life reserve with m-thly premiums
+
+### Retrospective Reserves
+
+- [`tVx_ret()`](https://aokine.github.io/mqriskR/reference/tVx_ret.md) :
+  Retrospective whole life reserve
+- [`tVxn_ret()`](https://aokine.github.io/mqriskR/reference/tVxn_ret.md)
+  : Retrospective endowment insurance reserve
+- [`tVxn1_ret()`](https://aokine.github.io/mqriskR/reference/tVxn1_ret.md)
+  : Retrospective term insurance reserve
+
+### Thiele’s Differential Equation
+
+- [`thiele_dVdt()`](https://aokine.github.io/mqriskR/reference/thiele_dVdt.md)
+  : Reserve derivative from Thiele's equation
+- [`thiele_backward_step()`](https://aokine.github.io/mqriskR/reference/thiele_backward_step.md)
+  : One backward numerical step for Thiele's equation
+- [`thiele_backward_path()`](https://aokine.github.io/mqriskR/reference/thiele_backward_path.md)
+  : Backward reserve path from a terminal value
+
+## Gross Premiums and Expense Reserves
+
+Gross premium and reserve calculations incorporating acquisition,
+renewal, and settlement expenses.
+
+- [`Px()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`Pxn1()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`PnEx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`Pxn()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`tPx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`tPxn1()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`tPnEx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`tPxn()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`PnAx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`tPnAx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`Pbarx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`Pbarxn1()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`Pbarxn()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`PbarAbarx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`PbarAbarxn1()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`PbarAbarxn()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`Px_m()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`Pxn1_m()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`Pxn_m()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`PnAx_m()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`EL0x()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`varL0x()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`EL0xn1()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`varL0xn1()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`EL0xn()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`varL0xn()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`EL0barAbarx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`varL0barAbarx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  [`Gx()`](https://aokine.github.io/mqriskR/reference/premium_functions.md)
+  : Premium, loss, and expense functions
+- [`tVGx()`](https://aokine.github.io/mqriskR/reference/gross_premium_expense_reserves.md)
+  [`tVEx()`](https://aokine.github.io/mqriskR/reference/gross_premium_expense_reserves.md)
+  : Whole life gross premium and expense reserves
+
+## Modified and Fractional-Duration Reserves
+
+Modified reserve methods and reserve valuation between policy
+anniversaries.
+
+- [`alphaF()`](https://aokine.github.io/mqriskR/reference/full_preliminary_term.md)
+  [`betaF()`](https://aokine.github.io/mqriskR/reference/full_preliminary_term.md)
+  [`tVFx()`](https://aokine.github.io/mqriskR/reference/full_preliminary_term.md)
+  : Full preliminary term modified premiums and reserves
+- [`tsVx()`](https://aokine.github.io/mqriskR/reference/fractional_duration_reserves.md)
+  [`meanVx()`](https://aokine.github.io/mqriskR/reference/fractional_duration_reserves.md)
+  : Fractional-duration whole life reserves
+- [`tsVxn()`](https://aokine.github.io/mqriskR/reference/fractional_duration_term_endowment_reserves.md)
+  [`tsVxn1()`](https://aokine.github.io/mqriskR/reference/fractional_duration_term_endowment_reserves.md)
+  : Fractional-duration term and endowment reserves
+
+## Gain and Loss Analysis
+
+Analysis and decomposition of actuarial gains arising from deviations
+from valuation assumptions.
+
+### Net Premium Gain Analysis
+
 - [`GT_disc()`](https://aokine.github.io/mqriskR/reference/GT_disc.md) :
   Total gain for a discrete insurance contract
 - [`GM_disc()`](https://aokine.github.io/mqriskR/reference/GM_disc.md) :
@@ -481,51 +1107,19 @@ references, including:
   Mortality gain for a continuous-style recursion
 - [`GI_cont()`](https://aokine.github.io/mqriskR/reference/GI_cont.md) :
   Interest gain for a continuous-style recursion
-- [`tVx_ret()`](https://aokine.github.io/mqriskR/reference/tVx_ret.md) :
-  Retrospective whole life reserve
-- [`tVxn_ret()`](https://aokine.github.io/mqriskR/reference/tVxn_ret.md)
-  : Retrospective endowment insurance reserve
-- [`tVxn1_ret()`](https://aokine.github.io/mqriskR/reference/tVxn1_ret.md)
-  : Retrospective term insurance reserve
-- [`tVnAx()`](https://aokine.github.io/mqriskR/reference/deferred_insurance_reserves.md)
-  [`htVnAx()`](https://aokine.github.io/mqriskR/reference/deferred_insurance_reserves.md)
-  : Deferred insurance reserves
-- [`PnAdotx()`](https://aokine.github.io/mqriskR/reference/PnAdotx.md) :
-  Net premium for a deferred annuity-due
-- [`tVnAdotx()`](https://aokine.github.io/mqriskR/reference/tVnAdotx.md)
-  : Reserve for a deferred annuity-due
-- [`Pnax()`](https://aokine.github.io/mqriskR/reference/Pnax.md) : Net
-  premium for a deferred annuity-immediate
-- [`tVnax()`](https://aokine.github.io/mqriskR/reference/tVnax.md) :
-  Reserve for a deferred annuity-immediate
-- [`thiele_backward_step()`](https://aokine.github.io/mqriskR/reference/thiele_backward_step.md)
-  : One backward numerical step for Thiele's equation
-- [`thiele_dVdt()`](https://aokine.github.io/mqriskR/reference/thiele_dVdt.md)
-  : Reserve derivative from Thiele's equation
-- [`thiele_backward_path()`](https://aokine.github.io/mqriskR/reference/thiele_backward_path.md)
-  : Backward reserve path from a terminal value
 
-## Reserves as Financial Liabilities
+### Gross Premium Gain Analysis
 
-- [`alphaF()`](https://aokine.github.io/mqriskR/reference/full_preliminary_term.md)
-  [`betaF()`](https://aokine.github.io/mqriskR/reference/full_preliminary_term.md)
-  [`tVFx()`](https://aokine.github.io/mqriskR/reference/full_preliminary_term.md)
-  : Full preliminary term modified premiums and reserves
-- [`tsVx()`](https://aokine.github.io/mqriskR/reference/fractional_duration_reserves.md)
-  [`meanVx()`](https://aokine.github.io/mqriskR/reference/fractional_duration_reserves.md)
-  : Fractional-duration whole life reserves
-- [`tsVxn()`](https://aokine.github.io/mqriskR/reference/fractional_duration_term_endowment_reserves.md)
-  [`tsVxn1()`](https://aokine.github.io/mqriskR/reference/fractional_duration_term_endowment_reserves.md)
-  : Fractional-duration term and endowment reserves
-- [`tVGx()`](https://aokine.github.io/mqriskR/reference/gross_premium_expense_reserves.md)
-  [`tVEx()`](https://aokine.github.io/mqriskR/reference/gross_premium_expense_reserves.md)
-  : Whole life gross premium and expense reserves
 - [`GTg_disc()`](https://aokine.github.io/mqriskR/reference/GTg_disc.md)
   : Total gross gain for a discrete insurance contract
 - [`decompGg_disc()`](https://aokine.github.io/mqriskR/reference/decompGg_disc.md)
   : Ordered decomposition of gross gain
 
-## Multi-Life Models
+## Multiple-Life Models
+
+Joint-life, last-survivor, and contingent insurance and annuity models.
+
+### Survival and Failure Probabilities
 
 - [`tpxy()`](https://aokine.github.io/mqriskR/reference/multilife_survival_probabilities.md)
   [`tqxy()`](https://aokine.github.io/mqriskR/reference/multilife_survival_probabilities.md)
@@ -537,6 +1131,9 @@ references, including:
   [`tqxy2()`](https://aokine.github.io/mqriskR/reference/multilife_contingent_probabilities.md)
   [`tqyx2()`](https://aokine.github.io/mqriskR/reference/multilife_contingent_probabilities.md)
   : Contingent multi-life probabilities
+
+### Joint-Life Insurance and Annuities
+
 - [`nExy()`](https://aokine.github.io/mqriskR/reference/multilife_pure_endowments.md)
   [`nExybar()`](https://aokine.github.io/mqriskR/reference/multilife_pure_endowments.md)
   : Multi-life pure endowments
@@ -549,6 +1146,24 @@ references, including:
   [`Axyn()`](https://aokine.github.io/mqriskR/reference/joint_life_insurance.md)
   [`Axy()`](https://aokine.github.io/mqriskR/reference/joint_life_insurance.md)
   : Joint-life insurance functions
+- [`abarxy()`](https://aokine.github.io/mqriskR/reference/continuous_multilife_annuities.md)
+  [`abarxybar()`](https://aokine.github.io/mqriskR/reference/continuous_multilife_annuities.md)
+  [`abarx_y()`](https://aokine.github.io/mqriskR/reference/continuous_multilife_annuities.md)
+  [`abary_x()`](https://aokine.github.io/mqriskR/reference/continuous_multilife_annuities.md)
+  : Continuous multi-life annuities
+- [`Abarxy()`](https://aokine.github.io/mqriskR/reference/continuous_multilife_insurance.md)
+  [`Abarxybar()`](https://aokine.github.io/mqriskR/reference/continuous_multilife_insurance.md)
+  [`Abarxy1()`](https://aokine.github.io/mqriskR/reference/continuous_multilife_insurance.md)
+  [`Abaryx1()`](https://aokine.github.io/mqriskR/reference/continuous_multilife_insurance.md)
+  [`Abarxy2()`](https://aokine.github.io/mqriskR/reference/continuous_multilife_insurance.md)
+  [`Abaryx2()`](https://aokine.github.io/mqriskR/reference/continuous_multilife_insurance.md)
+  : Continuous multi-life insurance
+
+### Last-Survivor Insurance and Annuities
+
+- [`nExy()`](https://aokine.github.io/mqriskR/reference/multilife_pure_endowments.md)
+  [`nExybar()`](https://aokine.github.io/mqriskR/reference/multilife_pure_endowments.md)
+  : Multi-life pure endowments
 - [`adotxybarn()`](https://aokine.github.io/mqriskR/reference/last_survivor_annuities.md)
   [`axybarn()`](https://aokine.github.io/mqriskR/reference/last_survivor_annuities.md)
   [`adotxybar()`](https://aokine.github.io/mqriskR/reference/last_survivor_annuities.md)
@@ -558,6 +1173,21 @@ references, including:
   [`Axybarn()`](https://aokine.github.io/mqriskR/reference/last_survivor_insurance.md)
   [`Axybar()`](https://aokine.github.io/mqriskR/reference/last_survivor_insurance.md)
   : Last-survivor insurance functions
+- [`abarxy()`](https://aokine.github.io/mqriskR/reference/continuous_multilife_annuities.md)
+  [`abarxybar()`](https://aokine.github.io/mqriskR/reference/continuous_multilife_annuities.md)
+  [`abarx_y()`](https://aokine.github.io/mqriskR/reference/continuous_multilife_annuities.md)
+  [`abary_x()`](https://aokine.github.io/mqriskR/reference/continuous_multilife_annuities.md)
+  : Continuous multi-life annuities
+- [`Abarxy()`](https://aokine.github.io/mqriskR/reference/continuous_multilife_insurance.md)
+  [`Abarxybar()`](https://aokine.github.io/mqriskR/reference/continuous_multilife_insurance.md)
+  [`Abarxy1()`](https://aokine.github.io/mqriskR/reference/continuous_multilife_insurance.md)
+  [`Abaryx1()`](https://aokine.github.io/mqriskR/reference/continuous_multilife_insurance.md)
+  [`Abarxy2()`](https://aokine.github.io/mqriskR/reference/continuous_multilife_insurance.md)
+  [`Abaryx2()`](https://aokine.github.io/mqriskR/reference/continuous_multilife_insurance.md)
+  : Continuous multi-life insurance
+
+### Contingent and Reversionary Benefits
+
 - [`ax_y()`](https://aokine.github.io/mqriskR/reference/reversionary_annuities.md)
   [`ay_x()`](https://aokine.github.io/mqriskR/reference/reversionary_annuities.md)
   : Reversionary annuity functions
@@ -576,6 +1206,11 @@ references, including:
 
 ## Multiple-Decrement Models
 
+Multiple-decrement tables, associated single-decrement probabilities,
+and fractional-duration assumptions.
+
+### Multiple-Decrement Tables and Probabilities
+
 - [`qxtau()`](https://aokine.github.io/mqriskR/reference/qxtau.md) :
   Total one-year decrement probability
 - [`pxtau()`](https://aokine.github.io/mqriskR/reference/pxtau.md) :
@@ -592,6 +1227,9 @@ references, including:
   Cause-specific multiple-decrement probability from a table
 - [`nqxtau_md()`](https://aokine.github.io/mqriskR/reference/nqxtau_md.md)
   : Total multiple-decrement probability from a table
+
+### Constant Force Assumptions
+
 - [`tpxprimej_cf()`](https://aokine.github.io/mqriskR/reference/tpxprimej_cf.md)
   : Single-decrement survival under a constant force
 - [`tqxprimej_cf()`](https://aokine.github.io/mqriskR/reference/tqxprimej_cf.md)
@@ -602,6 +1240,9 @@ references, including:
   Cause-specific decrement probability under constant forces
 - [`qx_dep_cf()`](https://aokine.github.io/mqriskR/reference/qx_dep_cf.md)
   : Multiple-decrement probabilities under constant forces
+
+### Uniform Distribution of Decrements
+
 - [`qxprime_mudd()`](https://aokine.github.io/mqriskR/reference/qxprime_mudd.md)
   : Associated single-decrement probabilities under MUDD
 - [`tqxprime_mudd()`](https://aokine.github.io/mqriskR/reference/tqxprime_mudd.md)
@@ -611,45 +1252,67 @@ references, including:
 - [`qxprime_sudd()`](https://aokine.github.io/mqriskR/reference/qxprime_sudd.md)
   : Associated single-decrement probabilities under SUDD
 
-## Multiple-Decrement Applications
+## Multiple-Decrement and Multi-State Applications
+
+Insurance valuation, asset shares, transition probabilities, premiums,
+and reserves in multiple-decrement and multi-state models.
+
+### Insurance Valuation
 
 - [`Axj_md()`](https://aokine.github.io/mqriskR/reference/Axj_md.md) :
   Discrete multiple-decrement insurance present value
 - [`Abarxj_md()`](https://aokine.github.io/mqriskR/reference/Abarxj_md.md)
   : Continuous multiple-decrement insurance present value
+
+### Asset Shares and Gain Analysis
+
 - [`AS_path()`](https://aokine.github.io/mqriskR/reference/AS_path.md) :
   Projected asset-share path for two decrement causes
 - [`AS_path_md()`](https://aokine.github.io/mqriskR/reference/AS_path_md.md)
   : General projected asset-share path
+- [`gain_loss_md()`](https://aokine.github.io/mqriskR/reference/gain_loss_md.md)
+  : Gain or loss in a two-cause multiple-decrement model
+
+### Multi-State Models
+
 - [`tp00_tp01_euler()`](https://aokine.github.io/mqriskR/reference/tp00_tp01_euler.md)
   : Euler approximation of disability-state probabilities
+- [`markov_nstep_prob()`](https://aokine.github.io/mqriskR/reference/markov_nstep_prob.md)
+  : Multi-step transition probability
 - [`Pbar_trapz_ms()`](https://aokine.github.io/mqriskR/reference/Pbar_trapz_ms.md)
   : Continuous premium approximation in a disability model
 - [`thiele_dVdt_01()`](https://aokine.github.io/mqriskR/reference/thiele_dVdt_01.md)
   : Reserve derivatives for a disability model with recovery
 - [`thiele_path_01()`](https://aokine.github.io/mqriskR/reference/thiele_path_01.md)
   : Backward reserve path for a disability model with recovery
-- [`markov_nstep_prob()`](https://aokine.github.io/mqriskR/reference/markov_nstep_prob.md)
-  : Multi-step transition probability
-- [`gain_loss_md()`](https://aokine.github.io/mqriskR/reference/gain_loss_md.md)
-  : Gain or loss in a two-cause multiple-decrement model
 
 ## Variable Interest Models
 
+Actuarial valuation under variable interest rates, spot rates, forward
+rates, and yield curves.
+
+### Variable Interest Rate Valuation
+
+- [`vt_var()`](https://aokine.github.io/mqriskR/reference/vt_var.md) :
+  Discount factors under variable annual interest rates
 - [`nEx_var()`](https://aokine.github.io/mqriskR/reference/variable_interest_apvs.md)
   [`Axn1_var()`](https://aokine.github.io/mqriskR/reference/variable_interest_apvs.md)
   [`Axn_var()`](https://aokine.github.io/mqriskR/reference/variable_interest_apvs.md)
   [`axn_var()`](https://aokine.github.io/mqriskR/reference/variable_interest_apvs.md)
   : Actuarial present values under variable annual interest rates
+
+### Spot Rate Valuation
+
 - [`nEx_spot()`](https://aokine.github.io/mqriskR/reference/spot_interest_apvs.md)
   [`Axn1_spot()`](https://aokine.github.io/mqriskR/reference/spot_interest_apvs.md)
   [`Axn_spot()`](https://aokine.github.io/mqriskR/reference/spot_interest_apvs.md)
   [`axn_spot()`](https://aokine.github.io/mqriskR/reference/spot_interest_apvs.md)
   : Actuarial present values under spot rates
-- [`vt_var()`](https://aokine.github.io/mqriskR/reference/vt_var.md) :
-  Discount factors under variable annual interest rates
 - [`pv_spot_cashflows()`](https://aokine.github.io/mqriskR/reference/pv_spot_cashflows.md)
   : Present value of deterministic cash flows using spot rates
+
+### Yield Curves and Forward Rates
+
 - [`z_from_coupon_semi()`](https://aokine.github.io/mqriskR/reference/z_from_coupon_semi.md)
   : Bootstrap semiannual nominal spot rates
 - [`z_from_coupon_annual()`](https://aokine.github.io/mqriskR/reference/z_from_coupon_annual.md)
@@ -663,21 +1326,35 @@ references, including:
 
 ## Universal Life Insurance
 
+Universal life account values, equity-indexed interest crediting,
+secondary guarantees, and statutory reserve calculations.
+
+### Account Value Models
+
 - [`coi_ul_typeB()`](https://aokine.github.io/mqriskR/reference/coi_ul_typeB.md)
   : Cost of insurance for Type B universal life
 - [`AV_path_ul_typeB()`](https://aokine.github.io/mqriskR/reference/AV_path_ul_typeB.md)
   : Type B universal life account-value path
 - [`AV_path_ul_typeA()`](https://aokine.github.io/mqriskR/reference/AV_path_ul_typeA.md)
   : Type A universal life account-value path
+
+### Equity-Indexed Universal Life
+
 - [`iP_eiul()`](https://aokine.github.io/mqriskR/reference/iP_eiul.md) :
   Point-to-point index growth rates
 - [`iMA_eiul()`](https://aokine.github.io/mqriskR/reference/iMA_eiul.md)
   : Monthly-average index growth rate
 - [`i_credit_eiul()`](https://aokine.github.io/mqriskR/reference/i_credit_eiul.md)
   : Credited rates from index growth rates
+
+### Universal Life Decrement Models
+
 - [`pxtau_ul()`](https://aokine.github.io/mqriskR/reference/ul_persistency.md)
   [`tpxtau_ul()`](https://aokine.github.io/mqriskR/reference/ul_persistency.md)
   : Universal life persistency probabilities
+
+### Universal Life Reserves and Secondary Guarantees
+
 - [`GMF_rollforward_ul()`](https://aokine.github.io/mqriskR/reference/GMF_rollforward_ul.md)
   : Guaranteed maturity fund roll-forward
 - [`rt_ul()`](https://aokine.github.io/mqriskR/reference/rt_ul.md) :
@@ -690,6 +1367,9 @@ references, including:
   : AG 38 reserve calculation
 
 ## Profit Analysis
+
+Profit testing, profitability measures, discounted payback periods, and
+reserve adjustments.
 
 - [`Pr_vector_disc()`](https://aokine.github.io/mqriskR/reference/Pr_vector_disc.md)
   : Profit vector for a discrete profit-analysis model
@@ -712,8 +1392,16 @@ references, including:
 
 ## Pension Benefits
 
+Defined contribution and defined benefit pension models, retirement
+income, and actuarial funding methods.
+
+### Salary Projection
+
 - [`salary_scale()`](https://aokine.github.io/mqriskR/reference/salary_scale.md)
   : Salary scale under constant annual growth
+
+### Defined Contribution Plans
+
 - [`AVz_dc()`](https://aokine.github.io/mqriskR/reference/AVz_dc.md) :
   Accumulated value of defined contribution plan contributions
 - [`Income_dc()`](https://aokine.github.io/mqriskR/reference/Income_dc.md)
@@ -722,6 +1410,9 @@ references, including:
   : Replacement ratio for a defined contribution plan
 - [`contribution_rate_target()`](https://aokine.github.io/mqriskR/reference/contribution_rate_target.md)
   : Target contribution rate for a defined contribution plan
+
+### Defined Benefit Plans
+
 - [`PAB_fas()`](https://aokine.github.io/mqriskR/reference/PAB_fas.md) :
   Projected annual benefit under a final-average-salary plan
 - [`PAB_cae()`](https://aokine.github.io/mqriskR/reference/PAB_cae.md) :
@@ -734,6 +1425,9 @@ references, including:
   Accrued benefit under a career-average-earnings plan
 - [`APV_NR_db()`](https://aokine.github.io/mqriskR/reference/APV_NR_db.md)
   : Actuarial present value of a normal retirement benefit
+
+### Actuarial Funding Methods
+
 - [`NC_EAN_db()`](https://aokine.github.io/mqriskR/reference/NC_EAN_db.md)
   : Entry Age Normal normal cost
 - [`NC_TUC_db()`](https://aokine.github.io/mqriskR/reference/NC_TUC_db.md)
@@ -747,7 +1441,28 @@ references, including:
 
 # Articles
 
-### All vignettes
+### Getting Started
 
 - [Getting Started with
   mqriskR](https://aokine.github.io/mqriskR/articles/getting-started.md):
+
+### Foundations of Actuarial Modeling
+
+- [Working with Life
+  Tables](https://aokine.github.io/mqriskR/articles/life-tables.md):
+- [Life Insurance and Annuity
+  Valuation](https://aokine.github.io/mqriskR/articles/insurance-annuities.md):
+
+### Insurance Pricing and Reserving
+
+- [Premiums and Loss Random
+  Variables](https://aokine.github.io/mqriskR/articles/premiums-loss.md):
+- [Policy Reserves and Future
+  Loss](https://aokine.github.io/mqriskR/articles/reserves.md):
+- [Gross Premiums and Expense
+  Reserves](https://aokine.github.io/mqriskR/articles/gross-premiums-reserves.md):
+
+### Actuarial Risk and Applications
+
+- [Actuarial Risk and Sensitivity
+  Analysis](https://aokine.github.io/mqriskR/articles/risk-sensitivity.md):

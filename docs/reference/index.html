@@ -18,9 +18,24 @@
       <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/getting-started.html">Getting Started with mqriskR</a></li>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Getting Started</h6></li>
+    <li><a class="dropdown-item" href="../articles/getting-started.html">Getting Started with mqriskR</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Foundations of Actuarial Modeling</h6></li>
+    <li><a class="dropdown-item" href="../articles/life-tables.html">Working with Life Tables</a></li>
+    <li><a class="dropdown-item" href="../articles/insurance-annuities.html">Life Insurance and Annuity Valuation</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Insurance Pricing and Reserving</h6></li>
+    <li><a class="dropdown-item" href="../articles/premiums-loss.html">Premiums and Loss Random Variables</a></li>
+    <li><a class="dropdown-item" href="../articles/reserves.html">Policy Reserves and Future Loss</a></li>
+    <li><a class="dropdown-item" href="../articles/gross-premiums-reserves.html">Gross Premiums and Expense Reserves</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Actuarial Risk and Applications</h6></li>
+    <li><a class="dropdown-item" href="../articles/risk-sensitivity.html">Actuarial Risk and Sensitivity Analysis</a></li>
   </ul></li>
-      </ul><ul class="navbar-nav"></ul></div>
+      </ul><ul class="navbar-nav"><li class="nav-item"><a class="external-link nav-link" href="https://github.com/aokine/mqriskR/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+      </ul></div>
 
 
   </div>
@@ -34,7 +49,7 @@
     <div class="section level2">
       <h2 id="interest-theory">Interest Theory<a class="anchor" aria-label="anchor" href="#interest-theory"></a></h2>
 
-
+      <div class="section-desc"><p>Interest rate conversions, discounting, cash flow valuation, and annuities-certain.</p></div>
 
       <dl></dl></div><div class="section level2">
 
@@ -78,7 +93,7 @@
       </dl></div><div class="section level2">
       <h2 id="survival-models">Survival Models<a class="anchor" aria-label="anchor" href="#survival-models"></a></h2>
 
-
+      <div class="section-desc"><p>Survival distributions, mortality probabilities, hazard functions, and life expectancies.</p></div>
 
       <dl></dl></div><div class="section level2">
 
@@ -150,7 +165,7 @@
       </dl></div><div class="section level2">
       <h2 id="life-tables">Life Tables<a class="anchor" aria-label="anchor" href="#life-tables"></a></h2>
 
-
+      <div class="section-desc"><p>Construction and manipulation of life tables, mortality probabilities, and life expectancies.</p></div>
 
       <dl></dl></div><div class="section level2">
 
@@ -236,6 +251,85 @@
 
         <dt>
 
+          <code><a href="nmxq.html">nmxq()</a></code>
+
+        </dt>
+        <dd>Deferred death probability from a life table</dd>
+
+        <dt>
+
+          <code><a href="nkqx.html">nkqx()</a></code>
+
+        </dt>
+        <dd>Curtate death probability from a life table</dd>
+
+        <dt>
+
+          <code><a href="tpx_tab.html">tpx_tab()</a></code>
+
+        </dt>
+        <dd>Fractional survival probability from a life table</dd>
+
+        <dt>
+
+          <code><a href="tqx_tab.html">tqx_tab()</a></code>
+
+        </dt>
+        <dd>Fractional failure probability from a life table</dd>
+
+        <dt>
+
+          <code><a href="mux_tab.html">mux_tab()</a></code>
+
+        </dt>
+        <dd>Fractional force of mortality from a life table</dd>
+
+        <dt>
+
+          <code><a href="fx_tab.html">fx_tab()</a></code>
+
+        </dt>
+        <dd>Fractional conditional density from a life table</dd>
+
+        <dt>
+
+          <code><a href="ex_curtate_tab.html">ex_curtate_tab()</a></code>
+
+        </dt>
+        <dd>Curtate expectation of life from a life table</dd>
+
+        <dt>
+
+          <code><a href="ex_complete_tab.html">ex_complete_tab()</a></code>
+
+        </dt>
+        <dd>Complete expectation of life from a life table</dd>
+
+        <dt>
+
+          <code><a href="ex_temp_curtate_tab.html">ex_temp_curtate_tab()</a></code>
+
+        </dt>
+        <dd>Temporary curtate expectation of life from a life table</dd>
+
+        <dt>
+
+          <code><a href="ex_temp_complete_tab.html">ex_temp_complete_tab()</a></code>
+
+        </dt>
+        <dd>Temporary complete expectation of life from a life table</dd>
+      </dl></div><div class="section level2">
+
+      <h3 id="select-and-ultimate-life-tables">Select and Ultimate Life Tables<a class="anchor" aria-label="anchor" href="#select-and-ultimate-life-tables"></a></h3>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
           <code><a href="select_life_table.html">select_life_table()</a></code>
 
         </dt>
@@ -268,80 +362,10 @@
 
         </dt>
         <dd>Deferred select-life death probability</dd>
-
-        <dt>
-
-          <code><a href="tpx_tab.html">tpx_tab()</a></code>
-
-        </dt>
-        <dd>Fractional survival probability from a life table</dd>
-
-        <dt>
-
-          <code><a href="tqx_tab.html">tqx_tab()</a></code>
-
-        </dt>
-        <dd>Fractional failure probability from a life table</dd>
-
-        <dt>
-
-          <code><a href="mux_tab.html">mux_tab()</a></code>
-
-        </dt>
-        <dd>Fractional force of mortality from a life table</dd>
-
-        <dt>
-
-          <code><a href="fx_tab.html">fx_tab()</a></code>
-
-        </dt>
-        <dd>Fractional conditional density from a life table</dd>
-
-        <dt>
-
-          <code><a href="nmxq.html">nmxq()</a></code>
-
-        </dt>
-        <dd>Deferred death probability from a life table</dd>
-
-        <dt>
-
-          <code><a href="nkqx.html">nkqx()</a></code>
-
-        </dt>
-        <dd>Curtate death probability from a life table</dd>
-
-        <dt>
-
-          <code><a href="ex_curtate_tab.html">ex_curtate_tab()</a></code>
-
-        </dt>
-        <dd>Curtate expectation of life from a life table</dd>
-
-        <dt>
-
-          <code><a href="ex_temp_curtate_tab.html">ex_temp_curtate_tab()</a></code>
-
-        </dt>
-        <dd>Temporary curtate expectation of life from a life table</dd>
-
-        <dt>
-
-          <code><a href="ex_temp_complete_tab.html">ex_temp_complete_tab()</a></code>
-
-        </dt>
-        <dd>Temporary complete expectation of life from a life table</dd>
-
-        <dt>
-
-          <code><a href="ex_complete_tab.html">ex_complete_tab()</a></code>
-
-        </dt>
-        <dd>Complete expectation of life from a life table</dd>
       </dl></div><div class="section level2">
-      <h2 id="contingent-payment-models">Contingent Payment Models<a class="anchor" aria-label="anchor" href="#contingent-payment-models"></a></h2>
+      <h2 id="mortality-improvement">Mortality Improvement<a class="anchor" aria-label="anchor" href="#mortality-improvement"></a></h2>
 
-
+      <div class="section-desc"><p>Mortality projections and annuity valuation under mortality improvement assumptions.</p></div>
 
       <dl></dl></div><div class="section level2">
 
@@ -350,89 +374,26 @@
 
       <dl><dt>
 
-          <code><a href="double_force_i.html">double_force_i()</a></code>
+          <code><a href="mortality_improvement_projection.html">qx_proj()</a></code> <code><a href="mortality_improvement_projection.html">px_proj()</a></code> <code><a href="mortality_improvement_projection.html">tpx_improved()</a></code> <code><a href="mortality_improvement_projection.html">axn_improved()</a></code> <code><a href="mortality_improvement_projection.html">naxn_improved()</a></code> <code><a href="mortality_improvement_projection.html">ax_improved()</a></code>
 
         </dt>
-        <dd>Effective annual interest at doubled force</dd>
+        <dd>Mortality improvement projection functions</dd>
+      </dl></div><div class="section level2">
+      <h2 id="life-insurance-models">Life Insurance Models<a class="anchor" aria-label="anchor" href="#life-insurance-models"></a></h2>
 
-        <dt>
+      <div class="section-desc"><p>Actuarial present values, second moments, variances, and covariances of insurance benefit random variables.</p></div>
 
-          <code><a href="double_force_delta.html">double_force_delta()</a></code>
+      <dl></dl></div><div class="section level2">
 
-        </dt>
-        <dd>Doubled force of interest</dd>
+      <h3 id="annual-insurance-benefits">Annual Insurance Benefits<a class="anchor" aria-label="anchor" href="#annual-insurance-benefits"></a></h3>
 
-        <dt>
 
-          <code><a href="udd_continuous_multiplier.html">udd_continuous_multiplier()</a></code>
+      <dl></dl></div><div class="section level2">
 
-        </dt>
-        <dd>UDD multiplier for continuous insurance approximations</dd>
 
-        <dt>
 
-          <code><a href="udd_mthly_multiplier.html">udd_mthly_multiplier()</a></code>
 
-        </dt>
-        <dd>UDD multiplier for m-thly insurance approximations</dd>
-
-        <dt>
-
-          <code><a href="Abarx_udd.html">Abarx_udd()</a></code>
-
-        </dt>
-        <dd>UDD approximation of continuous whole life insurance</dd>
-
-        <dt>
-
-          <code><a href="Abarxn1_udd.html">Abarxn1_udd()</a></code>
-
-        </dt>
-        <dd>UDD approximation of continuous term insurance</dd>
-
-        <dt>
-
-          <code><a href="nAbarx_udd.html">nAbarx_udd()</a></code>
-
-        </dt>
-        <dd>UDD approximation of continuous deferred insurance</dd>
-
-        <dt>
-
-          <code><a href="Abarxn_udd.html">Abarxn_udd()</a></code>
-
-        </dt>
-        <dd>UDD approximation of continuous endowment insurance</dd>
-
-        <dt>
-
-          <code><a href="Ax_m_udd.html">Ax_m_udd()</a></code>
-
-        </dt>
-        <dd>UDD approximation of m-thly whole life insurance</dd>
-
-        <dt>
-
-          <code><a href="Axn1_m_udd.html">Axn1_m_udd()</a></code>
-
-        </dt>
-        <dd>UDD approximation of m-thly term insurance</dd>
-
-        <dt>
-
-          <code><a href="nAx_m_udd.html">nAx_m_udd()</a></code>
-
-        </dt>
-        <dd>UDD approximation of m-thly deferred insurance</dd>
-
-        <dt>
-
-          <code><a href="Axn_m_udd.html">Axn_m_udd()</a></code>
-
-        </dt>
-        <dd>UDD approximation of m-thly endowment insurance</dd>
-
-        <dt>
+      <dl><dt>
 
           <code><a href="Ax.html">Ax()</a></code>
 
@@ -455,19 +416,28 @@
 
         <dt>
 
-          <code><a href="nAx.html">nAx()</a></code>
-
-        </dt>
-        <dd>Deferred insurance APV</dd>
-
-        <dt>
-
           <code><a href="Axn.html">Axn()</a></code>
 
         </dt>
         <dd>Endowment insurance APV</dd>
 
         <dt>
+
+          <code><a href="nAx.html">nAx()</a></code>
+
+        </dt>
+        <dd>Deferred insurance APV</dd>
+      </dl></div><div class="section level2">
+
+      <h3 id="second-moments-and-variances">Second Moments and Variances<a class="anchor" aria-label="anchor" href="#second-moments-and-variances"></a></h3>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
 
           <code><a href="A2x.html">A2x()</a></code>
 
@@ -490,17 +460,17 @@
 
         <dt>
 
-          <code><a href="A2nAx.html">A2nAx()</a></code>
-
-        </dt>
-        <dd>Second moment of deferred insurance PV</dd>
-
-        <dt>
-
           <code><a href="A2xn.html">A2xn()</a></code>
 
         </dt>
         <dd>Second moment of endowment insurance PV</dd>
+
+        <dt>
+
+          <code><a href="A2nAx.html">A2nAx()</a></code>
+
+        </dt>
+        <dd>Second moment of deferred insurance PV</dd>
 
         <dt>
 
@@ -525,17 +495,17 @@
 
         <dt>
 
-          <code><a href="var_nAx.html">var_nAx()</a></code>
-
-        </dt>
-        <dd>Variance of deferred insurance PV</dd>
-
-        <dt>
-
           <code><a href="var_Axn.html">var_Axn()</a></code>
 
         </dt>
         <dd>Variance of endowment insurance PV</dd>
+
+        <dt>
+
+          <code><a href="var_nAx.html">var_nAx()</a></code>
+
+        </dt>
+        <dd>Variance of deferred insurance PV</dd>
 
         <dt>
 
@@ -550,8 +520,17 @@
 
         </dt>
         <dd>Covariance of term insurance and pure endowment PVs</dd>
+      </dl></div><div class="section level2">
 
-        <dt>
+      <h3 id="continuous-insurance-benefits">Continuous Insurance Benefits<a class="anchor" aria-label="anchor" href="#continuous-insurance-benefits"></a></h3>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
 
           <code><a href="Abarx.html">Abarx()</a></code>
 
@@ -567,17 +546,17 @@
 
         <dt>
 
-          <code><a href="nAbarx.html">nAbarx()</a></code>
-
-        </dt>
-        <dd>Continuous deferred insurance APV</dd>
-
-        <dt>
-
           <code><a href="Abarxn.html">Abarxn()</a></code>
 
         </dt>
         <dd>Continuous endowment insurance APV</dd>
+
+        <dt>
+
+          <code><a href="nAbarx.html">nAbarx()</a></code>
+
+        </dt>
+        <dd>Continuous deferred insurance APV</dd>
 
         <dt>
 
@@ -595,17 +574,17 @@
 
         <dt>
 
-          <code><a href="A2nAbarx.html">A2nAbarx()</a></code>
-
-        </dt>
-        <dd>Second moment of continuous deferred insurance PV</dd>
-
-        <dt>
-
           <code><a href="A2barxn.html">A2barxn()</a></code>
 
         </dt>
         <dd>Second moment of continuous endowment insurance PV</dd>
+
+        <dt>
+
+          <code><a href="A2nAbarx.html">A2nAbarx()</a></code>
+
+        </dt>
+        <dd>Second moment of continuous deferred insurance PV</dd>
 
         <dt>
 
@@ -623,19 +602,28 @@
 
         <dt>
 
-          <code><a href="var_nAbarx.html">var_nAbarx()</a></code>
-
-        </dt>
-        <dd>Variance of continuous deferred insurance PV</dd>
-
-        <dt>
-
           <code><a href="var_Abarxn.html">var_Abarxn()</a></code>
 
         </dt>
         <dd>Variance of continuous endowment insurance PV</dd>
 
         <dt>
+
+          <code><a href="var_nAbarx.html">var_nAbarx()</a></code>
+
+        </dt>
+        <dd>Variance of continuous deferred insurance PV</dd>
+      </dl></div><div class="section level2">
+
+      <h3 id="fractional-insurance-benefits">Fractional Insurance Benefits<a class="anchor" aria-label="anchor" href="#fractional-insurance-benefits"></a></h3>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
 
           <code><a href="Ax_m.html">Ax_m()</a></code>
 
@@ -651,17 +639,17 @@
 
         <dt>
 
-          <code><a href="nAx_m.html">nAx_m()</a></code>
-
-        </dt>
-        <dd>m-thly deferred insurance APV</dd>
-
-        <dt>
-
           <code><a href="Axn_m.html">Axn_m()</a></code>
 
         </dt>
         <dd>m-thly endowment insurance APV</dd>
+
+        <dt>
+
+          <code><a href="nAx_m.html">nAx_m()</a></code>
+
+        </dt>
+        <dd>m-thly deferred insurance APV</dd>
 
         <dt>
 
@@ -679,17 +667,17 @@
 
         <dt>
 
-          <code><a href="A2nAx_m.html">A2nAx_m()</a></code>
-
-        </dt>
-        <dd>Second moment of m-thly deferred insurance PV</dd>
-
-        <dt>
-
           <code><a href="A2xn_m.html">A2xn_m()</a></code>
 
         </dt>
         <dd>Second moment of m-thly endowment insurance PV</dd>
+
+        <dt>
+
+          <code><a href="A2nAx_m.html">A2nAx_m()</a></code>
+
+        </dt>
+        <dd>Second moment of m-thly deferred insurance PV</dd>
 
         <dt>
 
@@ -707,19 +695,28 @@
 
         <dt>
 
-          <code><a href="var_nAx_m.html">var_nAx_m()</a></code>
-
-        </dt>
-        <dd>Variance of m-thly deferred insurance PV</dd>
-
-        <dt>
-
           <code><a href="var_Axn_m.html">var_Axn_m()</a></code>
 
         </dt>
         <dd>Variance of m-thly endowment insurance PV</dd>
 
         <dt>
+
+          <code><a href="var_nAx_m.html">var_nAx_m()</a></code>
+
+        </dt>
+        <dd>Variance of m-thly deferred insurance PV</dd>
+      </dl></div><div class="section level2">
+
+      <h3 id="varying-insurance-benefits">Varying Insurance Benefits<a class="anchor" aria-label="anchor" href="#varying-insurance-benefits"></a></h3>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
 
           <code><a href="IAx.html">IAx()</a></code>
 
@@ -775,8 +772,163 @@
         </dt>
         <dd>Piecewise-continuous decreasing n-year term insurance</dd>
       </dl></div><div class="section level2">
-      <h2 id="contingent-annuity-models">Contingent Annuity Models<a class="anchor" aria-label="anchor" href="#contingent-annuity-models"></a></h2>
 
+      <h3 id="insurance-valuation-under-udd">Insurance Valuation under UDD<a class="anchor" aria-label="anchor" href="#insurance-valuation-under-udd"></a></h3>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="udd_continuous_multiplier.html">udd_continuous_multiplier()</a></code>
+
+        </dt>
+        <dd>UDD multiplier for continuous insurance approximations</dd>
+
+        <dt>
+
+          <code><a href="udd_mthly_multiplier.html">udd_mthly_multiplier()</a></code>
+
+        </dt>
+        <dd>UDD multiplier for m-thly insurance approximations</dd>
+
+        <dt>
+
+          <code><a href="Abarx_udd.html">Abarx_udd()</a></code>
+
+        </dt>
+        <dd>UDD approximation of continuous whole life insurance</dd>
+
+        <dt>
+
+          <code><a href="Abarxn1_udd.html">Abarxn1_udd()</a></code>
+
+        </dt>
+        <dd>UDD approximation of continuous term insurance</dd>
+
+        <dt>
+
+          <code><a href="Abarxn_udd.html">Abarxn_udd()</a></code>
+
+        </dt>
+        <dd>UDD approximation of continuous endowment insurance</dd>
+
+        <dt>
+
+          <code><a href="nAbarx_udd.html">nAbarx_udd()</a></code>
+
+        </dt>
+        <dd>UDD approximation of continuous deferred insurance</dd>
+
+        <dt>
+
+          <code><a href="Ax_m_udd.html">Ax_m_udd()</a></code>
+
+        </dt>
+        <dd>UDD approximation of m-thly whole life insurance</dd>
+
+        <dt>
+
+          <code><a href="Axn1_m_udd.html">Axn1_m_udd()</a></code>
+
+        </dt>
+        <dd>UDD approximation of m-thly term insurance</dd>
+
+        <dt>
+
+          <code><a href="Axn_m_udd.html">Axn_m_udd()</a></code>
+
+        </dt>
+        <dd>UDD approximation of m-thly endowment insurance</dd>
+
+        <dt>
+
+          <code><a href="nAx_m_udd.html">nAx_m_udd()</a></code>
+
+        </dt>
+        <dd>UDD approximation of m-thly deferred insurance</dd>
+      </dl></div><div class="section level2">
+
+      <h3 id="supporting-interest-rate-functions">Supporting Interest Rate Functions<a class="anchor" aria-label="anchor" href="#supporting-interest-rate-functions"></a></h3>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="double_force_i.html">double_force_i()</a></code>
+
+        </dt>
+        <dd>Effective annual interest at doubled force</dd>
+
+        <dt>
+
+          <code><a href="double_force_delta.html">double_force_delta()</a></code>
+
+        </dt>
+        <dd>Doubled force of interest</dd>
+      </dl></div><div class="section level2">
+      <h2 id="life-annuity-models">Life Annuity Models<a class="anchor" aria-label="anchor" href="#life-annuity-models"></a></h2>
+
+      <div class="section-desc"><p>Present and accumulated values of life-contingent annuities under alternative payment frequencies and benefit structures.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+      <h3 id="annual-life-annuities">Annual Life Annuities<a class="anchor" aria-label="anchor" href="#annual-life-annuities"></a></h3>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="annuity_annual.html">ax()</a></code> <code><a href="annuity_annual.html">adotx()</a></code> <code><a href="annuity_annual.html">abarx()</a></code> <code><a href="annuity_annual.html">axn()</a></code> <code><a href="annuity_annual.html">adotxn()</a></code> <code><a href="annuity_annual.html">abarxn()</a></code> <code><a href="annuity_annual.html">nax()</a></code> <code><a href="annuity_annual.html">nadotx()</a></code> <code><a href="annuity_annual.html">nabarx()</a></code> <code><a href="annuity_annual.html">sxn()</a></code> <code><a href="annuity_annual.html">sdotxn()</a></code> <code><a href="annuity_annual.html">sbarxn()</a></code>
+
+        </dt>
+        <dd>Annual annuity functions</dd>
+      </dl></div><div class="section level2">
+
+      <h3 id="continuous-life-annuities">Continuous Life Annuities<a class="anchor" aria-label="anchor" href="#continuous-life-annuities"></a></h3>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="annuity_annual.html">ax()</a></code> <code><a href="annuity_annual.html">adotx()</a></code> <code><a href="annuity_annual.html">abarx()</a></code> <code><a href="annuity_annual.html">axn()</a></code> <code><a href="annuity_annual.html">adotxn()</a></code> <code><a href="annuity_annual.html">abarxn()</a></code> <code><a href="annuity_annual.html">nax()</a></code> <code><a href="annuity_annual.html">nadotx()</a></code> <code><a href="annuity_annual.html">nabarx()</a></code> <code><a href="annuity_annual.html">sxn()</a></code> <code><a href="annuity_annual.html">sdotxn()</a></code> <code><a href="annuity_annual.html">sbarxn()</a></code>
+
+        </dt>
+        <dd>Annual annuity functions</dd>
+      </dl></div><div class="section level2">
+
+      <h3 id="fractional-life-annuities">Fractional Life Annuities<a class="anchor" aria-label="anchor" href="#fractional-life-annuities"></a></h3>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="annuity_mthly.html">ax_m()</a></code> <code><a href="annuity_mthly.html">adotx_m()</a></code> <code><a href="annuity_mthly.html">axn_m()</a></code> <code><a href="annuity_mthly.html">adotxn_m()</a></code> <code><a href="annuity_mthly.html">nax_m()</a></code> <code><a href="annuity_mthly.html">nadotx_m()</a></code> <code><a href="annuity_mthly.html">sxn_m()</a></code> <code><a href="annuity_mthly.html">sdotxn_m()</a></code>
+
+        </dt>
+        <dd>m-thly contingent annuity functions</dd>
+      </dl></div><div class="section level2">
+
+      <h3 id="accumulated-values-of-life-annuities">Accumulated Values of Life Annuities<a class="anchor" aria-label="anchor" href="#accumulated-values-of-life-annuities"></a></h3>
 
 
       <dl></dl></div><div class="section level2">
@@ -797,51 +949,94 @@
 
         </dt>
         <dd>m-thly contingent annuity functions</dd>
+      </dl></div><div class="section level2">
 
-        <dt>
+      <h3 id="varying-life-annuities">Varying Life Annuities<a class="anchor" aria-label="anchor" href="#varying-life-annuities"></a></h3>
 
-          <code><a href="annuity_relationships.html">annuity_identity_ax()</a></code> <code><a href="annuity_relationships.html">annuity_identity_adotx()</a></code> <code><a href="annuity_relationships.html">annuity_identity_abarx()</a></code> <code><a href="annuity_relationships.html">annuity_identity_axn()</a></code> <code><a href="annuity_relationships.html">annuity_identity_adotxn()</a></code> <code><a href="annuity_relationships.html">annuity_identity_abarxn()</a></code> <code><a href="annuity_relationships.html">annuity_identity_nax()</a></code> <code><a href="annuity_relationships.html">annuity_identity_nadotx()</a></code> <code><a href="annuity_relationships.html">annuity_identity_nabarx()</a></code>
 
-        </dt>
-        <dd>Annuity-insurance relationships</dd>
+      <dl></dl></div><div class="section level2">
 
-        <dt>
+
+
+
+      <dl><dt>
 
           <code><a href="annuity_varying_payments.html">Iax()</a></code> <code><a href="annuity_varying_payments.html">Iaxn()</a></code> <code><a href="annuity_varying_payments.html">Daxn()</a></code> <code><a href="annuity_varying_payments.html">Iadotx()</a></code> <code><a href="annuity_varying_payments.html">Iadotxn()</a></code> <code><a href="annuity_varying_payments.html">Dadotxn()</a></code> <code><a href="annuity_varying_payments.html">Iabarx()</a></code> <code><a href="annuity_varying_payments.html">Iabarxn()</a></code> <code><a href="annuity_varying_payments.html">Dabarxn()</a></code>
 
         </dt>
         <dd>Varying-payment annuity functions</dd>
+      </dl></div><div class="section level2">
 
-        <dt>
+      <h3 id="insurance-annuity-identities">Insurance-Annuity Identities<a class="anchor" aria-label="anchor" href="#insurance-annuity-identities"></a></h3>
 
-          <code><a href="mortality_improvement_projection.html">qx_proj()</a></code> <code><a href="mortality_improvement_projection.html">px_proj()</a></code> <code><a href="mortality_improvement_projection.html">tpx_improved()</a></code> <code><a href="mortality_improvement_projection.html">axn_improved()</a></code> <code><a href="mortality_improvement_projection.html">naxn_improved()</a></code> <code><a href="mortality_improvement_projection.html">ax_improved()</a></code>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="annuity_relationships.html">annuity_identity_ax()</a></code> <code><a href="annuity_relationships.html">annuity_identity_adotx()</a></code> <code><a href="annuity_relationships.html">annuity_identity_abarx()</a></code> <code><a href="annuity_relationships.html">annuity_identity_axn()</a></code> <code><a href="annuity_relationships.html">annuity_identity_adotxn()</a></code> <code><a href="annuity_relationships.html">annuity_identity_abarxn()</a></code> <code><a href="annuity_relationships.html">annuity_identity_nax()</a></code> <code><a href="annuity_relationships.html">annuity_identity_nadotx()</a></code> <code><a href="annuity_relationships.html">annuity_identity_nabarx()</a></code>
 
         </dt>
-        <dd>Mortality improvement projection functions</dd>
+        <dd>Annuity-insurance relationships</dd>
+      </dl></div><div class="section level2">
 
-        <dt>
+      <h3 id="annuity-valuation-under-udd">Annuity Valuation under UDD<a class="anchor" aria-label="anchor" href="#annuity-valuation-under-udd"></a></h3>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
 
           <code><a href="annuity_approximations_udd.html">adotx_m_udd()</a></code> <code><a href="annuity_approximations_udd.html">adotxn_m_udd()</a></code> <code><a href="annuity_approximations_udd.html">nadotx_m_udd()</a></code> <code><a href="annuity_approximations_udd.html">ax_m_udd()</a></code> <code><a href="annuity_approximations_udd.html">axn_m_udd()</a></code> <code><a href="annuity_approximations_udd.html">nax_m_udd()</a></code> <code><a href="annuity_approximations_udd.html">sdotxn_m_udd()</a></code> <code><a href="annuity_approximations_udd.html">sxn_m_udd()</a></code> <code><a href="annuity_approximations_udd.html">abarx_udd()</a></code> <code><a href="annuity_approximations_udd.html">abarxn_udd()</a></code> <code><a href="annuity_approximations_udd.html">nabarx_udd()</a></code>
 
         </dt>
         <dd>UDD annuity approximations</dd>
+      </dl></div><div class="section level2">
 
-        <dt>
+      <h3 id="two-term-woolhouse-approximations">Two-Term Woolhouse Approximations<a class="anchor" aria-label="anchor" href="#two-term-woolhouse-approximations"></a></h3>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
 
           <code><a href="annuity_approximations_woolhouse2.html">ax_m_woolhouse2()</a></code> <code><a href="annuity_approximations_woolhouse2.html">adotx_m_woolhouse2()</a></code> <code><a href="annuity_approximations_woolhouse2.html">nax_m_woolhouse2()</a></code> <code><a href="annuity_approximations_woolhouse2.html">nadotx_m_woolhouse2()</a></code> <code><a href="annuity_approximations_woolhouse2.html">axn_m_woolhouse2()</a></code> <code><a href="annuity_approximations_woolhouse2.html">adotxn_m_woolhouse2()</a></code> <code><a href="annuity_approximations_woolhouse2.html">sxn_m_woolhouse2()</a></code> <code><a href="annuity_approximations_woolhouse2.html">sdotxn_m_woolhouse2()</a></code> <code><a href="annuity_approximations_woolhouse2.html">abarx_woolhouse2()</a></code>
 
         </dt>
         <dd>Woolhouse 2-term annuity approximations</dd>
+      </dl></div><div class="section level2">
 
-        <dt>
+      <h3 id="three-term-woolhouse-approximations">Three-Term Woolhouse Approximations<a class="anchor" aria-label="anchor" href="#three-term-woolhouse-approximations"></a></h3>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
 
           <code><a href="annuity_approximations_woolhouse3.html">ax_m_woolhouse3()</a></code> <code><a href="annuity_approximations_woolhouse3.html">adotx_m_woolhouse3()</a></code> <code><a href="annuity_approximations_woolhouse3.html">nax_m_woolhouse3()</a></code> <code><a href="annuity_approximations_woolhouse3.html">nadotx_m_woolhouse3()</a></code> <code><a href="annuity_approximations_woolhouse3.html">axn_m_woolhouse3()</a></code> <code><a href="annuity_approximations_woolhouse3.html">adotxn_m_woolhouse3()</a></code> <code><a href="annuity_approximations_woolhouse3.html">abarx_woolhouse3()</a></code>
 
         </dt>
         <dd>Woolhouse 3-term annuity approximations</dd>
       </dl></div><div class="section level2">
-      <h2 id="funding-plans-for-contingent-contracts">Funding Plans for Contingent Contracts<a class="anchor" aria-label="anchor" href="#funding-plans-for-contingent-contracts"></a></h2>
+      <h2 id="net-premiums">Net Premiums<a class="anchor" aria-label="anchor" href="#net-premiums"></a></h2>
 
+      <div class="section-desc"><p>Net premium calculations for life insurance and annuity contracts under the equivalence principle.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+      <h3 id="annual-net-premiums">Annual Net Premiums<a class="anchor" aria-label="anchor" href="#annual-net-premiums"></a></h3>
 
 
       <dl></dl></div><div class="section level2">
@@ -856,8 +1051,128 @@
         </dt>
         <dd>Premium, loss, and expense functions</dd>
       </dl></div><div class="section level2">
-      <h2 id="contingent-contract-reserves">Contingent Contract Reserves<a class="anchor" aria-label="anchor" href="#contingent-contract-reserves"></a></h2>
 
+      <h3 id="limited-payment-net-premiums">Limited-Payment Net Premiums<a class="anchor" aria-label="anchor" href="#limited-payment-net-premiums"></a></h3>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="premium_functions.html">Px()</a></code> <code><a href="premium_functions.html">Pxn1()</a></code> <code><a href="premium_functions.html">PnEx()</a></code> <code><a href="premium_functions.html">Pxn()</a></code> <code><a href="premium_functions.html">tPx()</a></code> <code><a href="premium_functions.html">tPxn1()</a></code> <code><a href="premium_functions.html">tPnEx()</a></code> <code><a href="premium_functions.html">tPxn()</a></code> <code><a href="premium_functions.html">PnAx()</a></code> <code><a href="premium_functions.html">tPnAx()</a></code> <code><a href="premium_functions.html">Pbarx()</a></code> <code><a href="premium_functions.html">Pbarxn1()</a></code> <code><a href="premium_functions.html">Pbarxn()</a></code> <code><a href="premium_functions.html">PbarAbarx()</a></code> <code><a href="premium_functions.html">PbarAbarxn1()</a></code> <code><a href="premium_functions.html">PbarAbarxn()</a></code> <code><a href="premium_functions.html">Px_m()</a></code> <code><a href="premium_functions.html">Pxn1_m()</a></code> <code><a href="premium_functions.html">Pxn_m()</a></code> <code><a href="premium_functions.html">PnAx_m()</a></code> <code><a href="premium_functions.html">EL0x()</a></code> <code><a href="premium_functions.html">varL0x()</a></code> <code><a href="premium_functions.html">EL0xn1()</a></code> <code><a href="premium_functions.html">varL0xn1()</a></code> <code><a href="premium_functions.html">EL0xn()</a></code> <code><a href="premium_functions.html">varL0xn()</a></code> <code><a href="premium_functions.html">EL0barAbarx()</a></code> <code><a href="premium_functions.html">varL0barAbarx()</a></code> <code><a href="premium_functions.html">Gx()</a></code>
+
+        </dt>
+        <dd>Premium, loss, and expense functions</dd>
+      </dl></div><div class="section level2">
+
+      <h3 id="continuous-insurance-and-premiums">Continuous Insurance and Premiums<a class="anchor" aria-label="anchor" href="#continuous-insurance-and-premiums"></a></h3>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="premium_functions.html">Px()</a></code> <code><a href="premium_functions.html">Pxn1()</a></code> <code><a href="premium_functions.html">PnEx()</a></code> <code><a href="premium_functions.html">Pxn()</a></code> <code><a href="premium_functions.html">tPx()</a></code> <code><a href="premium_functions.html">tPxn1()</a></code> <code><a href="premium_functions.html">tPnEx()</a></code> <code><a href="premium_functions.html">tPxn()</a></code> <code><a href="premium_functions.html">PnAx()</a></code> <code><a href="premium_functions.html">tPnAx()</a></code> <code><a href="premium_functions.html">Pbarx()</a></code> <code><a href="premium_functions.html">Pbarxn1()</a></code> <code><a href="premium_functions.html">Pbarxn()</a></code> <code><a href="premium_functions.html">PbarAbarx()</a></code> <code><a href="premium_functions.html">PbarAbarxn1()</a></code> <code><a href="premium_functions.html">PbarAbarxn()</a></code> <code><a href="premium_functions.html">Px_m()</a></code> <code><a href="premium_functions.html">Pxn1_m()</a></code> <code><a href="premium_functions.html">Pxn_m()</a></code> <code><a href="premium_functions.html">PnAx_m()</a></code> <code><a href="premium_functions.html">EL0x()</a></code> <code><a href="premium_functions.html">varL0x()</a></code> <code><a href="premium_functions.html">EL0xn1()</a></code> <code><a href="premium_functions.html">varL0xn1()</a></code> <code><a href="premium_functions.html">EL0xn()</a></code> <code><a href="premium_functions.html">varL0xn()</a></code> <code><a href="premium_functions.html">EL0barAbarx()</a></code> <code><a href="premium_functions.html">varL0barAbarx()</a></code> <code><a href="premium_functions.html">Gx()</a></code>
+
+        </dt>
+        <dd>Premium, loss, and expense functions</dd>
+      </dl></div><div class="section level2">
+
+      <h3 id="fractional-net-premiums">Fractional Net Premiums<a class="anchor" aria-label="anchor" href="#fractional-net-premiums"></a></h3>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="premium_functions.html">Px()</a></code> <code><a href="premium_functions.html">Pxn1()</a></code> <code><a href="premium_functions.html">PnEx()</a></code> <code><a href="premium_functions.html">Pxn()</a></code> <code><a href="premium_functions.html">tPx()</a></code> <code><a href="premium_functions.html">tPxn1()</a></code> <code><a href="premium_functions.html">tPnEx()</a></code> <code><a href="premium_functions.html">tPxn()</a></code> <code><a href="premium_functions.html">PnAx()</a></code> <code><a href="premium_functions.html">tPnAx()</a></code> <code><a href="premium_functions.html">Pbarx()</a></code> <code><a href="premium_functions.html">Pbarxn1()</a></code> <code><a href="premium_functions.html">Pbarxn()</a></code> <code><a href="premium_functions.html">PbarAbarx()</a></code> <code><a href="premium_functions.html">PbarAbarxn1()</a></code> <code><a href="premium_functions.html">PbarAbarxn()</a></code> <code><a href="premium_functions.html">Px_m()</a></code> <code><a href="premium_functions.html">Pxn1_m()</a></code> <code><a href="premium_functions.html">Pxn_m()</a></code> <code><a href="premium_functions.html">PnAx_m()</a></code> <code><a href="premium_functions.html">EL0x()</a></code> <code><a href="premium_functions.html">varL0x()</a></code> <code><a href="premium_functions.html">EL0xn1()</a></code> <code><a href="premium_functions.html">varL0xn1()</a></code> <code><a href="premium_functions.html">EL0xn()</a></code> <code><a href="premium_functions.html">varL0xn()</a></code> <code><a href="premium_functions.html">EL0barAbarx()</a></code> <code><a href="premium_functions.html">varL0barAbarx()</a></code> <code><a href="premium_functions.html">Gx()</a></code>
+
+        </dt>
+        <dd>Premium, loss, and expense functions</dd>
+      </dl></div><div class="section level2">
+
+      <h3 id="premiums-for-deferred-annuities">Premiums for Deferred Annuities<a class="anchor" aria-label="anchor" href="#premiums-for-deferred-annuities"></a></h3>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="PnAdotx.html">PnAdotx()</a></code>
+
+        </dt>
+        <dd>Net premium for a deferred annuity-due</dd>
+
+        <dt>
+
+          <code><a href="Pnax.html">Pnax()</a></code>
+
+        </dt>
+        <dd>Net premium for a deferred annuity-immediate</dd>
+      </dl></div><div class="section level2">
+      <h2 id="loss-random-variables">Loss Random Variables<a class="anchor" aria-label="anchor" href="#loss-random-variables"></a></h2>
+
+      <div class="section-desc"><p>Expected values and variances of loss random variables at issue and subsequent policy durations.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+      <h3 id="loss-at-issue">Loss at Issue<a class="anchor" aria-label="anchor" href="#loss-at-issue"></a></h3>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="premium_functions.html">Px()</a></code> <code><a href="premium_functions.html">Pxn1()</a></code> <code><a href="premium_functions.html">PnEx()</a></code> <code><a href="premium_functions.html">Pxn()</a></code> <code><a href="premium_functions.html">tPx()</a></code> <code><a href="premium_functions.html">tPxn1()</a></code> <code><a href="premium_functions.html">tPnEx()</a></code> <code><a href="premium_functions.html">tPxn()</a></code> <code><a href="premium_functions.html">PnAx()</a></code> <code><a href="premium_functions.html">tPnAx()</a></code> <code><a href="premium_functions.html">Pbarx()</a></code> <code><a href="premium_functions.html">Pbarxn1()</a></code> <code><a href="premium_functions.html">Pbarxn()</a></code> <code><a href="premium_functions.html">PbarAbarx()</a></code> <code><a href="premium_functions.html">PbarAbarxn1()</a></code> <code><a href="premium_functions.html">PbarAbarxn()</a></code> <code><a href="premium_functions.html">Px_m()</a></code> <code><a href="premium_functions.html">Pxn1_m()</a></code> <code><a href="premium_functions.html">Pxn_m()</a></code> <code><a href="premium_functions.html">PnAx_m()</a></code> <code><a href="premium_functions.html">EL0x()</a></code> <code><a href="premium_functions.html">varL0x()</a></code> <code><a href="premium_functions.html">EL0xn1()</a></code> <code><a href="premium_functions.html">varL0xn1()</a></code> <code><a href="premium_functions.html">EL0xn()</a></code> <code><a href="premium_functions.html">varL0xn()</a></code> <code><a href="premium_functions.html">EL0barAbarx()</a></code> <code><a href="premium_functions.html">varL0barAbarx()</a></code> <code><a href="premium_functions.html">Gx()</a></code>
+
+        </dt>
+        <dd>Premium, loss, and expense functions</dd>
+      </dl></div><div class="section level2">
+
+      <h3 id="future-loss">Future Loss<a class="anchor" aria-label="anchor" href="#future-loss"></a></h3>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="ELtx.html">ELtx()</a></code>
+
+        </dt>
+        <dd>Mean present value of loss at duration t for whole life insurance</dd>
+
+        <dt>
+
+          <code><a href="varLtx.html">varLtx()</a></code>
+
+        </dt>
+        <dd>Variance of present value of loss at duration t for whole life insurance</dd>
+      </dl></div><div class="section level2">
+      <h2 id="net-premium-reserves">Net Premium Reserves<a class="anchor" aria-label="anchor" href="#net-premium-reserves"></a></h2>
+
+      <div class="section-desc"><p>Prospective and retrospective reserves for life insurance and annuity contracts.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+      <h3 id="prospective-reserves">Prospective Reserves<a class="anchor" aria-label="anchor" href="#prospective-reserves"></a></h3>
 
 
       <dl></dl></div><div class="section level2">
@@ -895,6 +1210,36 @@
 
         <dt>
 
+          <code><a href="deferred_insurance_reserves.html">tVnAx()</a></code> <code><a href="deferred_insurance_reserves.html">htVnAx()</a></code>
+
+        </dt>
+        <dd>Deferred insurance reserves</dd>
+
+        <dt>
+
+          <code><a href="tVnAdotx.html">tVnAdotx()</a></code>
+
+        </dt>
+        <dd>Reserve for a deferred annuity-due</dd>
+
+        <dt>
+
+          <code><a href="tVnax.html">tVnax()</a></code>
+
+        </dt>
+        <dd>Reserve for a deferred annuity-immediate</dd>
+      </dl></div><div class="section level2">
+
+      <h3 id="limited-payment-reserves">Limited-Payment Reserves<a class="anchor" aria-label="anchor" href="#limited-payment-reserves"></a></h3>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
           <code><a href="htVx.html">htVx()</a></code>
 
         </dt>
@@ -902,19 +1247,21 @@
 
         <dt>
 
-          <code><a href="ELtx.html">ELtx()</a></code>
+          <code><a href="deferred_insurance_reserves.html">tVnAx()</a></code> <code><a href="deferred_insurance_reserves.html">htVnAx()</a></code>
 
         </dt>
-        <dd>Mean present value of loss at duration t for whole life insurance</dd>
+        <dd>Deferred insurance reserves</dd>
+      </dl></div><div class="section level2">
 
-        <dt>
+      <h3 id="continuous-and-fractional-reserves">Continuous and Fractional Reserves<a class="anchor" aria-label="anchor" href="#continuous-and-fractional-reserves"></a></h3>
 
-          <code><a href="varLtx.html">varLtx()</a></code>
 
-        </dt>
-        <dd>Variance of present value of loss at duration t for whole life insurance</dd>
+      <dl></dl></div><div class="section level2">
 
-        <dt>
+
+
+
+      <dl><dt>
 
           <code><a href="tVbarx.html">tVbarx()</a></code>
 
@@ -934,8 +1281,135 @@
 
         </dt>
         <dd>Whole life reserve with m-thly premiums</dd>
+      </dl></div><div class="section level2">
+
+      <h3 id="retrospective-reserves">Retrospective Reserves<a class="anchor" aria-label="anchor" href="#retrospective-reserves"></a></h3>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="tVx_ret.html">tVx_ret()</a></code>
+
+        </dt>
+        <dd>Retrospective whole life reserve</dd>
 
         <dt>
+
+          <code><a href="tVxn_ret.html">tVxn_ret()</a></code>
+
+        </dt>
+        <dd>Retrospective endowment insurance reserve</dd>
+
+        <dt>
+
+          <code><a href="tVxn1_ret.html">tVxn1_ret()</a></code>
+
+        </dt>
+        <dd>Retrospective term insurance reserve</dd>
+      </dl></div><div class="section level2">
+
+      <h3 id="thiele-s-differential-equation">Thiele’s Differential Equation<a class="anchor" aria-label="anchor" href="#thiele-s-differential-equation"></a></h3>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="thiele_dVdt.html">thiele_dVdt()</a></code>
+
+        </dt>
+        <dd>Reserve derivative from Thiele's equation</dd>
+
+        <dt>
+
+          <code><a href="thiele_backward_step.html">thiele_backward_step()</a></code>
+
+        </dt>
+        <dd>One backward numerical step for Thiele's equation</dd>
+
+        <dt>
+
+          <code><a href="thiele_backward_path.html">thiele_backward_path()</a></code>
+
+        </dt>
+        <dd>Backward reserve path from a terminal value</dd>
+      </dl></div><div class="section level2">
+      <h2 id="gross-premiums-and-expense-reserves">Gross Premiums and Expense Reserves<a class="anchor" aria-label="anchor" href="#gross-premiums-and-expense-reserves"></a></h2>
+
+      <div class="section-desc"><p>Gross premium and reserve calculations incorporating acquisition, renewal, and settlement expenses.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="premium_functions.html">Px()</a></code> <code><a href="premium_functions.html">Pxn1()</a></code> <code><a href="premium_functions.html">PnEx()</a></code> <code><a href="premium_functions.html">Pxn()</a></code> <code><a href="premium_functions.html">tPx()</a></code> <code><a href="premium_functions.html">tPxn1()</a></code> <code><a href="premium_functions.html">tPnEx()</a></code> <code><a href="premium_functions.html">tPxn()</a></code> <code><a href="premium_functions.html">PnAx()</a></code> <code><a href="premium_functions.html">tPnAx()</a></code> <code><a href="premium_functions.html">Pbarx()</a></code> <code><a href="premium_functions.html">Pbarxn1()</a></code> <code><a href="premium_functions.html">Pbarxn()</a></code> <code><a href="premium_functions.html">PbarAbarx()</a></code> <code><a href="premium_functions.html">PbarAbarxn1()</a></code> <code><a href="premium_functions.html">PbarAbarxn()</a></code> <code><a href="premium_functions.html">Px_m()</a></code> <code><a href="premium_functions.html">Pxn1_m()</a></code> <code><a href="premium_functions.html">Pxn_m()</a></code> <code><a href="premium_functions.html">PnAx_m()</a></code> <code><a href="premium_functions.html">EL0x()</a></code> <code><a href="premium_functions.html">varL0x()</a></code> <code><a href="premium_functions.html">EL0xn1()</a></code> <code><a href="premium_functions.html">varL0xn1()</a></code> <code><a href="premium_functions.html">EL0xn()</a></code> <code><a href="premium_functions.html">varL0xn()</a></code> <code><a href="premium_functions.html">EL0barAbarx()</a></code> <code><a href="premium_functions.html">varL0barAbarx()</a></code> <code><a href="premium_functions.html">Gx()</a></code>
+
+        </dt>
+        <dd>Premium, loss, and expense functions</dd>
+
+        <dt>
+
+          <code><a href="gross_premium_expense_reserves.html">tVGx()</a></code> <code><a href="gross_premium_expense_reserves.html">tVEx()</a></code>
+
+        </dt>
+        <dd>Whole life gross premium and expense reserves</dd>
+      </dl></div><div class="section level2">
+      <h2 id="modified-and-fractional-duration-reserves">Modified and Fractional-Duration Reserves<a class="anchor" aria-label="anchor" href="#modified-and-fractional-duration-reserves"></a></h2>
+
+      <div class="section-desc"><p>Modified reserve methods and reserve valuation between policy anniversaries.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="full_preliminary_term.html">alphaF()</a></code> <code><a href="full_preliminary_term.html">betaF()</a></code> <code><a href="full_preliminary_term.html">tVFx()</a></code>
+
+        </dt>
+        <dd>Full preliminary term modified premiums and reserves</dd>
+
+        <dt>
+
+          <code><a href="fractional_duration_reserves.html">tsVx()</a></code> <code><a href="fractional_duration_reserves.html">meanVx()</a></code>
+
+        </dt>
+        <dd>Fractional-duration whole life reserves</dd>
+
+        <dt>
+
+          <code><a href="fractional_duration_term_endowment_reserves.html">tsVxn()</a></code> <code><a href="fractional_duration_term_endowment_reserves.html">tsVxn1()</a></code>
+
+        </dt>
+        <dd>Fractional-duration term and endowment reserves</dd>
+      </dl></div><div class="section level2">
+      <h2 id="gain-and-loss-analysis">Gain and Loss Analysis<a class="anchor" aria-label="anchor" href="#gain-and-loss-analysis"></a></h2>
+
+      <div class="section-desc"><p>Analysis and decomposition of actuarial gains arising from deviations from valuation assumptions.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+      <h3 id="net-premium-gain-analysis">Net Premium Gain Analysis<a class="anchor" aria-label="anchor" href="#net-premium-gain-analysis"></a></h3>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
 
           <code><a href="GT_disc.html">GT_disc()</a></code>
 
@@ -976,86 +1450,9 @@
 
         </dt>
         <dd>Interest gain for a continuous-style recursion</dd>
-
-        <dt>
-
-          <code><a href="tVx_ret.html">tVx_ret()</a></code>
-
-        </dt>
-        <dd>Retrospective whole life reserve</dd>
-
-        <dt>
-
-          <code><a href="tVxn_ret.html">tVxn_ret()</a></code>
-
-        </dt>
-        <dd>Retrospective endowment insurance reserve</dd>
-
-        <dt>
-
-          <code><a href="tVxn1_ret.html">tVxn1_ret()</a></code>
-
-        </dt>
-        <dd>Retrospective term insurance reserve</dd>
-
-        <dt>
-
-          <code><a href="deferred_insurance_reserves.html">tVnAx()</a></code> <code><a href="deferred_insurance_reserves.html">htVnAx()</a></code>
-
-        </dt>
-        <dd>Deferred insurance reserves</dd>
-
-        <dt>
-
-          <code><a href="PnAdotx.html">PnAdotx()</a></code>
-
-        </dt>
-        <dd>Net premium for a deferred annuity-due</dd>
-
-        <dt>
-
-          <code><a href="tVnAdotx.html">tVnAdotx()</a></code>
-
-        </dt>
-        <dd>Reserve for a deferred annuity-due</dd>
-
-        <dt>
-
-          <code><a href="Pnax.html">Pnax()</a></code>
-
-        </dt>
-        <dd>Net premium for a deferred annuity-immediate</dd>
-
-        <dt>
-
-          <code><a href="tVnax.html">tVnax()</a></code>
-
-        </dt>
-        <dd>Reserve for a deferred annuity-immediate</dd>
-
-        <dt>
-
-          <code><a href="thiele_backward_step.html">thiele_backward_step()</a></code>
-
-        </dt>
-        <dd>One backward numerical step for Thiele's equation</dd>
-
-        <dt>
-
-          <code><a href="thiele_dVdt.html">thiele_dVdt()</a></code>
-
-        </dt>
-        <dd>Reserve derivative from Thiele's equation</dd>
-
-        <dt>
-
-          <code><a href="thiele_backward_path.html">thiele_backward_path()</a></code>
-
-        </dt>
-        <dd>Backward reserve path from a terminal value</dd>
       </dl></div><div class="section level2">
-      <h2 id="reserves-as-financial-liabilities">Reserves as Financial Liabilities<a class="anchor" aria-label="anchor" href="#reserves-as-financial-liabilities"></a></h2>
 
+      <h3 id="gross-premium-gain-analysis">Gross Premium Gain Analysis<a class="anchor" aria-label="anchor" href="#gross-premium-gain-analysis"></a></h3>
 
 
       <dl></dl></div><div class="section level2">
@@ -1064,34 +1461,6 @@
 
 
       <dl><dt>
-
-          <code><a href="full_preliminary_term.html">alphaF()</a></code> <code><a href="full_preliminary_term.html">betaF()</a></code> <code><a href="full_preliminary_term.html">tVFx()</a></code>
-
-        </dt>
-        <dd>Full preliminary term modified premiums and reserves</dd>
-
-        <dt>
-
-          <code><a href="fractional_duration_reserves.html">tsVx()</a></code> <code><a href="fractional_duration_reserves.html">meanVx()</a></code>
-
-        </dt>
-        <dd>Fractional-duration whole life reserves</dd>
-
-        <dt>
-
-          <code><a href="fractional_duration_term_endowment_reserves.html">tsVxn()</a></code> <code><a href="fractional_duration_term_endowment_reserves.html">tsVxn1()</a></code>
-
-        </dt>
-        <dd>Fractional-duration term and endowment reserves</dd>
-
-        <dt>
-
-          <code><a href="gross_premium_expense_reserves.html">tVGx()</a></code> <code><a href="gross_premium_expense_reserves.html">tVEx()</a></code>
-
-        </dt>
-        <dd>Whole life gross premium and expense reserves</dd>
-
-        <dt>
 
           <code><a href="GTg_disc.html">GTg_disc()</a></code>
 
@@ -1105,8 +1474,13 @@
         </dt>
         <dd>Ordered decomposition of gross gain</dd>
       </dl></div><div class="section level2">
-      <h2 id="multi-life-models">Multi-Life Models<a class="anchor" aria-label="anchor" href="#multi-life-models"></a></h2>
+      <h2 id="multiple-life-models">Multiple-Life Models<a class="anchor" aria-label="anchor" href="#multiple-life-models"></a></h2>
 
+      <div class="section-desc"><p>Joint-life, last-survivor, and contingent insurance and annuity models.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+      <h3 id="survival-and-failure-probabilities">Survival and Failure Probabilities<a class="anchor" aria-label="anchor" href="#survival-and-failure-probabilities"></a></h3>
 
 
       <dl></dl></div><div class="section level2">
@@ -1127,8 +1501,17 @@
 
         </dt>
         <dd>Contingent multi-life probabilities</dd>
+      </dl></div><div class="section level2">
 
-        <dt>
+      <h3 id="joint-life-insurance-and-annuities">Joint-Life Insurance and Annuities<a class="anchor" aria-label="anchor" href="#joint-life-insurance-and-annuities"></a></h3>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
 
           <code><a href="multilife_pure_endowments.html">nExy()</a></code> <code><a href="multilife_pure_endowments.html">nExybar()</a></code>
 
@@ -1151,6 +1534,36 @@
 
         <dt>
 
+          <code><a href="continuous_multilife_annuities.html">abarxy()</a></code> <code><a href="continuous_multilife_annuities.html">abarxybar()</a></code> <code><a href="continuous_multilife_annuities.html">abarx_y()</a></code> <code><a href="continuous_multilife_annuities.html">abary_x()</a></code>
+
+        </dt>
+        <dd>Continuous multi-life annuities</dd>
+
+        <dt>
+
+          <code><a href="continuous_multilife_insurance.html">Abarxy()</a></code> <code><a href="continuous_multilife_insurance.html">Abarxybar()</a></code> <code><a href="continuous_multilife_insurance.html">Abarxy1()</a></code> <code><a href="continuous_multilife_insurance.html">Abaryx1()</a></code> <code><a href="continuous_multilife_insurance.html">Abarxy2()</a></code> <code><a href="continuous_multilife_insurance.html">Abaryx2()</a></code>
+
+        </dt>
+        <dd>Continuous multi-life insurance</dd>
+      </dl></div><div class="section level2">
+
+      <h3 id="last-survivor-insurance-and-annuities">Last-Survivor Insurance and Annuities<a class="anchor" aria-label="anchor" href="#last-survivor-insurance-and-annuities"></a></h3>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="multilife_pure_endowments.html">nExy()</a></code> <code><a href="multilife_pure_endowments.html">nExybar()</a></code>
+
+        </dt>
+        <dd>Multi-life pure endowments</dd>
+
+        <dt>
+
           <code><a href="last_survivor_annuities.html">adotxybarn()</a></code> <code><a href="last_survivor_annuities.html">axybarn()</a></code> <code><a href="last_survivor_annuities.html">adotxybar()</a></code> <code><a href="last_survivor_annuities.html">axybar()</a></code>
 
         </dt>
@@ -1164,6 +1577,29 @@
         <dd>Last-survivor insurance functions</dd>
 
         <dt>
+
+          <code><a href="continuous_multilife_annuities.html">abarxy()</a></code> <code><a href="continuous_multilife_annuities.html">abarxybar()</a></code> <code><a href="continuous_multilife_annuities.html">abarx_y()</a></code> <code><a href="continuous_multilife_annuities.html">abary_x()</a></code>
+
+        </dt>
+        <dd>Continuous multi-life annuities</dd>
+
+        <dt>
+
+          <code><a href="continuous_multilife_insurance.html">Abarxy()</a></code> <code><a href="continuous_multilife_insurance.html">Abarxybar()</a></code> <code><a href="continuous_multilife_insurance.html">Abarxy1()</a></code> <code><a href="continuous_multilife_insurance.html">Abaryx1()</a></code> <code><a href="continuous_multilife_insurance.html">Abarxy2()</a></code> <code><a href="continuous_multilife_insurance.html">Abaryx2()</a></code>
+
+        </dt>
+        <dd>Continuous multi-life insurance</dd>
+      </dl></div><div class="section level2">
+
+      <h3 id="contingent-and-reversionary-benefits">Contingent and Reversionary Benefits<a class="anchor" aria-label="anchor" href="#contingent-and-reversionary-benefits"></a></h3>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
 
           <code><a href="reversionary_annuities.html">ax_y()</a></code> <code><a href="reversionary_annuities.html">ay_x()</a></code>
 
@@ -1186,6 +1622,11 @@
       </dl></div><div class="section level2">
       <h2 id="multiple-decrement-models">Multiple-Decrement Models<a class="anchor" aria-label="anchor" href="#multiple-decrement-models"></a></h2>
 
+      <div class="section-desc"><p>Multiple-decrement tables, associated single-decrement probabilities, and fractional-duration assumptions.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+      <h3 id="multiple-decrement-tables-and-probabilities">Multiple-Decrement Tables and Probabilities<a class="anchor" aria-label="anchor" href="#multiple-decrement-tables-and-probabilities"></a></h3>
 
 
       <dl></dl></div><div class="section level2">
@@ -1248,8 +1689,17 @@
 
         </dt>
         <dd>Total multiple-decrement probability from a table</dd>
+      </dl></div><div class="section level2">
 
-        <dt>
+      <h3 id="constant-force-assumptions">Constant Force Assumptions<a class="anchor" aria-label="anchor" href="#constant-force-assumptions"></a></h3>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
 
           <code><a href="tpxprimej_cf.html">tpxprimej_cf()</a></code>
 
@@ -1283,8 +1733,17 @@
 
         </dt>
         <dd>Multiple-decrement probabilities under constant forces</dd>
+      </dl></div><div class="section level2">
 
-        <dt>
+      <h3 id="uniform-distribution-of-decrements">Uniform Distribution of Decrements<a class="anchor" aria-label="anchor" href="#uniform-distribution-of-decrements"></a></h3>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
 
           <code><a href="qxprime_mudd.html">qxprime_mudd()</a></code>
 
@@ -1312,8 +1771,13 @@
         </dt>
         <dd>Associated single-decrement probabilities under SUDD</dd>
       </dl></div><div class="section level2">
-      <h2 id="multiple-decrement-applications">Multiple-Decrement Applications<a class="anchor" aria-label="anchor" href="#multiple-decrement-applications"></a></h2>
+      <h2 id="multiple-decrement-and-multi-state-applications">Multiple-Decrement and Multi-State Applications<a class="anchor" aria-label="anchor" href="#multiple-decrement-and-multi-state-applications"></a></h2>
 
+      <div class="section-desc"><p>Insurance valuation, asset shares, transition probabilities, premiums, and reserves in multiple-decrement and multi-state models.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+      <h3 id="insurance-valuation">Insurance Valuation<a class="anchor" aria-label="anchor" href="#insurance-valuation"></a></h3>
 
 
       <dl></dl></div><div class="section level2">
@@ -1334,8 +1798,17 @@
 
         </dt>
         <dd>Continuous multiple-decrement insurance present value</dd>
+      </dl></div><div class="section level2">
 
-        <dt>
+      <h3 id="asset-shares-and-gain-analysis">Asset Shares and Gain Analysis<a class="anchor" aria-label="anchor" href="#asset-shares-and-gain-analysis"></a></h3>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
 
           <code><a href="AS_path.html">AS_path()</a></code>
 
@@ -1351,10 +1824,33 @@
 
         <dt>
 
+          <code><a href="gain_loss_md.html">gain_loss_md()</a></code>
+
+        </dt>
+        <dd>Gain or loss in a two-cause multiple-decrement model</dd>
+      </dl></div><div class="section level2">
+
+      <h3 id="multi-state-models">Multi-State Models<a class="anchor" aria-label="anchor" href="#multi-state-models"></a></h3>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
           <code><a href="tp00_tp01_euler.html">tp00_tp01_euler()</a></code>
 
         </dt>
         <dd>Euler approximation of disability-state probabilities</dd>
+
+        <dt>
+
+          <code><a href="markov_nstep_prob.html">markov_nstep_prob()</a></code>
+
+        </dt>
+        <dd>Multi-step transition probability</dd>
 
         <dt>
 
@@ -1376,23 +1872,14 @@
 
         </dt>
         <dd>Backward reserve path for a disability model with recovery</dd>
-
-        <dt>
-
-          <code><a href="markov_nstep_prob.html">markov_nstep_prob()</a></code>
-
-        </dt>
-        <dd>Multi-step transition probability</dd>
-
-        <dt>
-
-          <code><a href="gain_loss_md.html">gain_loss_md()</a></code>
-
-        </dt>
-        <dd>Gain or loss in a two-cause multiple-decrement model</dd>
       </dl></div><div class="section level2">
       <h2 id="variable-interest-models">Variable Interest Models<a class="anchor" aria-label="anchor" href="#variable-interest-models"></a></h2>
 
+      <div class="section-desc"><p>Actuarial valuation under variable interest rates, spot rates, forward rates, and yield curves.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+      <h3 id="variable-interest-rate-valuation">Variable Interest Rate Valuation<a class="anchor" aria-label="anchor" href="#variable-interest-rate-valuation"></a></h3>
 
 
       <dl></dl></div><div class="section level2">
@@ -1402,12 +1889,28 @@
 
       <dl><dt>
 
+          <code><a href="vt_var.html">vt_var()</a></code>
+
+        </dt>
+        <dd>Discount factors under variable annual interest rates</dd>
+
+        <dt>
+
           <code><a href="variable_interest_apvs.html">nEx_var()</a></code> <code><a href="variable_interest_apvs.html">Axn1_var()</a></code> <code><a href="variable_interest_apvs.html">Axn_var()</a></code> <code><a href="variable_interest_apvs.html">axn_var()</a></code>
 
         </dt>
         <dd>Actuarial present values under variable annual interest rates</dd>
+      </dl></div><div class="section level2">
 
-        <dt>
+      <h3 id="spot-rate-valuation">Spot Rate Valuation<a class="anchor" aria-label="anchor" href="#spot-rate-valuation"></a></h3>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
 
           <code><a href="spot_interest_apvs.html">nEx_spot()</a></code> <code><a href="spot_interest_apvs.html">Axn1_spot()</a></code> <code><a href="spot_interest_apvs.html">Axn_spot()</a></code> <code><a href="spot_interest_apvs.html">axn_spot()</a></code>
 
@@ -1416,19 +1919,21 @@
 
         <dt>
 
-          <code><a href="vt_var.html">vt_var()</a></code>
-
-        </dt>
-        <dd>Discount factors under variable annual interest rates</dd>
-
-        <dt>
-
           <code><a href="pv_spot_cashflows.html">pv_spot_cashflows()</a></code>
 
         </dt>
         <dd>Present value of deterministic cash flows using spot rates</dd>
+      </dl></div><div class="section level2">
 
-        <dt>
+      <h3 id="yield-curves-and-forward-rates">Yield Curves and Forward Rates<a class="anchor" aria-label="anchor" href="#yield-curves-and-forward-rates"></a></h3>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
 
           <code><a href="z_from_coupon_semi.html">z_from_coupon_semi()</a></code>
 
@@ -1465,6 +1970,11 @@
       </dl></div><div class="section level2">
       <h2 id="universal-life-insurance">Universal Life Insurance<a class="anchor" aria-label="anchor" href="#universal-life-insurance"></a></h2>
 
+      <div class="section-desc"><p>Universal life account values, equity-indexed interest crediting, secondary guarantees, and statutory reserve calculations.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+      <h3 id="account-value-models">Account Value Models<a class="anchor" aria-label="anchor" href="#account-value-models"></a></h3>
 
 
       <dl></dl></div><div class="section level2">
@@ -1492,8 +2002,17 @@
 
         </dt>
         <dd>Type A universal life account-value path</dd>
+      </dl></div><div class="section level2">
 
-        <dt>
+      <h3 id="equity-indexed-universal-life">Equity-Indexed Universal Life<a class="anchor" aria-label="anchor" href="#equity-indexed-universal-life"></a></h3>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
 
           <code><a href="iP_eiul.html">iP_eiul()</a></code>
 
@@ -1513,15 +2032,33 @@
 
         </dt>
         <dd>Credited rates from index growth rates</dd>
+      </dl></div><div class="section level2">
 
-        <dt>
+      <h3 id="universal-life-decrement-models">Universal Life Decrement Models<a class="anchor" aria-label="anchor" href="#universal-life-decrement-models"></a></h3>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
 
           <code><a href="ul_persistency.html">pxtau_ul()</a></code> <code><a href="ul_persistency.html">tpxtau_ul()</a></code>
 
         </dt>
         <dd>Universal life persistency probabilities</dd>
+      </dl></div><div class="section level2">
 
-        <dt>
+      <h3 id="universal-life-reserves-and-secondary-guarantees">Universal Life Reserves and Secondary Guarantees<a class="anchor" aria-label="anchor" href="#universal-life-reserves-and-secondary-guarantees"></a></h3>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
 
           <code><a href="GMF_rollforward_ul.html">GMF_rollforward_ul()</a></code>
 
@@ -1558,7 +2095,7 @@
       </dl></div><div class="section level2">
       <h2 id="profit-analysis">Profit Analysis<a class="anchor" aria-label="anchor" href="#profit-analysis"></a></h2>
 
-
+      <div class="section-desc"><p>Profit testing, profitability measures, discounted payback periods, and reserve adjustments.</p></div>
 
       <dl></dl></div><div class="section level2">
 
@@ -1630,6 +2167,11 @@
       </dl></div><div class="section level2">
       <h2 id="pension-benefits">Pension Benefits<a class="anchor" aria-label="anchor" href="#pension-benefits"></a></h2>
 
+      <div class="section-desc"><p>Defined contribution and defined benefit pension models, retirement income, and actuarial funding methods.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+      <h3 id="salary-projection">Salary Projection<a class="anchor" aria-label="anchor" href="#salary-projection"></a></h3>
 
 
       <dl></dl></div><div class="section level2">
@@ -1643,8 +2185,17 @@
 
         </dt>
         <dd>Salary scale under constant annual growth</dd>
+      </dl></div><div class="section level2">
 
-        <dt>
+      <h3 id="defined-contribution-plans">Defined Contribution Plans<a class="anchor" aria-label="anchor" href="#defined-contribution-plans"></a></h3>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
 
           <code><a href="AVz_dc.html">AVz_dc()</a></code>
 
@@ -1671,8 +2222,17 @@
 
         </dt>
         <dd>Target contribution rate for a defined contribution plan</dd>
+      </dl></div><div class="section level2">
 
-        <dt>
+      <h3 id="defined-benefit-plans">Defined Benefit Plans<a class="anchor" aria-label="anchor" href="#defined-benefit-plans"></a></h3>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
 
           <code><a href="PAB_fas.html">PAB_fas()</a></code>
 
@@ -1713,8 +2273,17 @@
 
         </dt>
         <dd>Actuarial present value of a normal retirement benefit</dd>
+      </dl></div><div class="section level2">
 
-        <dt>
+      <h3 id="actuarial-funding-methods">Actuarial Funding Methods<a class="anchor" aria-label="anchor" href="#actuarial-funding-methods"></a></h3>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
 
           <code><a href="NC_EAN_db.html">NC_EAN_db()</a></code>
 

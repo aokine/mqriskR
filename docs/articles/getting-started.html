@@ -33,11 +33,27 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/getting-started.html">Getting Started with mqriskR</a></li>
+<li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Getting Started</h6></li>
+    <li><a class="dropdown-item" href="../articles/getting-started.html">Getting Started with mqriskR</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Foundations of Actuarial Modeling</h6></li>
+    <li><a class="dropdown-item" href="../articles/life-tables.html">Working with Life Tables</a></li>
+    <li><a class="dropdown-item" href="../articles/insurance-annuities.html">Life Insurance and Annuity Valuation</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Insurance Pricing and Reserving</h6></li>
+    <li><a class="dropdown-item" href="../articles/premiums-loss.html">Premiums and Loss Random Variables</a></li>
+    <li><a class="dropdown-item" href="../articles/reserves.html">Policy Reserves and Future Loss</a></li>
+    <li><a class="dropdown-item" href="../articles/gross-premiums-reserves.html">Gross Premiums and Expense Reserves</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Actuarial Risk and Applications</h6></li>
+    <li><a class="dropdown-item" href="../articles/risk-sensitivity.html">Actuarial Risk and Sensitivity Analysis</a></li>
   </ul>
 </li>
       </ul>
-<ul class="navbar-nav"></ul>
+<ul class="navbar-nav">
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/aokine/mqriskR/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+      </ul>
 </div>
 
 
@@ -53,7 +69,7 @@
       <h1>Getting Started with mqriskR</h1>
             
       
-
+      <small class="dont-index">Source: <a href="https://github.com/aokine/mqriskR/blob/HEAD/vignettes/getting-started.Rmd" class="external-link"><code>vignettes/getting-started.Rmd</code></a></small>
       <div class="d-none name"><code>getting-started.Rmd</code></div>
     </div>
 
@@ -63,123 +79,355 @@
 <h2 id="overview">Overview<a class="anchor" aria-label="anchor" href="#overview"></a>
 </h2>
 <p>The <code>mqriskR</code> package provides functions for actuarial
-risk modeling, including survival models, insurance and annuity values,
-premium calculations, reserves, multiple-decrement models, and mortality
-improvement projections.</p>
+risk modeling, including survival models, life tables, insurance and
+annuity valuation, premium calculations, policy reserves, multiple-life
+models, multiple-decrement models, mortality improvement projections,
+universal life insurance, profit analysis, and pension valuation.</p>
 <p>The functions are designed to align with standard actuarial notation
 and support teaching, exam preparation, and reproducible actuarial
 analysis.</p>
-<p>This vignette provides a brief introduction to the main functionality
-of the package.</p>
-<p>For detailed derivations and additional examples, see <em>Models for
-Quantifying Risk</em>.</p>
+<p>This vignette provides a brief introduction to the main capabilities
+of the package. More detailed computational examples and practical
+applications are available in the accompanying articles on the package
+website.</p>
+<p>For mathematical derivations and additional actuarial applications,
+see <em>Models for Quantifying Risk</em>.</p>
+</div>
+<div class="section level2">
+<h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
+</h2>
+<p>The <code>mqriskR</code> package is available on CRAN and can be
+installed using:</p>
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"mqriskR"</span><span class="op">)</span></span></code></pre></div>
+<p>Once installed, load the package:</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://aokine.github.io/mqriskR/">mqriskR</a></span><span class="op">)</span></span></code></pre></div>
+<p>Documentation for individual functions can be accessed using the
+standard R help system.</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="op">?</span><span class="va">Ax</span></span>
+<span><span class="op">?</span><span class="va">life_table</span></span>
+<span><span class="op">?</span><span class="va">Px</span></span></code></pre></div>
+<p>A complete list of documented functions is available through:</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/help.html" class="external-link">help</a></span><span class="op">(</span>package <span class="op">=</span> <span class="st">"mqriskR"</span><span class="op">)</span></span></code></pre></div>
+<p>Additional documentation, computational examples, and tutorials are
+available on the <a href="https://aokine.github.io/mqriskR/">package
+website</a>.</p>
+</div>
+<div class="section level2">
+<h2 id="model-assumptions">Model Assumptions<a class="anchor" aria-label="anchor" href="#model-assumptions"></a>
+</h2>
+<p>Throughout the initial examples, we consider a life aged 40, an
+annual effective interest rate of 5%, and De Moivre’s mortality model
+(uniform distribution of deaths) with limiting age 100.</p>
+<p>For temporary insurance and annuity contracts, we consider a term of
+10 years.</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fl">40</span></span>
+<span><span class="va">i</span> <span class="op">&lt;-</span> <span class="fl">0.05</span></span>
+<span><span class="va">omega</span> <span class="op">&lt;-</span> <span class="fl">100</span></span>
+<span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">10</span></span></code></pre></div>
+<p>Defining these assumptions once makes it easier to modify the
+underlying model and investigate how actuarial quantities change under
+alternative assumptions.</p>
 </div>
 <div class="section level2">
 <h2 id="survival-models">Survival Models<a class="anchor" aria-label="anchor" href="#survival-models"></a>
 </h2>
-<p>We begin by computing survival probabilities under a simple
-model.</p>
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">mqriskR</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Probability of surviving 10 years from age 40</span></span>
-<span><span class="fu"><a href="../reference/tpx.html">tpx</a></span><span class="op">(</span><span class="fl">10</span>, x <span class="op">=</span> <span class="fl">40</span>, model <span class="op">=</span> <span class="st">"uniform"</span>, omega <span class="op">=</span> <span class="fl">100</span><span class="op">)</span></span>
+<p>We begin by computing survival probabilities under the specified
+mortality model.</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Probability of surviving 10 years</span></span>
+<span><span class="fu"><a href="../reference/tpx.html">tpx</a></span><span class="op">(</span><span class="va">n</span>, x <span class="op">=</span> <span class="va">x</span>, model <span class="op">=</span> <span class="st">"uniform"</span>, omega <span class="op">=</span> <span class="va">omega</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 0.8333333</span></span></code></pre></div>
 <p>This gives the probability that a life aged 40 survives 10 years
-under the uniform distribution of deaths with limiting age 100.</p>
+under De Moivre’s mortality model with limiting age 100.</p>
+<p>Under this model, the survival probability is given by</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow></mrow><mi>t</mi></msub><msub><mi>p</mi><mi>x</mi></msub><mo>=</mo><mfrac><mrow><mi>ω</mi><mo>−</mo><mi>x</mi><mo>−</mo><mi>t</mi></mrow><mrow><mi>ω</mi><mo>−</mo><mi>x</mi></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mi>ω</mi><mo>−</mo><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+{}_{t}p_x = \frac{\omega-x-t}{\omega-x},
+\qquad 0 \leq t \leq \omega-x.
+</annotation></semantics></math></p>
+<p>The corresponding probability of death within the next 10 years can
+be obtained as follows:</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fl">1</span> <span class="op">-</span> <span class="fu"><a href="../reference/tpx.html">tpx</a></span><span class="op">(</span><span class="va">n</span>, x <span class="op">=</span> <span class="va">x</span>, model <span class="op">=</span> <span class="st">"uniform"</span>, omega <span class="op">=</span> <span class="va">omega</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 0.1666667</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="insurance-functions">Insurance Functions<a class="anchor" aria-label="anchor" href="#insurance-functions"></a>
 </h2>
-<p>We next compute insurance actuarial present values.</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<p>We next compute actuarial present values for whole life and term
+insurance contracts.</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Whole life insurance</span></span>
-<span><span class="fu"><a href="../reference/Ax.html">Ax</a></span><span class="op">(</span><span class="fl">40</span>, i <span class="op">=</span> <span class="fl">0.05</span>, model <span class="op">=</span> <span class="st">"uniform"</span>, omega <span class="op">=</span> <span class="fl">100</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/Ax.html">Ax</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">x</span>, i <span class="op">=</span> <span class="va">i</span>,</span>
+<span>   model <span class="op">=</span> <span class="st">"uniform"</span>, omega <span class="op">=</span> <span class="va">omega</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 0.3154882</span></span>
 <span></span>
 <span><span class="co"># 10-year term insurance</span></span>
-<span><span class="fu"><a href="../reference/Axn1.html">Axn1</a></span><span class="op">(</span><span class="fl">40</span>, n <span class="op">=</span> <span class="fl">10</span>, i <span class="op">=</span> <span class="fl">0.05</span>, model <span class="op">=</span> <span class="st">"uniform"</span>, omega <span class="op">=</span> <span class="fl">100</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/Axn1.html">Axn1</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">x</span>, n <span class="op">=</span> <span class="va">n</span>, i <span class="op">=</span> <span class="va">i</span>,</span>
+<span>     model <span class="op">=</span> <span class="st">"uniform"</span>, omega <span class="op">=</span> <span class="va">omega</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 0.1286956</span></span></code></pre></div>
 <p>The first value is the actuarial present value of a whole life
-insurance paying 1 at the end of the year of death, while the second
-value is the present value of a 10-year term insurance that pays 1 if
-death occurs within the term.</p>
+insurance paying 1 at the end of the year of death.</p>
+<p>The second value is the actuarial present value of a 10-year term
+insurance paying 1 at the end of the year of death, provided death
+occurs within the term.</p>
+<p>The package also provides functions for other insurance contracts,
+including pure endowment, endowment, deferred, continuous, and
+fractional-payment insurance, as well as functions for computing second
+moments and variances of insurance present value random variables.</p>
 </div>
 <div class="section level2">
 <h2 id="life-annuities">Life Annuities<a class="anchor" aria-label="anchor" href="#life-annuities"></a>
 </h2>
-<p>We now compute annuity values.</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<p>We now compute actuarial present values for whole life and temporary
+life annuities.</p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Whole life annuity-immediate</span></span>
-<span><span class="fu"><a href="../reference/annuity_annual.html">ax</a></span><span class="op">(</span><span class="fl">40</span>, i <span class="op">=</span> <span class="fl">0.05</span>, model <span class="op">=</span> <span class="st">"uniform"</span>, omega <span class="op">=</span> <span class="fl">100</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/annuity_annual.html">ax</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">x</span>, i <span class="op">=</span> <span class="va">i</span>,</span>
+<span>   model <span class="op">=</span> <span class="st">"uniform"</span>, omega <span class="op">=</span> <span class="va">omega</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 13.37475</span></span>
 <span></span>
-<span><span class="co"># 10-year temporary annuity</span></span>
-<span><span class="fu"><a href="../reference/annuity_annual.html">axn</a></span><span class="op">(</span><span class="fl">40</span>, n <span class="op">=</span> <span class="fl">10</span>, i <span class="op">=</span> <span class="fl">0.05</span>, model <span class="op">=</span> <span class="st">"uniform"</span>, omega <span class="op">=</span> <span class="fl">100</span><span class="op">)</span></span>
+<span><span class="co"># 10-year temporary annuity-immediate</span></span>
+<span><span class="fu"><a href="../reference/annuity_annual.html">axn</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">x</span>, n <span class="op">=</span> <span class="va">n</span>, i <span class="op">=</span> <span class="va">i</span>,</span>
+<span>    model <span class="op">=</span> <span class="st">"uniform"</span>, omega <span class="op">=</span> <span class="va">omega</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 7.065505</span></span></code></pre></div>
-<p>The first value represents the present value of a whole life
-annuity-immediate, while the second gives the present value of a 10-year
-temporary annuity-immediate.</p>
+<p>The first value represents the actuarial present value of a whole
+life annuity-immediate, while the second represents the actuarial
+present value of a 10-year temporary life annuity-immediate.</p>
+<p>The corresponding annuity-due values can be computed using:</p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Whole life annuity-due</span></span>
+<span><span class="fu"><a href="../reference/annuity_annual.html">adotx</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">x</span>, i <span class="op">=</span> <span class="va">i</span>,</span>
+<span>      model <span class="op">=</span> <span class="st">"uniform"</span>, omega <span class="op">=</span> <span class="va">omega</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 14.37475</span></span>
+<span></span>
+<span><span class="co"># 10-year temporary annuity-due</span></span>
+<span><span class="fu"><a href="../reference/annuity_annual.html">adotxn</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">x</span>, n <span class="op">=</span> <span class="va">n</span>, i <span class="op">=</span> <span class="va">i</span>,</span>
+<span>       model <span class="op">=</span> <span class="st">"uniform"</span>, omega <span class="op">=</span> <span class="va">omega</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 7.553911</span></span></code></pre></div>
+<p>The package supports a wide range of annuity contracts, including
+deferred, continuous, and fractional-payment annuities, together with
+commonly used actuarial approximations.</p>
 </div>
 <div class="section level2">
 <h2 id="premium-calculation">Premium Calculation<a class="anchor" aria-label="anchor" href="#premium-calculation"></a>
 </h2>
 <p>Using the equivalence principle, we compute a level annual net
-premium.</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">Ax_term</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/Axn1.html">Axn1</a></span><span class="op">(</span><span class="fl">40</span>, n <span class="op">=</span> <span class="fl">10</span>, i <span class="op">=</span> <span class="fl">0.05</span>, model <span class="op">=</span> <span class="st">"uniform"</span>, omega <span class="op">=</span> <span class="fl">100</span><span class="op">)</span></span>
-<span><span class="va">adotx_term</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/annuity_annual.html">adotxn</a></span><span class="op">(</span><span class="fl">40</span>, n <span class="op">=</span> <span class="fl">10</span>, i <span class="op">=</span> <span class="fl">0.05</span>, model <span class="op">=</span> <span class="st">"uniform"</span>, omega <span class="op">=</span> <span class="fl">100</span><span class="op">)</span></span>
+premium for the 10-year term insurance.</p>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Actuarial present value of benefits</span></span>
+<span><span class="va">Ax_term</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/Axn1.html">Axn1</a></span><span class="op">(</span></span>
+<span>  x <span class="op">=</span> <span class="va">x</span>, n <span class="op">=</span> <span class="va">n</span>, i <span class="op">=</span> <span class="va">i</span>,</span>
+<span>  model <span class="op">=</span> <span class="st">"uniform"</span>, omega <span class="op">=</span> <span class="va">omega</span></span>
+<span><span class="op">)</span></span>
 <span></span>
+<span><span class="co"># Actuarial present value of a unit premium annuity</span></span>
+<span><span class="va">adotx_term</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/annuity_annual.html">adotxn</a></span><span class="op">(</span></span>
+<span>  x <span class="op">=</span> <span class="va">x</span>, n <span class="op">=</span> <span class="va">n</span>, i <span class="op">=</span> <span class="va">i</span>,</span>
+<span>  model <span class="op">=</span> <span class="st">"uniform"</span>, omega <span class="op">=</span> <span class="va">omega</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Level annual net premium</span></span>
 <span><span class="va">premium</span> <span class="op">&lt;-</span> <span class="va">Ax_term</span> <span class="op">/</span> <span class="va">adotx_term</span></span>
+<span></span>
 <span><span class="va">premium</span></span>
 <span><span class="co">#&gt; [1] 0.01703695</span></span></code></pre></div>
-<p>This is the level annual net premium calculated using the equivalence
-principle, where expected present value of benefits equals expected
-present value of premiums. This corresponds to the identity</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>P</mi><mrow><mi>x</mi><mo>:</mo><mover><mi>n</mi><mo accent="true">¯</mo></mover><mo stretchy="false" form="prefix">|</mo></mrow><mn>1</mn></msubsup><mo>=</mo><msubsup><mi>A</mi><mrow><mi>x</mi><mo>:</mo><mover><mi>n</mi><mo accent="true">¯</mo></mover><mo stretchy="false" form="prefix">|</mo></mrow><mn>1</mn></msubsup><mi>/</mi><msub><mover><mi>a</mi><mo accent="true">̈</mo></mover><mrow><mi>x</mi><mo>:</mo><mover><mi>n</mi><mo accent="true">¯</mo></mover><mo stretchy="false" form="prefix">|</mo></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
-P_{x:\overline{n}|}^{1} = A_{x:\overline{n}|}^{1} / \ddot{a}_{x:\overline{n}|}.
+<p>The equivalence principle requires that the expected present value of
+benefits equals the expected present value of premiums.</p>
+<p>This corresponds to the actuarial identity</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>P</mi><mrow><mi>x</mi><mo>:</mo><mover><mi>n</mi><mo accent="true">¯</mo></mover><mo stretchy="false" form="prefix">|</mo></mrow><mn>1</mn></msubsup><mo>=</mo><mfrac><msubsup><mi>A</mi><mrow><mi>x</mi><mo>:</mo><mover><mi>n</mi><mo accent="true">¯</mo></mover><mo stretchy="false" form="prefix">|</mo></mrow><mn>1</mn></msubsup><msub><mover><mi>a</mi><mo accent="true">̈</mo></mover><mrow><mi>x</mi><mo>:</mo><mover><mi>n</mi><mo accent="true">¯</mo></mover><mo stretchy="false" form="prefix">|</mo></mrow></msub></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+P_{x:\overline{n}|}^{1}
+=
+\frac{A_{x:\overline{n}|}^{1}}
+{\ddot{a}_{x:\overline{n}|}}.
 </annotation></semantics></math></p>
+<p>Alternatively, the same premium can be computed directly using the
+<code><a href="../reference/premium_functions.html">Pxn1()</a></code> function.</p>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">premium_direct</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/premium_functions.html">Pxn1</a></span><span class="op">(</span></span>
+<span>  x <span class="op">=</span> <span class="va">x</span>, n <span class="op">=</span> <span class="va">n</span>, i <span class="op">=</span> <span class="va">i</span>,</span>
+<span>  model <span class="op">=</span> <span class="st">"uniform"</span>, omega <span class="op">=</span> <span class="va">omega</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">premium_direct</span></span>
+<span><span class="co">#&gt; [1] 0.01703695</span></span></code></pre></div>
+<p>We can verify that the two approaches produce the same result.</p>
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/all.equal.html" class="external-link">all.equal</a></span><span class="op">(</span><span class="va">premium</span>, <span class="va">premium_direct</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
+<p>This illustrates how actuarial quantities can be constructed from
+their underlying components or computed directly using dedicated package
+functions.</p>
 </div>
 <div class="section level2">
 <h2 id="reserve-calculation">Reserve Calculation<a class="anchor" aria-label="anchor" href="#reserve-calculation"></a>
 </h2>
-<p>We now compute a simple prospective reserve at time
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">t = 5</annotation></semantics></math>
-for the same contract.</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<p>We now compute a prospective net premium reserve at time
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">t=5</annotation></semantics></math>
+for the same 10-year term insurance contract.</p>
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">t</span> <span class="op">&lt;-</span> <span class="fl">5</span></span>
 <span></span>
-<span><span class="co"># Prospective reserve: V_t = A_{x+t:n-t} - P * ä_{x+t:n-t}</span></span>
-<span><span class="va">Ax_future</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/Axn1.html">Axn1</a></span><span class="op">(</span><span class="fl">40</span> <span class="op">+</span> <span class="va">t</span>, n <span class="op">=</span> <span class="fl">10</span> <span class="op">-</span> <span class="va">t</span>, i <span class="op">=</span> <span class="fl">0.05</span>, model <span class="op">=</span> <span class="st">"uniform"</span>, omega <span class="op">=</span> <span class="fl">100</span><span class="op">)</span></span>
-<span><span class="va">adotx_future</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/annuity_annual.html">adotxn</a></span><span class="op">(</span><span class="fl">40</span> <span class="op">+</span> <span class="va">t</span>, n <span class="op">=</span> <span class="fl">10</span> <span class="op">-</span> <span class="va">t</span>, i <span class="op">=</span> <span class="fl">0.05</span>, model <span class="op">=</span> <span class="st">"uniform"</span>, omega <span class="op">=</span> <span class="fl">100</span><span class="op">)</span></span>
+<span><span class="co"># Actuarial present value of future benefits</span></span>
+<span><span class="va">Ax_future</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/Axn1.html">Axn1</a></span><span class="op">(</span></span>
+<span>  x <span class="op">=</span> <span class="va">x</span> <span class="op">+</span> <span class="va">t</span>, n <span class="op">=</span> <span class="va">n</span> <span class="op">-</span> <span class="va">t</span>, i <span class="op">=</span> <span class="va">i</span>,</span>
+<span>  model <span class="op">=</span> <span class="st">"uniform"</span>, omega <span class="op">=</span> <span class="va">omega</span></span>
+<span><span class="op">)</span></span>
 <span></span>
+<span><span class="co"># Actuarial present value of future unit premiums</span></span>
+<span><span class="va">adotx_future</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/annuity_annual.html">adotxn</a></span><span class="op">(</span></span>
+<span>  x <span class="op">=</span> <span class="va">x</span> <span class="op">+</span> <span class="va">t</span>, n <span class="op">=</span> <span class="va">n</span> <span class="op">-</span> <span class="va">t</span>, i <span class="op">=</span> <span class="va">i</span>,</span>
+<span>  model <span class="op">=</span> <span class="st">"uniform"</span>, omega <span class="op">=</span> <span class="va">omega</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Prospective net premium reserve</span></span>
 <span><span class="va">V_t</span> <span class="op">&lt;-</span> <span class="va">Ax_future</span> <span class="op">-</span> <span class="va">premium</span> <span class="op">*</span> <span class="va">adotx_future</span></span>
+<span></span>
 <span><span class="va">V_t</span></span>
 <span><span class="co">#&gt; [1] 0.003947702</span></span></code></pre></div>
-<p>This is the prospective reserve at time
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">t = 5</annotation></semantics></math>,
-representing the expected future loss at that time based on remaining
-benefits and premiums. This illustrates the standard prospective reserve
-formula:</p>
+<p>The prospective reserve represents the expected future loss,
+conditional on the insured surviving to the valuation time. The reserve
+is evaluated immediately before the premium due at that time is
+paid.</p>
+<p>This illustrates the standard prospective reserve formula:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow></mrow><mi>t</mi></msub><msubsup><mi>V</mi><mrow><mi>x</mi><mo>:</mo><mover><mi>n</mi><mo accent="true">¯</mo></mover><mo stretchy="false" form="prefix">|</mo></mrow><mn>1</mn></msubsup><mo>=</mo><msubsup><mi>A</mi><mrow><mi>x</mi><mo>+</mo><mi>t</mi><mo>:</mo><mover><mrow><mi>n</mi><mo>−</mo><mi>t</mi></mrow><mo accent="true">¯</mo></mover><mo stretchy="false" form="prefix">|</mo></mrow><mn>1</mn></msubsup><mo>−</mo><msubsup><mi>P</mi><mrow><mi>x</mi><mo>:</mo><mover><mi>n</mi><mo accent="true">¯</mo></mover><mo stretchy="false" form="prefix">|</mo></mrow><mn>1</mn></msubsup><msub><mover><mi>a</mi><mo accent="true">̈</mo></mover><mrow><mi>x</mi><mo>+</mo><mi>t</mi><mo>:</mo><mover><mrow><mi>n</mi><mo>−</mo><mi>t</mi></mrow><mo accent="true">¯</mo></mover><mo stretchy="false" form="prefix">|</mo></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
-{}_{t}V_{x:\overline{n}|}^{1} = A_{x+t:\overline{n-t}|}^{1} - P_{x:\overline{n}|}^{1} \ddot{a}_{x+t:\overline{n-t}|}.
+{}_{t}V_{x:\overline{n}|}^{1}
+=
+A_{x+t:\overline{n-t}|}^{1}
+-
+P_{x:\overline{n}|}^{1}
+\ddot{a}_{x+t:\overline{n-t}|}.
 </annotation></semantics></math></p>
+<p>Alternatively, the prospective reserve can be computed directly using
+the <code><a href="../reference/tVxn1.html">tVxn1()</a></code> function.</p>
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">reserve_direct</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/tVxn1.html">tVxn1</a></span><span class="op">(</span></span>
+<span>  x <span class="op">=</span> <span class="va">x</span>, n <span class="op">=</span> <span class="va">n</span>, t <span class="op">=</span> <span class="va">t</span>, i <span class="op">=</span> <span class="va">i</span>,</span>
+<span>  model <span class="op">=</span> <span class="st">"uniform"</span>, omega <span class="op">=</span> <span class="va">omega</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">reserve_direct</span></span>
+<span><span class="co">#&gt; [1] 0.003947702</span></span></code></pre></div>
+<p>We can verify that the two approaches produce the same result.</p>
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/all.equal.html" class="external-link">all.equal</a></span><span class="op">(</span><span class="va">V_t</span>, <span class="va">reserve_direct</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
+<p>The package also provides functions for retrospective reserves,
+modified reserves, fractional-duration reserves, and reserves for
+insurance contracts with expenses.</p>
+</div>
+<div class="section level2">
+<h2 id="working-with-life-tables">Working with Life Tables<a class="anchor" aria-label="anchor" href="#working-with-life-tables"></a>
+</h2>
+<p>In addition to parametric mortality models, <code>mqriskR</code>
+supports actuarial calculations based on life table data.</p>
+<p>The package includes a mortality table that can be loaded and
+converted into a life table object.</p>
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Locate the mortality data included with the package</span></span>
+<span><span class="va">file_path</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span></span>
+<span>  <span class="st">"extdata"</span>, <span class="st">"LifeTable.csv"</span>,</span>
+<span>  package <span class="op">=</span> <span class="st">"mqriskR"</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Read the mortality data</span></span>
+<span><span class="va">lt_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="va">file_path</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Ensure that age and number of survivors are numeric</span></span>
+<span><span class="va">lt_data</span><span class="op">$</span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">lt_data</span><span class="op">$</span><span class="va">x</span><span class="op">)</span></span>
+<span><span class="va">lt_data</span><span class="op">$</span><span class="va">lx</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">lt_data</span><span class="op">$</span><span class="va">lx</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">lt_data</span><span class="op">)</span></span>
+<span><span class="co">#&gt;   x     lx</span></span>
+<span><span class="co">#&gt; 1 0 100000</span></span>
+<span><span class="co">#&gt; 2 1  99172</span></span>
+<span><span class="co">#&gt; 3 2  99105</span></span>
+<span><span class="co">#&gt; 4 3  99063</span></span>
+<span><span class="co">#&gt; 5 4  99031</span></span>
+<span><span class="co">#&gt; 6 5  99006</span></span></code></pre></div>
+<p>To close the life table, we append an additional age with zero
+survivors.</p>
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">lt_data_closed</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span></span>
+<span>  <span class="va">lt_data</span>,</span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>    x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">lt_data</span><span class="op">$</span><span class="va">x</span><span class="op">)</span> <span class="op">+</span> <span class="fl">1</span>,</span>
+<span>    lx <span class="op">=</span> <span class="fl">0</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Construct the life table object</span></span>
+<span><span class="va">lt</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/life_table.html">life_table</a></span><span class="op">(</span></span>
+<span>  x <span class="op">=</span> <span class="va">lt_data_closed</span><span class="op">$</span><span class="va">x</span>,</span>
+<span>  lx <span class="op">=</span> <span class="va">lt_data_closed</span><span class="op">$</span><span class="va">lx</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p>The resulting life table object can be supplied to actuarial
+functions through the <code>tbl</code> argument instead of specifying a
+parametric mortality model.</p>
+<p>For example, we can compute the actuarial present value of a whole
+life insurance for a life aged 40 at an annual effective interest rate
+of 6%.</p>
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/Ax.html">Ax</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fl">40</span>, i <span class="op">=</span> <span class="fl">0.06</span>, tbl <span class="op">=</span> <span class="va">lt</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 0.1240105</span></span></code></pre></div>
+<div class="section level3">
+<h3 id="vectorized-calculations">Vectorized Calculations<a class="anchor" aria-label="anchor" href="#vectorized-calculations"></a>
+</h3>
+<p>Many functions in <code>mqriskR</code> support vectorized inputs,
+allowing actuarial quantities to be evaluated simultaneously for
+multiple ages.</p>
+<p>For example, we can compute whole life insurance values, whole life
+annuity-due values, and annual net premiums for several issue ages.</p>
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">ages</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">20</span>, <span class="fl">40</span>, <span class="fl">60</span>, <span class="fl">80</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">results</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>  x <span class="op">=</span> <span class="va">ages</span>,</span>
+<span>  Ax <span class="op">=</span> <span class="fu"><a href="../reference/Ax.html">Ax</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">ages</span>, i <span class="op">=</span> <span class="fl">0.06</span>, tbl <span class="op">=</span> <span class="va">lt</span><span class="op">)</span>,</span>
+<span>  adotx <span class="op">=</span> <span class="fu"><a href="../reference/annuity_annual.html">adotx</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">ages</span>, i <span class="op">=</span> <span class="fl">0.06</span>, tbl <span class="op">=</span> <span class="va">lt</span><span class="op">)</span>,</span>
+<span>  Px <span class="op">=</span> <span class="fu"><a href="../reference/premium_functions.html">Px</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">ages</span>, i <span class="op">=</span> <span class="fl">0.06</span>, tbl <span class="op">=</span> <span class="va">lt</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">results</span></span>
+<span><span class="co">#&gt;    x         Ax     adotx          Px</span></span>
+<span><span class="co">#&gt; 1 20 0.04632123 16.848325 0.002749308</span></span>
+<span><span class="co">#&gt; 2 40 0.12401051 15.475814 0.008013182</span></span>
+<span><span class="co">#&gt; 3 60 0.30397672 12.296411 0.024720767</span></span>
+<span><span class="co">#&gt; 4 80 0.60101799  7.048682 0.085266716</span></span></code></pre></div>
+<p>Vectorization facilitates comparisons across issue ages, the
+construction of actuarial tables, and the analysis of large portfolios
+of insurance contracts.</p>
+<p>More detailed examples of life table construction, vectorized
+calculations, and actuarial valuation are provided in the accompanying
+website articles.</p>
+</div>
 </div>
 <div class="section level2">
 <h2 id="multiple-decrement-models">Multiple-Decrement Models<a class="anchor" aria-label="anchor" href="#multiple-decrement-models"></a>
 </h2>
-<p>The package supports multiple-decrement tables.</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fl">45</span><span class="op">:</span><span class="fl">50</span></span>
+<p>The package supports the construction and analysis of
+multiple-decrement tables.</p>
+<p>Consider a model with two causes of decrement and the following
+age-specific decrement probabilities.</p>
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">md_ages</span> <span class="op">&lt;-</span> <span class="fl">45</span><span class="op">:</span><span class="fl">50</span></span>
 <span></span>
 <span><span class="va">qmat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span></span>
 <span>  q1 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">.011</span>, <span class="fl">.012</span>, <span class="fl">.013</span>, <span class="fl">.014</span>, <span class="fl">.015</span>, <span class="fl">.016</span><span class="op">)</span>,</span>
 <span>  q2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">0.10</span>, <span class="fl">6</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">tbl</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/md_table.html">md_table</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">qmat</span>, radix <span class="op">=</span> <span class="fl">1000</span><span class="op">)</span></span>
+<span><span class="va">md_tbl</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/md_table.html">md_table</a></span><span class="op">(</span></span>
+<span>  <span class="va">md_ages</span>,</span>
+<span>  <span class="va">qmat</span>,</span>
+<span>  radix <span class="op">=</span> <span class="fl">1000</span></span>
+<span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">tbl</span></span>
+<span><span class="va">md_tbl</span></span>
 <span><span class="co">#&gt;    x    q1  q2  qtau  ptau      ltau        d1        d2      dtau</span></span>
 <span><span class="co">#&gt; 1 45 0.011 0.1 0.111 0.889 1000.0000 11.000000 100.00000 111.00000</span></span>
 <span><span class="co">#&gt; 2 46 0.012 0.1 0.112 0.888  889.0000 10.668000  88.90000  99.56800</span></span>
@@ -191,18 +439,25 @@ formula:</p>
 cause-specific decrement probabilities, total decrement probabilities,
 survival probabilities, and the number of lives remaining at each
 age.</p>
-<p>We can compute survival probabilities:</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/npxtau_md.html">npxtau_md</a></span><span class="op">(</span><span class="va">tbl</span>, x <span class="op">=</span> <span class="fl">46</span>, n <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
+<p>We can also compute survival probabilities under the combined effects
+of all causes of decrement.</p>
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/npxtau_md.html">npxtau_md</a></span><span class="op">(</span><span class="va">md_tbl</span>, x <span class="op">=</span> <span class="fl">46</span>, n <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 0.6978632</span></span></code></pre></div>
-<p>This gives the probability that a life aged 46 remains in force for 3
-years when all causes of decrement are considered.</p>
+<p>This gives the probability that a life aged 46 remains in force for
+three years when both causes of decrement are considered.</p>
+<p>The package also provides functions for associated single-decrement
+models, multiple-decrement insurance and annuity valuation, and
+multi-state applications.</p>
 </div>
 <div class="section level2">
 <h2 id="mortality-improvement">Mortality Improvement<a class="anchor" aria-label="anchor" href="#mortality-improvement"></a>
 </h2>
-<p>The package also includes mortality improvement projections.</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<p>The package includes functions for projecting mortality rates under
+specified mortality improvement assumptions.</p>
+<p>For example, suppose the one-year death probability in 2020 is .02
+and mortality improves at an annual rate of 1%.</p>
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/mortality_improvement_projection.html">qx_proj</a></span><span class="op">(</span></span>
 <span>  qx_base <span class="op">=</span> <span class="fl">0.02</span>,</span>
 <span>  AAx <span class="op">=</span> <span class="fl">0.01</span>,</span>
@@ -210,19 +465,76 @@ years when all causes of decrement are considered.</p>
 <span>  proj_year <span class="op">=</span> <span class="fl">2030</span></span>
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 0.01808764</span></span></code></pre></div>
-<p>This gives the projected one-year death probability after allowing
-for mortality improvement between the base year and the projection
-year.</p>
+<p>This gives the projected one-year death probability in 2030 after
+allowing for mortality improvement between the base year and the
+projection year.</p>
+<p>Under a constant annual mortality improvement rate, the projected
+mortality probability is given by</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>q</mi><mi>x</mi><mrow><mo stretchy="false" form="prefix">(</mo><mn>2030</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>=</mo><msubsup><mi>q</mi><mi>x</mi><mrow><mo stretchy="false" form="prefix">(</mo><mn>2020</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>0.01</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>10</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+q_x^{(2030)}
+=
+q_x^{(2020)}(1-0.01)^{10}.
+</annotation></semantics></math></p>
+<p>Mortality improvement assumptions can also be incorporated into
+insurance and annuity valuation to investigate the financial
+implications of changing mortality patterns.</p>
 </div>
 <div class="section level2">
-<h2 id="summary">Summary<a class="anchor" aria-label="anchor" href="#summary"></a>
+<h2 id="next-steps">Next Steps<a class="anchor" aria-label="anchor" href="#next-steps"></a>
 </h2>
-<p>The <code>mqriskR</code> package provides a unified framework for
-actuarial modeling, covering survival models, insurance and annuity
-functions, premium calculations, reserves, multiple-decrement models,
-and mortality improvement.</p>
-<p>Users can combine these functions to build more complex actuarial
-models in a transparent and reproducible way.</p>
+<p>This vignette provides a brief introduction to the main capabilities
+of <code>mqriskR</code>.</p>
+<p>More detailed computational examples, graphical illustrations, and
+practical applications are available on the <a href="https://aokine.github.io/mqriskR/">package website</a>.</p>
+<p>The accompanying articles cover the following topics:</p>
+<div class="section level3">
+<h3 id="foundations-of-actuarial-modeling">Foundations of Actuarial Modeling<a class="anchor" aria-label="anchor" href="#foundations-of-actuarial-modeling"></a>
+</h3>
+<ul>
+<li><p><strong>Working with Life Tables:</strong> Constructing life
+table objects, computing mortality and survival probabilities, and
+performing vectorized actuarial calculations.</p></li>
+<li><p><strong>Life Insurance and Annuity Valuation:</strong> Computing
+actuarial present values, second moments, and variances for different
+insurance and annuity contracts, and verifying important actuarial
+identities.</p></li>
+</ul>
+</div>
+<div class="section level3">
+<h3 id="insurance-pricing-and-reserving">Insurance Pricing and Reserving<a class="anchor" aria-label="anchor" href="#insurance-pricing-and-reserving"></a>
+</h3>
+<ul>
+<li><p><strong>Premiums and Loss Random Variables:</strong> Computing
+net premiums, analyzing loss random variables, and investigating the
+effects of premium loadings.</p></li>
+<li><p><strong>Policy Reserves and Future Loss:</strong> Computing
+policy reserves, examining reserve trajectories, and analyzing
+conditional future loss random variables.</p></li>
+<li><p><strong>Gross Premiums and Expense Reserves:</strong>
+Incorporating expenses into insurance pricing and reserving, and
+investigating the effects of alternative expense assumptions.</p></li>
+</ul>
+</div>
+<div class="section level3">
+<h3 id="actuarial-risk-and-applications">Actuarial Risk and Applications<a class="anchor" aria-label="anchor" href="#actuarial-risk-and-applications"></a>
+</h3>
+<ul>
+<li>
+<strong>Actuarial Risk and Sensitivity Analysis:</strong>
+Investigating the effects of changes in mortality, interest rates, and
+expenses, and examining risk at both the individual policy and portfolio
+levels.</li>
+</ul>
+<p>These resources demonstrate how individual actuarial functions can be
+combined to verify theoretical results, investigate model behavior,
+perform sensitivity analyses, and develop more comprehensive actuarial
+models.</p>
+<p>For mathematical derivations and further actuarial applications, see
+<em>Models for Quantifying Risk</em>.</p>
+<p>The package source code and accompanying computational scripts are
+available in the <a href="https://github.com/aokine/mqriskR" class="external-link">GitHub
+repository</a>.</p>
+</div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

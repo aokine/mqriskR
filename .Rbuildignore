@@ -7,3 +7,4 @@
 ^\.positai$
 ^\.claude$
 ^cran-comments\.md$
+^vignettes/articles$

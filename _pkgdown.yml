@@ -1,4 +1,5 @@
 url: https://aokine.github.io/mqriskR/
+
 template:
   bootstrap: 5
 
@@ -7,8 +8,20 @@ navbar:
     left: [home, reference, articles]
     right: [github]
 
+# ============================================================
+# FUNCTION REFERENCE
+# ============================================================
+
 reference:
+
+  # ----------------------------------------------------------
+  # FOUNDATIONS
+  # ----------------------------------------------------------
+
   - title: "Interest Theory"
+    desc: >
+      Interest rate conversions, discounting, cash flow
+      valuation, and annuities-certain.
     contents:
       - interest_convert
       - discount
@@ -17,6 +30,9 @@ reference:
       - annuity_certain
 
   - title: "Survival Models"
+    desc: >
+      Survival distributions, mortality probabilities,
+      hazard functions, and life expectancies.
     contents:
       - S0
       - F0
@@ -30,6 +46,9 @@ reference:
       - ex_curtate
 
   - title: "Life Tables"
+    desc: >
+      Construction and manipulation of life tables,
+      mortality probabilities, and life expectancies.
     contents:
       - S0_to_lx
       - lx_to_S0
@@ -42,77 +61,101 @@ reference:
       - qx_tab
       - npx
       - nqx
+      - nmxq
+      - nkqx
+      - tpx_tab
+      - tqx_tab
+      - mux_tab
+      - fx_tab
+      - ex_curtate_tab
+      - ex_complete_tab
+      - ex_temp_curtate_tab
+      - ex_temp_complete_tab
+
+  - subtitle: "Select and Ultimate Life Tables"
+    contents:
       - select_life_table
       - lx_select
       - npx_select
       - nqx_select
       - nmxq_select
-      - tpx_tab
-      - tqx_tab
-      - mux_tab
-      - fx_tab
-      - nmxq
-      - nkqx
-      - ex_curtate_tab
-      - ex_temp_curtate_tab
-      - ex_temp_complete_tab
-      - ex_complete_tab
 
-  - title: "Contingent Payment Models"
+  - title: "Mortality Improvement"
+    desc: >
+      Mortality projections and annuity valuation
+      under mortality improvement assumptions.
     contents:
-      - double_force_i
-      - double_force_delta
-      - udd_continuous_multiplier
-      - udd_mthly_multiplier
-      - Abarx_udd
-      - Abarxn1_udd
-      - nAbarx_udd
-      - Abarxn_udd
-      - Ax_m_udd
-      - Axn1_m_udd
-      - nAx_m_udd
-      - Axn_m_udd
+      - qx_proj
+      - px_proj
+      - tpx_improved
+      - ax_improved
+      - axn_improved
+      - naxn_improved
+
+  # ----------------------------------------------------------
+  # LIFE INSURANCE MODELS
+  # ----------------------------------------------------------
+
+  - title: "Life Insurance Models"
+    desc: >
+      Actuarial present values, second moments, variances,
+      and covariances of insurance benefit random variables.
+
+  - subtitle: "Annual Insurance Benefits"
+    contents:
       - Ax
       - Axn1
       - nEx
-      - nAx
       - Axn
+      - nAx
+
+  - subtitle: "Second Moments and Variances"
+    contents:
       - A2x
       - A2xn1
       - A2nEx
-      - A2nAx
       - A2xn
+      - A2nAx
       - var_Ax
       - var_Axn1
       - var_nEx
-      - var_nAx
       - var_Axn
+      - var_nAx
       - cov_term_deferred
       - cov_term_endow
+
+  - subtitle: "Continuous Insurance Benefits"
+    contents:
       - Abarx
       - Abarxn1
-      - nAbarx
       - Abarxn
+      - nAbarx
       - A2barx
       - A2barxn1
-      - A2nAbarx
       - A2barxn
+      - A2nAbarx
       - var_Abarx
       - var_Abarxn1
-      - var_nAbarx
       - var_Abarxn
+      - var_nAbarx
+
+  - subtitle: "Fractional Insurance Benefits"
+    contents:
       - Ax_m
       - Axn1_m
-      - nAx_m
       - Axn_m
+      - nAx_m
       - A2x_m
       - A2xn1_m
-      - A2nAx_m
       - A2xn_m
+      - A2nAx_m
       - var_Ax_m
       - var_Axn1_m
-      - var_nAx_m
       - var_Axn_m
+      - var_nAx_m
+
+  - subtitle: "Varying Insurance Benefits"
+    contents:
       - IAx
       - IAxn1
       - DAxn1
@@ -122,37 +165,68 @@ reference:
       - DbarAbarxn1
       - DAbarxn1
 
-  - title: "Contingent Annuity Models"
+  - subtitle: "Insurance Valuation under UDD"
+    contents:
+      - udd_continuous_multiplier
+      - udd_mthly_multiplier
+      - Abarx_udd
+      - Abarxn1_udd
+      - Abarxn_udd
+      - nAbarx_udd
+      - Ax_m_udd
+      - Axn1_m_udd
+      - Axn_m_udd
+      - nAx_m_udd
+
+  - subtitle: "Supporting Interest Rate Functions"
+    contents:
+      - double_force_i
+      - double_force_delta
+
+  # ----------------------------------------------------------
+  # LIFE ANNUITY MODELS
+  # ----------------------------------------------------------
+
+  - title: "Life Annuity Models"
+    desc: >
+      Present and accumulated values of life-contingent
+      annuities under alternative payment frequencies
+      and benefit structures.
+
+  - subtitle: "Annual Life Annuities"
     contents:
       - ax
       - adotx
-      - abarx
       - axn
       - adotxn
-      - abarxn
       - nax
       - nadotx
+
+  - subtitle: "Continuous Life Annuities"
+    contents:
+      - abarx
+      - abarxn
       - nabarx
-      - sxn
-      - sdotxn
-      - sbarxn
+
+  - subtitle: "Fractional Life Annuities"
+    contents:
       - ax_m
       - adotx_m
       - axn_m
       - adotxn_m
       - nax_m
       - nadotx_m
+
+  - subtitle: "Accumulated Values of Life Annuities"
+    contents:
+      - sxn
+      - sdotxn
+      - sbarxn
       - sxn_m
       - sdotxn_m
-      - annuity_identity_ax
-      - annuity_identity_adotx
-      - annuity_identity_abarx
-      - annuity_identity_axn
-      - annuity_identity_adotxn
-      - annuity_identity_abarxn
-      - annuity_identity_nax
-      - annuity_identity_nadotx
-      - annuity_identity_nabarx
+
+  - subtitle: "Varying Life Annuities"
+    contents:
       - Iax
       - Iaxn
       - Daxn
@@ -162,12 +236,21 @@ reference:
       - Iabarx
       - Iabarxn
       - Dabarxn
-      - qx_proj
-      - px_proj
-      - tpx_improved
-      - axn_improved
-      - naxn_improved
-      - ax_improved
+
+  - subtitle: "Insurance-Annuity Identities"
+    contents:
+      - annuity_identity_ax
+      - annuity_identity_adotx
+      - annuity_identity_abarx
+      - annuity_identity_axn
+      - annuity_identity_adotxn
+      - annuity_identity_abarxn
+      - annuity_identity_nax
+      - annuity_identity_nadotx
+      - annuity_identity_nabarx
+
+  - subtitle: "Annuity Valuation under UDD"
+    contents:
       - adotx_m_udd
       - adotxn_m_udd
       - nadotx_m_udd
@@ -179,45 +262,82 @@ reference:
       - abarx_udd
       - abarxn_udd
       - nabarx_udd
+
+  - subtitle: "Two-Term Woolhouse Approximations"
+    contents:
       - ax_m_woolhouse2
       - adotx_m_woolhouse2
-      - nax_m_woolhouse2
-      - nadotx_m_woolhouse2
       - axn_m_woolhouse2
       - adotxn_m_woolhouse2
+      - nax_m_woolhouse2
+      - nadotx_m_woolhouse2
       - sxn_m_woolhouse2
       - sdotxn_m_woolhouse2
       - abarx_woolhouse2
+
+  - subtitle: "Three-Term Woolhouse Approximations"
+    contents:
       - ax_m_woolhouse3
       - adotx_m_woolhouse3
-      - nax_m_woolhouse3
-      - nadotx_m_woolhouse3
       - axn_m_woolhouse3
       - adotxn_m_woolhouse3
+      - nax_m_woolhouse3
+      - nadotx_m_woolhouse3
       - abarx_woolhouse3
 
-  - title: "Funding Plans for Contingent Contracts"
+  # ----------------------------------------------------------
+  # PREMIUMS AND LOSS RANDOM VARIABLES
+  # ----------------------------------------------------------
+
+  - title: "Net Premiums"
+    desc: >
+      Net premium calculations for life insurance and
+      annuity contracts under the equivalence principle.
+
+  - subtitle: "Annual Net Premiums"
     contents:
       - Px
       - Pxn1
       - PnEx
       - Pxn
+      - PnAx
+
+  - subtitle: "Limited-Payment Net Premiums"
+    contents:
       - tPx
       - tPxn1
       - tPnEx
       - tPxn
-      - PnAx
       - tPnAx
+
+  - subtitle: "Continuous Insurance and Premiums"
+    contents:
       - Pbarx
       - Pbarxn1
       - Pbarxn
       - PbarAbarx
       - PbarAbarxn1
       - PbarAbarxn
+
+  - subtitle: "Fractional Net Premiums"
+    contents:
       - Px_m
       - Pxn1_m
       - Pxn_m
       - PnAx_m
+
+  - subtitle: "Premiums for Deferred Annuities"
+    contents:
+      - PnAdotx
+      - Pnax
+
+  - title: "Loss Random Variables"
+    desc: >
+      Expected values and variances of loss random
+      variables at issue and subsequent policy durations.
+
+  - subtitle: "Loss at Issue"
+    contents:
       - EL0x
       - varL0x
       - EL0xn1
@@ -226,54 +346,105 @@ reference:
       - varL0xn
       - EL0barAbarx
       - varL0barAbarx
-      - Gx
 
-  - title: "Contingent Contract Reserves"
+  - subtitle: "Future Loss"
+    contents:
+      - ELtx
+      - varLtx
+
+  # ----------------------------------------------------------
+  # POLICY RESERVES
+  # ----------------------------------------------------------
+
+  - title: "Net Premium Reserves"
+    desc: >
+      Prospective and retrospective reserves for
+      life insurance and annuity contracts.
+
+  - subtitle: "Prospective Reserves"
     contents:
       - tVx
       - tVxn1
       - tVnEx
       - tVxn
+      - tVnAx
+      - tVnAdotx
+      - tVnax
+
+  - subtitle: "Limited-Payment Reserves"
+    contents:
       - htVx
-      - ELtx
-      - varLtx
+      - htVnAx
+
+  - subtitle: "Continuous and Fractional Reserves"
+    contents:
       - tVbarx
       - tVbarAbarx
       - tVx_m
+
+  - subtitle: "Retrospective Reserves"
+    contents:
+      - tVx_ret
+      - tVxn_ret
+      - tVxn1_ret
+
+  - subtitle: "Thiele's Differential Equation"
+    contents:
+      - thiele_dVdt
+      - thiele_backward_step
+      - thiele_backward_path
+
+  - title: "Gross Premiums and Expense Reserves"
+    desc: >
+      Gross premium and reserve calculations incorporating
+      acquisition, renewal, and settlement expenses.
+    contents:
+      - Gx
+      - tVGx
+      - tVEx
+
+  - title: "Modified and Fractional-Duration Reserves"
+    desc: >
+      Modified reserve methods and reserve valuation
+      between policy anniversaries.
+    contents:
+      - alphaF
+      - betaF
+      - tVFx
+      - tsVx
+      - tsVxn
+      - tsVxn1
+      - meanVx
+
+  - title: "Gain and Loss Analysis"
+    desc: >
+      Analysis and decomposition of actuarial gains
+      arising from deviations from valuation assumptions.
+
+  - subtitle: "Net Premium Gain Analysis"
+    contents:
       - GT_disc
       - GM_disc
       - GI_disc
       - GT_cont
       - GM_cont
       - GI_cont
-      - tVx_ret
-      - tVxn_ret
-      - tVxn1_ret
-      - tVnAx
-      - htVnAx
-      - PnAdotx
-      - tVnAdotx
-      - Pnax
-      - tVnax
-      - thiele_backward_step
-      - thiele_dVdt
-      - thiele_backward_path
 
-  - title: "Reserves as Financial Liabilities"
+  - subtitle: "Gross Premium Gain Analysis"
     contents:
-      - alphaF
-      - betaF
-      - tVFx
-      - tsVx
-      - meanVx
-      - tsVxn
-      - tsVxn1
-      - tVGx
-      - tVEx
       - GTg_disc
       - decompGg_disc
 
-  - title: "Multi-Life Models"
+  # ----------------------------------------------------------
+  # MULTIPLE-LIFE MODELS
+  # ----------------------------------------------------------
+
+  - title: "Multiple-Life Models"
+    desc: >
+      Joint-life, last-survivor, and contingent
+      insurance and annuity models.
+
+  - subtitle: "Survival and Failure Probabilities"
     contents:
       - tpxy
       - tqxy
@@ -283,8 +454,10 @@ reference:
       - tqyx1
       - tqxy2
       - tqyx2
+
+  - subtitle: "Joint-Life Insurance and Annuities"
+    contents:
       - nExy
-      - nExybar
       - adotxyn
       - axyn
       - adotxy
@@ -292,6 +465,12 @@ reference:
       - Axyn1
       - Axyn
       - Axy
+      - abarxy
+      - Abarxy
+
+  - subtitle: "Last-Survivor Insurance and Annuities"
+    contents:
+      - nExybar
       - adotxybarn
       - axybarn
       - adotxybar
@@ -299,20 +478,30 @@ reference:
       - Axybarn1
       - Axybarn
       - Axybar
+      - abarxybar
+      - Abarxybar
+
+  - subtitle: "Contingent and Reversionary Benefits"
+    contents:
       - ax_y
       - ay_x
       - abarx_y
       - abary_x
-      - abarxy
-      - abarxybar
-      - Abarxy
-      - Abarxybar
       - Abarxy1
       - Abaryx1
       - Abarxy2
       - Abaryx2
 
+  # ----------------------------------------------------------
+  # MULTIPLE-DECREMENT AND MULTI-STATE MODELS
+  # ----------------------------------------------------------
+
   - title: "Multiple-Decrement Models"
+    desc: >
+      Multiple-decrement tables, associated single-decrement
+      probabilities, and fractional-duration assumptions.
+
+  - subtitle: "Multiple-Decrement Tables and Probabilities"
     contents:
       - qxtau
       - pxtau
@@ -322,41 +511,74 @@ reference:
       - npxtau_md
       - nqxj_md
       - nqxtau_md
+
+  - subtitle: "Constant Force Assumptions"
+    contents:
       - tpxprimej_cf
       - tqxprimej_cf
       - tpx_tau_cf
       - tqxj_cf
       - qx_dep_cf
+
+  - subtitle: "Uniform Distribution of Decrements"
+    contents:
       - qxprime_mudd
       - tqxprime_mudd
       - qx_dep_sudd
       - qxprime_sudd
 
-  - title: "Multiple-Decrement Applications"
+  - title: "Multiple-Decrement and Multi-State Applications"
+    desc: >
+      Insurance valuation, asset shares, transition
+      probabilities, premiums, and reserves in
+      multiple-decrement and multi-state models.
+
+  - subtitle: "Insurance Valuation"
     contents:
       - Axj_md
       - Abarxj_md
+
+  - subtitle: "Asset Shares and Gain Analysis"
+    contents:
       - AS_path
       - AS_path_md
+      - gain_loss_md
+
+  - subtitle: "Multi-State Models"
+    contents:
       - tp00_tp01_euler
+      - markov_nstep_prob
       - Pbar_trapz_ms
       - thiele_dVdt_01
       - thiele_path_01
-      - markov_nstep_prob
-      - gain_loss_md
+
+  # ----------------------------------------------------------
+  # ADVANCED ACTUARIAL MODELS
+  # ----------------------------------------------------------
 
   - title: "Variable Interest Models"
+    desc: >
+      Actuarial valuation under variable interest rates,
+      spot rates, forward rates, and yield curves.
+
+  - subtitle: "Variable Interest Rate Valuation"
     contents:
+      - vt_var
       - nEx_var
       - Axn1_var
       - Axn_var
       - axn_var
+
+  - subtitle: "Spot Rate Valuation"
+    contents:
       - nEx_spot
       - Axn1_spot
       - Axn_spot
       - axn_spot
-      - vt_var
       - pv_spot_cashflows
+
+  - subtitle: "Yield Curves and Forward Rates"
+    contents:
       - z_from_coupon_semi
       - z_from_coupon_annual
       - fnk_from_z
@@ -364,15 +586,30 @@ reference:
       - z_from_fn1
 
   - title: "Universal Life Insurance"
+    desc: >
+      Universal life account values, equity-indexed
+      interest crediting, secondary guarantees,
+      and statutory reserve calculations.
+
+  - subtitle: "Account Value Models"
     contents:
       - coi_ul_typeB
       - AV_path_ul_typeB
       - AV_path_ul_typeA
+
+  - subtitle: "Equity-Indexed Universal Life"
+    contents:
       - iP_eiul
       - iMA_eiul
       - i_credit_eiul
+
+  - subtitle: "Universal Life Decrement Models"
+    contents:
       - pxtau_ul
       - tpxtau_ul
+
+  - subtitle: "Universal Life Reserves and Secondary Guarantees"
+    contents:
       - GMF_rollforward_ul
       - rt_ul
       - Vprefloor_crvm_ul
@@ -380,6 +617,9 @@ reference:
       - ag38_reserve_ul
 
   - title: "Profit Analysis"
+    desc: >
+      Profit testing, profitability measures, discounted
+      payback periods, and reserve adjustments.
     contents:
       - Pr_vector_disc
       - Pi_signature
@@ -392,20 +632,63 @@ reference:
       - V_zeroized
 
   - title: "Pension Benefits"
+    desc: >
+      Defined contribution and defined benefit pension
+      models, retirement income, and actuarial funding methods.
+
+  - subtitle: "Salary Projection"
     contents:
       - salary_scale
+
+  - subtitle: "Defined Contribution Plans"
+    contents:
       - AVz_dc
       - Income_dc
       - replacement_ratio_dc
       - contribution_rate_target
+
+  - subtitle: "Defined Benefit Plans"
+    contents:
       - PAB_fas
       - PAB_cae
       - replacement_ratio_db
       - AB_fas
       - AB_cae
       - APV_NR_db
+
+  - subtitle: "Actuarial Funding Methods"
+    contents:
       - NC_EAN_db
       - NC_TUC_db
       - AAL_TUC_db
       - NC_PUC_db
       - AAL_PUC_db
+
+# ============================================================
+# WEBSITE ARTICLES AND TUTORIALS
+# ============================================================
+
+articles:
+
+  - title: "Getting Started"
+    navbar: "Getting Started"
+    contents:
+      - "`getting-started`"
+
+  - title: "Foundations of Actuarial Modeling"
+    navbar: "Foundations of Actuarial Modeling"
+    contents:
+      - "`articles/life-tables`"
+      - "`articles/insurance-annuities`"
+
+  - title: "Insurance Pricing and Reserving"
+    navbar: "Insurance Pricing and Reserving"
+    contents:
+      - "`articles/premiums-loss`"
+      - "`articles/reserves`"
+      - "`articles/gross-premiums-reserves`"
+
+  - title: "Actuarial Risk and Applications"
+    navbar: "Actuarial Risk and Applications"
+    contents:
+      - "`articles/risk-sensitivity`"

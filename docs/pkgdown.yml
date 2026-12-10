@@ -3,7 +3,13 @@ pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
   getting-started: getting-started.html
-last_built: 2026-12-03T19:52Z
+  articles/gross-premiums-reserves: gross-premiums-reserves.html
+  articles/insurance-annuities: insurance-annuities.html
+  articles/life-tables: life-tables.html
+  articles/premiums-loss: premiums-loss.html
+  articles/reserves: reserves.html
+  articles/risk-sensitivity: risk-sensitivity.html
+last_built: 2026-12-10T07:28Z
 urls:
   reference: https://aokine.github.io/mqriskR/reference
   article: https://aokine.github.io/mqriskR/articles

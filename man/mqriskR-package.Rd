@@ -10,6 +10,15 @@ Actuarial functions for survival models, life contingencies, reserves,
 multiple-decrement models, variable interest, universal life, profit
 analysis, and pension mathematics.
 }
+\seealso{
+Useful links:
+\itemize{
+  \item \url{https://aokine.github.io/mqriskR/}
+  \item \url{https://github.com/aokine/mqriskR}
+  \item Report bugs at \url{https://github.com/aokine/mqriskR/issues}
+}
+
+}
 \author{
 \strong{Maintainer}: Nii Okine \email{okinean@appstate.edu}
 

@@ -35,11 +35,27 @@
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="articles/getting-started.html">Getting Started with mqriskR</a></li>
+<li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Getting Started</h6></li>
+    <li><a class="dropdown-item" href="articles/getting-started.html">Getting Started with mqriskR</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Foundations of Actuarial Modeling</h6></li>
+    <li><a class="dropdown-item" href="articles/life-tables.html">Working with Life Tables</a></li>
+    <li><a class="dropdown-item" href="articles/insurance-annuities.html">Life Insurance and Annuity Valuation</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Insurance Pricing and Reserving</h6></li>
+    <li><a class="dropdown-item" href="articles/premiums-loss.html">Premiums and Loss Random Variables</a></li>
+    <li><a class="dropdown-item" href="articles/reserves.html">Policy Reserves and Future Loss</a></li>
+    <li><a class="dropdown-item" href="articles/gross-premiums-reserves.html">Gross Premiums and Expense Reserves</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Actuarial Risk and Applications</h6></li>
+    <li><a class="dropdown-item" href="articles/risk-sensitivity.html">Actuarial Risk and Sensitivity Analysis</a></li>
   </ul>
 </li>
       </ul>
-<ul class="navbar-nav"></ul>
+<ul class="navbar-nav">
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/aokine/mqriskR/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+      </ul>
 </div>
 
 
@@ -51,69 +67,234 @@
 </h1></div>
 <!-- badges: start -->
 
-<p><strong>mqriskR</strong> provides a comprehensive collection of functions for actuarial mathematics and life contingency modeling. It supports actuarial present values, premiums, reserves, pensions, multiple-life models, multiple-decrement models, mortality improvement, and both life table and parametric survival model calculations using standard actuarial notation.</p>
-<p>The package is designed to support actuarial education, professional exam preparation, research, and reproducible actuarial analysis.</p>
+<p><strong>mqriskR</strong> is an R package for actuarial mathematics, life contingency modeling, and quantitative risk analysis.</p>
+<p>The package provides a comprehensive collection of functions for survival models, life tables, insurance and annuity valuation, premium calculations, policy reserves, multiple-life models, multiple-decrement models, universal life insurance, profit analysis, and pension valuation.</p>
+<p>Designed around standard actuarial notation, <code>mqriskR</code> connects actuarial theory with practical computation and supports actuarial education, professional exam preparation, research, and reproducible actuarial analysis.</p>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
 <p>Install the stable release from CRAN:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"mqriskR"</span><span class="op">)</span></span></code></pre></div>
-<p>Or install the development version from GitHub:</p>
+<p>Alternatively, install the development version from GitHub:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># install.packages("remotes")</span></span>
 <span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"aokine/mqriskR"</span><span class="op">)</span></span></code></pre></div>
+<p>Load the package:</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://aokine.github.io/mqriskR/">mqriskR</a></span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
-<h2 id="example">Example<a class="anchor" aria-label="anchor" href="#example"></a>
+<h2 id="quick-start">Quick Start<a class="anchor" aria-label="anchor" href="#quick-start"></a>
 </h2>
-<p>Compute the actuarial present value of a whole life annuity under a uniform distribution of deaths.</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">mqriskR</span><span class="op">)</span></span>
+<div class="section level3">
+<h3 id="parametric-survival-models">Parametric Survival Models<a class="anchor" aria-label="anchor" href="#parametric-survival-models"></a>
+</h3>
+<p>Compute actuarial present values and net premiums under De Moivre’s mortality model (uniform distribution of deaths).</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Whole life insurance</span></span>
+<span><span class="fu"><a href="reference/Ax.html">Ax</a></span><span class="op">(</span></span>
+<span>  x <span class="op">=</span> <span class="fl">40</span>,</span>
+<span>  i <span class="op">=</span> <span class="fl">0.05</span>,</span>
+<span>  model <span class="op">=</span> <span class="st">"uniform"</span>,</span>
+<span>  omega <span class="op">=</span> <span class="fl">100</span></span>
+<span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="reference/annuity_annual.html">ax</a></span><span class="op">(</span></span>
+<span><span class="co"># Whole life annuity-due</span></span>
+<span><span class="fu"><a href="reference/annuity_annual.html">adotx</a></span><span class="op">(</span></span>
+<span>  x <span class="op">=</span> <span class="fl">40</span>,</span>
+<span>  i <span class="op">=</span> <span class="fl">0.05</span>,</span>
+<span>  model <span class="op">=</span> <span class="st">"uniform"</span>,</span>
+<span>  omega <span class="op">=</span> <span class="fl">100</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Annual net premium</span></span>
+<span><span class="fu"><a href="reference/premium_functions.html">Px</a></span><span class="op">(</span></span>
 <span>  x <span class="op">=</span> <span class="fl">40</span>,</span>
 <span>  i <span class="op">=</span> <span class="fl">0.05</span>,</span>
 <span>  model <span class="op">=</span> <span class="st">"uniform"</span>,</span>
 <span>  omega <span class="op">=</span> <span class="fl">100</span></span>
 <span><span class="op">)</span></span></code></pre></div>
+<p>The function names follow standard actuarial notation, making it easier to translate mathematical expressions into R computations.</p>
+</div>
+<div class="section level3">
+<h3 id="life-table-calculations">Life Table Calculations<a class="anchor" aria-label="anchor" href="#life-table-calculations"></a>
+</h3>
+<p>The package also supports actuarial calculations using life table data.</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Load the mortality data included with the package</span></span>
+<span><span class="va">lt_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span></span>
+<span>    <span class="st">"extdata"</span>, <span class="st">"LifeTable.csv"</span>,</span>
+<span>    package <span class="op">=</span> <span class="st">"mqriskR"</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Close the life table</span></span>
+<span><span class="va">lt_data_closed</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span></span>
+<span>  <span class="va">lt_data</span>,</span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>    x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">lt_data</span><span class="op">$</span><span class="va">x</span><span class="op">)</span> <span class="op">+</span> <span class="fl">1</span>,</span>
+<span>    lx <span class="op">=</span> <span class="fl">0</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Construct a life table object</span></span>
+<span><span class="va">lt</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/life_table.html">life_table</a></span><span class="op">(</span></span>
+<span>  x <span class="op">=</span> <span class="va">lt_data_closed</span><span class="op">$</span><span class="va">x</span>,</span>
+<span>  lx <span class="op">=</span> <span class="va">lt_data_closed</span><span class="op">$</span><span class="va">lx</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p>Many functions support vectorized inputs, allowing actuarial quantities to be computed simultaneously for multiple ages.</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">ages</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">20</span>, <span class="fl">40</span>, <span class="fl">60</span>, <span class="fl">80</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>  Age <span class="op">=</span> <span class="va">ages</span>,</span>
+<span>  Ax <span class="op">=</span> <span class="fu"><a href="reference/Ax.html">Ax</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">ages</span>, i <span class="op">=</span> <span class="fl">0.06</span>, tbl <span class="op">=</span> <span class="va">lt</span><span class="op">)</span>,</span>
+<span>  adotx <span class="op">=</span> <span class="fu"><a href="reference/annuity_annual.html">adotx</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">ages</span>, i <span class="op">=</span> <span class="fl">0.06</span>, tbl <span class="op">=</span> <span class="va">lt</span><span class="op">)</span>,</span>
+<span>  Px <span class="op">=</span> <span class="fu"><a href="reference/premium_functions.html">Px</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">ages</span>, i <span class="op">=</span> <span class="fl">0.06</span>, tbl <span class="op">=</span> <span class="va">lt</span><span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p>This provides a convenient framework for constructing actuarial tables, comparing insurance contracts, and investigating the effects of different model assumptions.</p>
+</div>
 </div>
 <div class="section level2">
 <h2 id="main-features">Main Features<a class="anchor" aria-label="anchor" href="#main-features"></a>
 </h2>
+<div class="section level3">
+<h3 id="interest-theory-and-survival-models">Interest Theory and Survival Models<a class="anchor" aria-label="anchor" href="#interest-theory-and-survival-models"></a>
+</h3>
 <ul>
-<li>Life insurance present values</li>
-<li>Life annuities (discrete, continuous, and m-thly)</li>
-<li>Premium calculations</li>
-<li>Policy reserve calculations</li>
-<li>Pension mathematics</li>
-<li>Survival probabilities</li>
-<li>Multiple-life models</li>
-<li>Multiple-decrement models</li>
-<li>Mortality improvement projections</li>
-<li>Spot interest rate models</li>
-<li>Variable interest models</li>
-<li>Support for both life tables and parametric survival models</li>
-<li>Functions using standard actuarial notation</li>
+<li>Interest and discount calculations</li>
+<li>Parametric survival models</li>
+<li>Mortality and survival probabilities</li>
+<li>Ultimate and select life tables</li>
+<li>Mortality improvement and projections</li>
+<li>Variable and spot interest rate models</li>
 </ul>
 </div>
-<div class="section level2">
-<h2 id="latest-release-version-012">Latest Release (Version 0.1.2)<a class="anchor" aria-label="anchor" href="#latest-release-version-012"></a>
-</h2>
-<p>Version 0.1.2 builds on the improvements introduced in Version 0.1.1, with further refinements to package functionality, documentation, and numerical examples.</p>
-<p>Highlights include:</p>
+<div class="section level3">
+<h3 id="insurance-and-annuity-valuation">Insurance and Annuity Valuation<a class="anchor" aria-label="anchor" href="#insurance-and-annuity-valuation"></a>
+</h3>
 <ul>
-<li>Improved support for life table objects</li>
-<li>Expanded vectorized input support</li>
-<li>Improved handling of finite life tables</li>
-<li>More consistent behavior across related functions</li>
-<li>Enhanced input validation and error handling</li>
-<li>Clarified AG 38 reserve calculations for universal life insurance</li>
-<li>Improved documentation and expanded unit test coverage</li>
-<li>Updated companion R scripts to align with the Seventh Edition of Models for Quantifying Risk</li>
+<li>Whole life, term, endowment, pure endowment, and deferred insurance</li>
+<li>Whole life, temporary, and deferred life annuities</li>
+<li>Discrete, continuous, and fractional-payment models</li>
+<li>Second moments and variances of insurance present value random variables</li>
+<li>Actuarial identities and approximation methods</li>
+<li>Uniform distribution of deaths and Woolhouse approximations</li>
 </ul>
-<p>Existing function arguments and numerical behavior remain unchanged. The AG 38 reserve calculation now includes an additional named output for the total AG 38 reserve.</p>
-<p>For a complete history of package updates, see <a href="NEWS.html">NEWS.md</a>.</p>
+</div>
+<div class="section level3">
+<h3 id="insurance-pricing-and-reserving">Insurance Pricing and Reserving<a class="anchor" aria-label="anchor" href="#insurance-pricing-and-reserving"></a>
+</h3>
+<ul>
+<li>Net premium calculations</li>
+<li>Gross premium calculations incorporating expenses</li>
+<li>Limited-payment insurance premiums</li>
+<li>Expected values and variances of loss random variables</li>
+<li>Prospective and retrospective policy reserves</li>
+<li>Modified and fractional-duration reserves</li>
+<li>Gross premium and expense reserves</li>
+<li>Mortality, interest, and expense gain and loss analysis</li>
+</ul>
+</div>
+<div class="section level3">
+<h3 id="multiple-life-and-multiple-decrement-models">Multiple-Life and Multiple-Decrement Models<a class="anchor" aria-label="anchor" href="#multiple-life-and-multiple-decrement-models"></a>
+</h3>
+<ul>
+<li>Joint-life and last-survivor models</li>
+<li>Contingent insurance and reversionary annuities</li>
+<li>Multiple-decrement tables and probabilities</li>
+<li>Associated single-decrement models</li>
+<li>Multiple-decrement insurance and annuity valuation</li>
+<li>Multi-state actuarial models</li>
+</ul>
+</div>
+<div class="section level3">
+<h3 id="advanced-actuarial-applications">Advanced Actuarial Applications<a class="anchor" aria-label="anchor" href="#advanced-actuarial-applications"></a>
+</h3>
+<ul>
+<li>Universal life insurance</li>
+<li>Equity-indexed universal life insurance</li>
+<li>Secondary guarantee reserve calculations</li>
+<li>Profit testing and profitability analysis</li>
+<li>Pension benefit valuation</li>
+<li>Defined benefit and defined contribution pension models</li>
+<li>Pension funding methods</li>
+</ul>
+</div>
+<div class="section level3">
+<h3 id="computational-capabilities">Computational Capabilities<a class="anchor" aria-label="anchor" href="#computational-capabilities"></a>
+</h3>
+<ul>
+<li>Support for both life tables and parametric survival models</li>
+<li>Vectorized calculations across multiple ages and other inputs</li>
+<li>Standard actuarial notation in function names</li>
+<li>Reproducible numerical examples</li>
+<li>Extensive function documentation</li>
+<li>Companion computational scripts</li>
+</ul>
+</div>
+</div>
+<div class="section level2">
+<h2 id="learning-resources">Learning Resources<a class="anchor" aria-label="anchor" href="#learning-resources"></a>
+</h2>
+<p>The package website provides documentation, tutorials, computational examples, and practical actuarial applications.</p>
+<div class="section level3">
+<h3 id="getting-started">Getting Started<a class="anchor" aria-label="anchor" href="#getting-started"></a>
+</h3>
+<p>Begin with the <a href="https://aokine.github.io/mqriskR/articles/getting-started.html">Getting Started with mqriskR</a> vignette for an introduction to the main capabilities of the package.</p>
+</div>
+<div class="section level3">
+<h3 id="foundations-of-actuarial-modeling">Foundations of Actuarial Modeling<a class="anchor" aria-label="anchor" href="#foundations-of-actuarial-modeling"></a>
+</h3>
+<ul>
+<li><p><strong><a href="https://aokine.github.io/mqriskR/articles/articles/life-tables.html">Working with Life Tables</a>:</strong> Constructing life table objects, computing mortality and survival probabilities, and performing vectorized actuarial calculations.</p></li>
+<li><p><strong><a href="https://aokine.github.io/mqriskR/articles/articles/insurance-annuities.html">Life Insurance and Annuity Valuation</a>:</strong> Computing actuarial present values, second moments, and variances for different insurance and annuity contracts, and verifying actuarial identities.</p></li>
+</ul>
+</div>
+<div class="section level3">
+<h3 id="insurance-pricing-and-reserving-1">Insurance Pricing and Reserving<a class="anchor" aria-label="anchor" href="#insurance-pricing-and-reserving-1"></a>
+</h3>
+<ul>
+<li><p><strong><a href="https://aokine.github.io/mqriskR/articles/articles/premiums-loss.html">Premiums and Loss Random Variables</a>:</strong> Computing net premiums, analyzing loss random variables, and investigating the effects of premium loadings.</p></li>
+<li><p><strong><a href="https://aokine.github.io/mqriskR/articles/articles/reserves.html">Policy Reserves and Future Loss</a>:</strong> Computing policy reserves, examining reserve trajectories, and analyzing conditional future loss random variables.</p></li>
+<li><p><strong><a href="https://aokine.github.io/mqriskR/articles/articles/gross-premiums-reserves.html">Gross Premiums and Expense Reserves</a>:</strong> Incorporating expenses into insurance pricing and reserving, and investigating alternative expense assumptions.</p></li>
+</ul>
+</div>
+<div class="section level3">
+<h3 id="actuarial-risk-and-applications">Actuarial Risk and Applications<a class="anchor" aria-label="anchor" href="#actuarial-risk-and-applications"></a>
+</h3>
+<ul>
+<li>
+<strong><a href="https://aokine.github.io/mqriskR/articles/articles/risk-sensitivity.html">Actuarial Risk and Sensitivity Analysis</a>:</strong> Investigating the effects of changes in mortality, interest rates, and expenses, and examining risk at both the individual policy and portfolio levels.</li>
+</ul>
+<p>These resources demonstrate how actuarial functions can be combined to verify theoretical results, investigate model behavior, perform sensitivity analyses, and develop more comprehensive actuarial models.</p>
+<p>Visit the <a href="https://aokine.github.io/mqriskR/articles/index.html">Articles</a> page for the complete collection of available tutorials.</p>
+</div>
+</div>
+<div class="section level2">
+<h2 id="companion-to-models-for-quantifying-risk">Companion to Models for Quantifying Risk<a class="anchor" aria-label="anchor" href="#companion-to-models-for-quantifying-risk"></a>
+</h2>
+<p>The <code>mqriskR</code> package serves as a computational companion to the Seventh Edition of <em>Models for Quantifying Risk</em>.</p>
+<p>The package supports the integration of R into actuarial education by allowing readers to:</p>
+<ul>
+<li>Reproduce numerical examples from the textbook</li>
+<li>Verify actuarial formulas and mathematical identities</li>
+<li>Investigate alternative model assumptions</li>
+<li>Perform sensitivity analyses</li>
+<li>Explore actuarial concepts through computational examples and graphical illustrations</li>
+<li>Extend textbook examples to more complex actuarial applications</li>
+</ul>
+<p>Chapter-specific R scripts accompanying the textbook are included with the package.</p>
+<p>For example, the location of the Chapter 8 scripts can be obtained using:</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span></span>
+<span>  <span class="st">"scripts"</span>, <span class="st">"ch08"</span>,</span>
+<span>  package <span class="op">=</span> <span class="st">"mqriskR"</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p>The companion scripts are also available in the <a href="https://github.com/aokine/mqriskR" class="external-link">GitHub repository</a>.</p>
+<p>Although developed in conjunction with the textbook, <code>mqriskR</code> can also be used independently for actuarial education, research, and professional applications.</p>
 </div>
 <div class="section level2">
 <h2 id="intended-audience">Intended Audience<a class="anchor" aria-label="anchor" href="#intended-audience"></a>
@@ -121,16 +302,60 @@
 <p>The package is intended for:</p>
 <ul>
 <li>Actuarial students preparing for professional examinations</li>
-<li>University instructors teaching actuarial mathematics</li>
-<li>Researchers developing actuarial methods</li>
+<li>University instructors teaching actuarial mathematics and life contingencies</li>
+<li>Researchers developing and evaluating actuarial methods</li>
 <li>Practicing actuaries requiring transparent and reproducible calculations</li>
+<li>Other professionals interested in actuarial mathematics and quantitative risk modeling</li>
 </ul>
 </div>
 <div class="section level2">
 <h2 id="documentation">Documentation<a class="anchor" aria-label="anchor" href="#documentation"></a>
 </h2>
-<p>Complete documentation for all exported functions is available on the pkgdown website:</p>
-<p><a href="https://aokine.github.io/mqriskR/" class="uri">https://aokine.github.io/mqriskR/</a></p>
+<p>Complete documentation for exported functions is available on the package website.</p>
+<ul>
+<li><a href="https://aokine.github.io/mqriskR/">Package Website</a></li>
+<li><a href="https://aokine.github.io/mqriskR/reference/index.html">Function Reference</a></li>
+<li><a href="https://aokine.github.io/mqriskR/articles/index.html">Articles and Tutorials</a></li>
+<li><a href="https://CRAN.R-project.org/package=mqriskR" class="external-link">CRAN Package Page</a></li>
+<li><a href="https://github.com/aokine/mqriskR" class="external-link">GitHub Repository</a></li>
+</ul>
+<p>Documentation is also available directly within R.</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Package documentation</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/help.html" class="external-link">help</a></span><span class="op">(</span>package <span class="op">=</span> <span class="st">"mqriskR"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Documentation for individual functions</span></span>
+<span><span class="op">?</span><span class="va">Ax</span></span>
+<span><span class="op">?</span><span class="va">life_table</span></span>
+<span><span class="op">?</span><span class="va">Px</span></span>
+<span><span class="op">?</span><span class="va">tVx</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="latest-release-version-012">Latest Release (Version 0.1.2)<a class="anchor" aria-label="anchor" href="#latest-release-version-012"></a>
+</h2>
+<p>Version 0.1.2 builds on the improvements introduced in Version 0.1.1, with further refinements to package functionality, documentation, and computational examples.</p>
+<p>Recent improvements include:</p>
+<ul>
+<li>Enhanced life table support and vectorized calculations</li>
+<li>Improved handling of finite life tables</li>
+<li>More consistent behavior across related functions</li>
+<li>Enhanced input validation and error handling</li>
+<li>Clarified AG 38 reserve calculations for universal life insurance</li>
+<li>Improved documentation and expanded unit test coverage</li>
+<li>Updated companion R scripts to align with the Seventh Edition of <em>Models for Quantifying Risk</em>
+</li>
+</ul>
+<p>The AG 38 reserve calculation now includes an additional named output for the total AG 38 reserve, while retaining the existing output fields for backward compatibility.</p>
+<p>For a complete history of package updates, see <a href="NEWS.html">NEWS.md</a>.</p>
+</div>
+<div class="section level2">
+<h2 id="citation">Citation<a class="anchor" aria-label="anchor" href="#citation"></a>
+</h2>
+<p>If you use <code>mqriskR</code> in academic research, publications, teaching materials, or other scholarly work, please cite the package.</p>
+<p>The recommended citation can be obtained directly in R:</p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/citation.html" class="external-link">citation</a></span><span class="op">(</span><span class="st">"mqriskR"</span><span class="op">)</span></span></code></pre></div>
+<p>Package DOI: <a href="https://doi.org/10.32614/CRAN.package.mqriskR" class="external-link">10.32614/CRAN.package.mqriskR</a></p>
 </div>
 <div class="section level2">
 <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
@@ -141,11 +366,24 @@
 <li><p>Dickson, D. C. M., Hardy, M. R., and Waters, H. R. (2020). <em>Actuarial Mathematics for Life Contingent Risks</em> (2nd ed.). Cambridge University Press.</p></li>
 </ul>
 </div>
+<div class="section level2">
+<h2 id="feedback-and-contributions">Feedback and Contributions<a class="anchor" aria-label="anchor" href="#feedback-and-contributions"></a>
+</h2>
+<p>Feedback, suggestions, and reports of potential issues are welcome.</p>
+<p>Please use the <a href="https://github.com/aokine/mqriskR/issues" class="external-link">GitHub Issues</a> page to report bugs, suggest improvements, or request additional functionality.</p>
+</div>
+<div class="section level2">
+<h2 id="license">License<a class="anchor" aria-label="anchor" href="#license"></a>
+</h2>
+<p>The <code>mqriskR</code> package is released under the MIT License.</p>
+</div>
 </div>
   </main><aside class="col-md-3"><div class="links">
 <h2 data-toc-skip>Links</h2>
 <ul class="list-unstyled">
 <li><a href="https://cloud.r-project.org/package=mqriskR" class="external-link">View on CRAN</a></li>
+<li><a href="https://github.com/aokine/mqriskR/" class="external-link">Browse source code</a></li>
+<li><a href="https://github.com/aokine/mqriskR/issues" class="external-link">Report a bug</a></li>
 </ul>
 </div>
 
@@ -177,6 +415,7 @@
 <h2 data-toc-skip>Dev status</h2>
 <ul class="list-unstyled">
 <li><a href="https://CRAN.R-project.org/package=mqriskR" class="external-link"><img src="https://www.r-pkg.org/badges/version/mqriskR" alt="CRAN status"></a></li>
+<li><a href="https://aokine.github.io/mqriskR/"><img src="https://img.shields.io/badge/docs-pkgdown-blue.svg" alt="Documentation"></a></li>
 </ul>
 </div>
 

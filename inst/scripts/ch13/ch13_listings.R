@@ -49,7 +49,7 @@ qxprime_sudd(q1 = 0.20, q2 = 0.10)
 
 
 
-## Listing 13.5: Ratio property under constant forces
+## Listing 13.6: Ratio property under constant forces
 mu <- c(0.10, 0.20)
 t <- 2
 

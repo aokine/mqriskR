@@ -17,9 +17,13 @@ Description: Provides functions for actuarial risk modeling, including survival 
     ISBN:9781625423474) "Models for Quantifying Risk" and Dickson, Hardy and Waters
     (2020, ISBN:9781108478083) "Actuarial Mathematics for Life Contingent Risks".
 License: MIT + file LICENSE
+URL: https://aokine.github.io/mqriskR/,
+    https://github.com/aokine/mqriskR
+BugReports: https://github.com/aokine/mqriskR/issues
 Encoding: UTF-8
 Suggests: 
     ggplot2,
+    scales,
     testthat (>= 3.0.0),
     expm,
     knitr,
@@ -30,3 +34,4 @@ Imports:
     utils
 VignetteBuilder: knitr
 Config/roxygen2/version: 8.0.0
+Config/Needs/website: rmarkdown
